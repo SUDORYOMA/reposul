@@ -254,6 +254,7 @@ button.hint{border:0;font-family:inherit;cursor:pointer}
 .end .btn{min-height:52px;padding:0 26px;font-size:16px}
 .nb{display:inline-block}
 .finale{position:relative;overflow:hidden;border-top:3px solid var(--ink);background:#fff url(lp1/img/bg-215793758_0.webp) 50% 50%/cover no-repeat}
+@media (max-width:760px){.finale{background-image:url(lp1/img/bg-215793758_0-s.webp)}}
 .finale .wrap{position:relative}
 .finale .koma{opacity:1;transform:none;width:min(760px,100%);margin-inline:auto;padding:clamp(22px,4vw,40px) clamp(18px,4vw,44px)}
 #after .finale .title{border:0;box-shadow:none;padding:0;background:none}
@@ -617,7 +618,9 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
 <script>
 (function () {
   "use strict";
-  var bg = function (n) { return "lp1/img/bg-" + n + ".webp"; };
+  // スマホは小さい白黒の背景（大きい画像を何枚も開くと iPhone の Safari が画面を描けなくなり、真っ黒になる）
+  var SMALL = matchMedia("(max-width:760px)").matches;
+  var bg = function (n) { return "lp1/img/bg-" + n + (SMALL ? "-s" : "") + ".webp"; };
   var img = function (n) { return "lp1/img/" + n + ".webp"; };
   var phone = function (n, shift, cls) {
     return '<div class="ph ' + cls + '"><div class="sc' + (shift === "bottom" ? " bottom" : "") + '"><img src="' + img(n) + '" alt=""' + (shift && shift !== "bottom" ? ' style="transform:translateY(-' + shift + '%)"' : "") + "></div></div>";
@@ -811,11 +814,12 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
     '<div class="cta"><a class="btn fill" href="https://app.reposul.com/demo" target="_blank" rel="noopener">デモを試す</a><a class="btn line" href="https://app.reposul.com/demo/contact?type=inquiry" target="_blank" rel="noopener">お問い合わせ</a></div></div>' +
     '<div class="show">' + combo("pc-attendance", "p-schedule-mine", 0, { tall: true }) + '</div><button type="button" class="hint" data-next>' + (matchMedia("(pointer:coarse)").matches ? "スワイプで次へ" : "スクロール・↓キーで次へ") + "</button>";
 
+  // 画面の見本の画像も、その場面に来るまで読まない（load で入れ、離れたら外す）
   stage.innerHTML = SCENES.map(function (s, i) {
     return '<article class="scene' + (s.hero ? " hero" : "") + '" aria-hidden="true"><div class="bg" data-src="' + s.bg + '" style="background-position:' + s.pos + '"></div>' +
       (s.hero ? "" : '<div class="sfx ' + s.sfx[1] + '" aria-hidden="true">' + s.sfx[0] + "</div>") + (s.hero ? HERO : koma(s, i) + '<div class="show">' + s.html + "</div>") +
       (s.hero ? "" : '<div class="note">' + (s.note || "画面は見本です") + "</div>") + "</article>";
-  }).join("");
+  }).join("").replace(/<img([^>]*?) src="/g, '<img$1 data-src="');
   var scenes = [].slice.call(stage.children);
   // 画面が入ってくる動きのあとで始める
   var startT;
@@ -844,9 +848,16 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
 
   // 画像は今のシーンと前後だけ読む
   function load(i) {
-    [i, i + 1, i + 2, i - 1].forEach(function (k) {
-      var el = scenes[k] && scenes[k].querySelector(".bg");
-      if (el && el.dataset.src) { el.style.backgroundImage = "url(" + el.dataset.src + ")"; delete el.dataset.src; }
+    scenes.forEach(function (sc, k) {
+      var near = k >= i - 1 && k <= i + 1, el = sc.querySelector(".bg");
+      if (near) {
+        if (el.dataset.src) { el.style.backgroundImage = "url(" + el.dataset.src + ")"; delete el.dataset.src; }
+        [].forEach.call(sc.querySelectorAll("img[data-src]"), function (im) { im.src = im.dataset.src; delete im.dataset.src; });
+      } else {
+        // 離れた場面の画像は外して、メモリを空ける
+        if (!el.dataset.src && el.style.backgroundImage) { el.dataset.src = el.style.backgroundImage.replace(/^url\(["']?|["']?\)$/g, ""); el.style.backgroundImage = ""; }
+        [].forEach.call(sc.querySelectorAll("img[src]"), function (im) { im.dataset.src = im.getAttribute("src"); im.removeAttribute("src"); });
+      }
     });
   }
 
