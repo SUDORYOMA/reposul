@@ -1,93 +1,39 @@
-# 検索エンジンと、AI の検索（ChatGPT 検索・Claude・Perplexity などがお客様の質問に答えるときの読み込み）は許可。
-# AI の学習用の読み込みは断る（2026-12-04 利用者と決定。中身をまねされないように）
+# 普通の検索エンジン（Google・Bing など）は許可。AI の読み込みは学習・検索とも断る（2026-12-04 利用者と決定。中身をまねされないように）
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
+Content-Signal: search=yes, ai-input=no, ai-train=no
 Allow: /
 
-# ===== AI の検索・回答のための読み込み（許可）=====
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-# ===== AI の学習用の読み込み（断る）=====
 User-agent: GPTBot
-Disallow: /
-
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
 User-agent: ClaudeBot
-Disallow: /
-
-User-agent: anthropic-ai
-Disallow: /
-
+User-agent: Claude-User
+User-agent: Claude-SearchBot
 User-agent: Claude-Web
-Disallow: /
-
+User-agent: anthropic-ai
 User-agent: Google-Extended
-Disallow: /
-
+User-agent: Google-CloudVertexBot
 User-agent: Applebot-Extended
-Disallow: /
-
-User-agent: CCBot
-Disallow: /
-
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 User-agent: meta-externalagent
-Disallow: /
-
+User-agent: meta-externalfetcher
 User-agent: FacebookBot
-Disallow: /
-
 User-agent: Amazonbot
-Disallow: /
-
 User-agent: Bytespider
-Disallow: /
-
+User-agent: CCBot
 User-agent: cohere-ai
-Disallow: /
-
 User-agent: cohere-training-data-crawler
-Disallow: /
-
 User-agent: Diffbot
-Disallow: /
-
 User-agent: Omgilibot
-Disallow: /
-
 User-agent: Timpibot
-Disallow: /
-
 User-agent: ImagesiftBot
-Disallow: /
-
 User-agent: AI2Bot
-Disallow: /
-
 User-agent: Ai2Bot-Dolma
-Disallow: /
-
 User-agent: DeepSeekBot
+User-agent: YouBot
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
 Disallow: /
 
 Sitemap: https://lp.reposul.com/sitemap.xml

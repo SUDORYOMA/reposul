@@ -5,7 +5,7 @@
 ## 構成
 - `index.html` トップ（LP）、`case.html` 導入事例、`agent.html` 代理店募集
 - `blog/` ブログ記事（連番で公開中）
-- `llms.txt` — AI検索（AEO/GEO）向け。ページ・記事を足したら更新
+- AI の読み込みは学習・検索とも robots.txt で断る（2026-12-04 利用者と決定。llms.txt はやめた。GitHub Pages なので名乗ってくる AI を門前払いにはできない）
 - 詳細は README.md
 
 ## ルール
