@@ -326,6 +326,30 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
   .hint{animation:none}
 }
 
+/* AIで自社制作との比べ（#vs-ai） */
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px;align-items:stretch}
+.vs-card{background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);display:flex;flex-direction:column}
+.vs-card h3{margin:0;padding:12px 22px;font-size:clamp(18px,2.2vw,22px);font-weight:900;background:#e9e9e4;color:var(--ink);border-bottom:3px solid var(--ink)}
+.vs-card.is-rp h3{background:var(--green);color:#fff}
+.vs-card dl{margin:0;padding:0 22px}
+.vs-card dt{margin-top:16px;font-size:13px;font-weight:700;color:var(--soft)}
+.vs-card dd{margin:4px 0 0}
+.vs-card dd>b{display:block;font-size:clamp(17px,2vw,20px);font-weight:900}
+.vs-card.is-rp dd>b{color:var(--deep)}
+.vs-card dd>small{display:block;margin-top:2px;font-size:13.5px;color:var(--soft)}
+.vs-card ul{list-style:none;margin:6px 0 0;padding:0;font-size:14.5px}
+.vs-card li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.vs-card li b{white-space:nowrap;font-weight:900}
+.vs-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 22px 0;padding-top:10px;border-top:3px solid var(--ink);font-weight:700}
+.vs-total b{font-size:clamp(24px,3.4vw,32px);font-weight:900;color:#c0392b;font-variant-numeric:tabular-nums}
+.vs-card.is-rp .vs-total{margin-top:auto}
+.vs-card.is-rp .vs-total b{color:var(--green)}
+.vs-up{margin:2px 22px 0;text-align:right;font-size:13.5px;font-weight:700;color:#c0392b}
+.vs-card.is-rp .vs-up{color:var(--green)}
+.vs-card>dl:last-child{padding-bottom:22px;margin-top:8px;border-top:1px solid var(--line)}
+.vs-note{margin-top:18px;font-size:13px;color:var(--soft)}
+@media (max-width:760px){.vs-grid{grid-template-columns:minmax(0,1fr)}.vs-card dl,.vs-total,.vs-up{margin-inline:16px}.vs-card dl{padding:0;margin-inline:16px}.vs-card h3{padding:10px 16px}}
+@media (max-width:560px){ .vs-card ul{font-size:13px;} .vs-up{font-size:12px; text-align:left;} .vs-card li span{text-wrap:pretty;} }
 /* ヘッダー：ロゴの横にアプリの切り替え（PC の広い画面だけ） */
 .top .brand{display:flex;align-items:center;gap:14px;min-width:0}
 .top .prods{display:none}
@@ -587,6 +611,40 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
           <tr><th scope="row">VIP</th><td class="cap">上限なし</td><td class="yen">55,000<small>円</small></td></tr>
         </tbody>
       </table>
+    </section>
+    <section class="wrap" id="vs-ai">
+      <h2 class="title"><span class="nb">なぜ AI で自社制作するより、</span><b class="nb">レポスルなのか。</b></h2>
+      <p class="lede"><span class="nb">AIでアプリは作れても、</span><span class="nb">動かし続けるには毎月の費用と、</span><span class="nb">保守の知識・時間がかかります。</span></p>
+      <div class="vs-grid">
+        <div class="vs-card is-ai">
+          <h3>AIで自社制作</h3>
+          <dl>
+            <dt>初期費用</dt><dd><b>製作費 ＋ 制作時間</b><small>アプリを作る費用と、作る人の時間</small></dd>
+            <dt>毎月かかる費用</dt><dd><ul>
+              <li><span>AI利用料</span><b>1万円以上</b></li>
+              <li><span>サーバー費用</span><b>5千円以上</b></li>
+              <li><span>データベース費用</span><b>1万円以上</b></li>
+              <li><span>バックアップデータ保管用クラウド</span><b>5千円以上</b></li>
+              <li><span>ドメイン・メールサーバー・Google や LINE の通知など</span><b>1万円以上</b></li>
+              <li><span>セキュリティソフト</span><b>1万円以上</b></li>
+            </ul></dd>
+          </dl>
+          <p class="vs-total"><span>毎月の合計</span><b>5万円以上</b></p>
+          <p class="vs-up">データの量が増えるほど、さらに金額が上がります</p>
+          <dl><dt>サポート・保守</dt><dd><b>ずっと知識と時間が必要</b><small>各サーバーや言語のバージョンアップに合わせたメンテナンスを、自社で続けることになります</small></dd></dl>
+        </div>
+        <div class="vs-card is-rp">
+          <h3>レポスル</h3>
+          <dl>
+            <dt>初期費用</dt><dd><b>最大20万円</b><small>初期設定は本部がお手伝いします</small></dd>
+            <dt>毎月かかる費用</dt><dd><b>プランの月額だけ</b><small>登録できる人数で選ぶ5つのプラン。サーバー・データベース・毎日のバックアップも月額の中に入っています</small></dd>
+          </dl>
+          <p class="vs-total"><span>毎月の合計</span><b>最大5.5万円のみ</b></p>
+          <p class="vs-up">データの量が増えても、月額は変わりません</p>
+          <dl><dt>サポート・保守</dt><dd><b>サポート費用 0円・保守費用 0円</b><small>バージョンアップに伴うメンテナンスも本部が行います</small></dd></dl>
+        </div>
+      </div>
+      <p class="vs-note">※AIで自社制作の費用は1か月あたりの目安です。レポスルの金額は税抜です。</p>
     </section>
     <section class="wrap" id="faq">
       <h2 class="title">よくある質問</h2>

@@ -29,3 +29,7 @@
 - LINE・SNS に URL を貼ると出る画像。トップのはじめのコマと同じ漫画の形（網点の現場・コマ枠・「ドン！！」・黄色の「レポスルで完結」・スマホの予定表・「LINEから日報！」）
 - アプリの公開デモ（app.reposul.com/demo）の画像の元は `og/demo.html`（`node og/build.mjs demo` で reposul-next/src/app/demo/opengraph-image.png に書く。向こうでコミットする）。ログインは `og/login.html`（`node og/build.mjs login`。スマホの中身は `node og/shot-login.mjs` で本番のログインの画面を撮る）
 - 元は `og/og.html`。直したら `node og/build.mjs`（reposul-next の docs/flow/cdp.mjs で Chrome を使う）で 1200×630 に撮り直す
+
+## AIで自社制作との比べ（#vs-ai。2026-12-05 利用者と決定）
+- index.html と home.html の料金のすぐ下。AIで自社制作（初期費用＝製作費＋制作時間・毎月の6項目で合計5万円以上・データが増えるほど上がる・保守の知識と時間）とレポスル（初期費用 最大20万円・月額 最大5.5万円のみ・データが増えても変わらない・サポート／保守 0円）
+- 同じ中身を営業資料（OneDrive の「レポスルのご案内.pdf」16ページ・「レポスル代理店募集資料.pptx」8枚目）にも入れた。金額を変えるときは3か所とも
