@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- 広告から来た人のための短いページ（2026-12-06 利用者と決定）。検索には出さない（トップと中身が重なるため） -->
+<meta name="robots" content="noindex">
+<title>レポスル日報｜日報はLINEで、集計は自動で</title>
+<meta name="description" content="建設業の日報・工数管理「レポスル」。現場はいつものLINEから日報、事務所では出勤簿・出面帳・請求書までそのまま作れます。">
+<meta name="theme-color" content="#123324">
+<meta property="og:type" content="website">
+<meta property="og:title" content="レポスル日報｜日報はLINEで、集計は自動で">
+<meta property="og:description" content="建設業の日報・工数管理「レポスル」。現場はいつものLINEから日報、事務所では出勤簿・出面帳・請求書までそのまま作れます。">
+<meta property="og:url" content="https://lp.reposul.com/start.html">
+<meta property="og:image" content="https://lp.reposul.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@500;700;900&display=swap">
+<style>
+:root{
+  --paper:#f6f7f3; --ink:#1c1c1a; --soft:#55554f; --green:#1a7a4c; --deep:#125c38; --mint:#e6f4ec; --yellow:#ffe07a; --line:#d9dad3; --lineg:#06c755;
+  --body:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif; --sfx:"Dela Gothic One","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;font-feature-settings:"palt";padding-bottom:84px}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.nb{display:inline-block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* ヘッダー */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1040px;margin:0 auto;padding:10px 16px}
+.top img{width:120px}
+.top a.small{font-size:14px;font-weight:700;text-decoration:none;border:2px solid var(--ink);padding:6px 12px;background:#fff}
+
+/* ボタン */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 20px;font-weight:900;font-size:17px;text-decoration:none;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;text-align:center;line-height:1.3}
+.btn:active,.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn small{display:block;font-size:12px;font-weight:700}
+.btn.lineb{background:var(--lineg);color:#fff}
+.btn.demo{background:var(--green);color:#fff}
+.btn.ask{background:#fff;color:var(--ink)}
+.ctas{display:grid;gap:12px;max-width:520px}
+.ctas .note{margin:0;font-size:13px;color:var(--soft);text-align:center}
+
+/* はじめ */
+.hero{padding:18px 0 34px}
+.hero .wrap{display:grid;gap:24px;align-items:center}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-weight:900;font-size:13px;padding:4px 10px}
+h1{margin:12px 0 10px;font-family:var(--sfx);font-weight:400;font-size:clamp(34px,9vw,56px);line-height:1.2;letter-spacing:.01em}
+h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--yellow) 58%)}
+.hero p.lead{margin:0 0 20px;font-size:16px;color:var(--soft);font-weight:700}
+.phones{display:flex;gap:12px;justify-content:center}
+.phones img{width:46%;max-width:230px;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);background:#fff}
+.phones img:nth-child(2){margin-top:28px}
+@media (min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr}.ctas{grid-template-columns:1fr 1fr}.ctas .ask,.ctas .note{grid-column:1/-1}}
+
+/* 見出し */
+section.block{padding:40px 0}
+h2{margin:0 0 18px;font-size:clamp(24px,6vw,34px);font-weight:900;line-height:1.35}
+h2 b{color:var(--green)}
+
+/* お悩み */
+.pains{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.pains li{background:#fff;border:2px solid var(--ink);padding:12px 14px 12px 44px;position:relative;font-weight:700}
+.pains li::before{content:"×";position:absolute;left:14px;top:10px;color:#c0392b;font-weight:900;font-size:20px;line-height:1.3}
+.arrow{margin:22px 0 0;text-align:center;font-family:var(--sfx);font-size:clamp(22px,6vw,30px);color:var(--green)}
+
+/* できること */
+.feats{display:grid;gap:18px}
+@media (min-width:760px){.feats{grid-template-columns:1fr 1fr}}
+.feat{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:grid;grid-template-columns:40% 1fr;gap:14px;padding:14px;align-items:center}
+.feat img{border:2px solid var(--ink);border-radius:12px}
+.feat .no{display:inline-block;font-family:var(--sfx);color:var(--green);font-size:15px}
+.feat h3{margin:2px 0 6px;font-size:18px;font-weight:900;line-height:1.4}
+.feat p{margin:0;font-size:14px;color:var(--soft)}
+.feat.wide{grid-template-columns:1fr}
+@media (min-width:760px){.feat.wide{grid-column:1/-1;grid-template-columns:1fr 1fr}}
+
+/* 料金 */
+.price{width:100%;border-collapse:collapse;background:#fff;border:3px solid var(--ink)}
+.price th,.price td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.price thead th{background:var(--ink);color:#fff;font-size:13px}
+.price td.yen{text-align:right;font-weight:900;font-size:18px;white-space:nowrap}
+.price td.yen small{font-size:12px}
+.pnotes{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.pnotes li{font-weight:700;font-size:15px}
+.pnotes li::before{content:"✓ ";color:var(--green);font-weight:900}
+.fine{font-size:12.5px;color:var(--soft);margin-top:10px}
+
+/* 安心 */
+.safe{display:grid;gap:10px}
+@media (min-width:760px){.safe{grid-template-columns:repeat(3,1fr)}}
+.safe div{background:var(--mint);border:2px solid var(--deep);padding:14px}
+.safe b{display:block;color:var(--deep);font-size:16px}
+.safe span{font-size:14px;color:var(--soft)}
+
+/* 最後 */
+.last{background:var(--ink);color:#fff;padding:40px 0}
+.last h2{color:#fff}
+.last h2 b{color:var(--yellow)}
+.last p{color:#d8d8d2;margin:0 0 18px}
+.last .ctas .note{color:#c8c8c0}
+.last .btn{box-shadow:4px 4px 0 #000;border-color:#000}
+footer{padding:18px 16px;text-align:center;font-size:13px;color:var(--soft)}
+footer a{margin:0 8px}
+
+/* スマホの下に残るボタン */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(246,247,243,.96);border-top:2px solid var(--ink)}
+.dock .btn{min-height:48px;font-size:15px;box-shadow:3px 3px 0 var(--ink);border-width:2px}
+@media (min-width:860px){.dock{display:none}body{padding-bottom:0}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16769513601"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-16769513601');
+</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="favicon.png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<header class="top">
+  <a href="index.html" aria-label="レポスル トップへ"><img src="lp1/img/logo.webp" alt="シン・レポスル" width="260" height="113"></a>
+  <a class="small" href="https://app.reposul.com/demo/contact?type=inquiry" target="_blank" rel="noopener">お問い合わせ</a>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">建設業の日報・工数管理</span>
+      <h1><span class="nb">日報は<em>LINE</em>で。</span><br><span class="nb">集計は<em>自動</em>で。</span></h1>
+      <p class="lead"><span class="nb">現場はいつものLINEから日報。</span><span class="nb">事務所では出勤簿・出面帳・</span><span class="nb">請求書まで、そのまま作れます。</span></p>
+      <div class="ctas">
+        <a class="btn lineb" href="https://lin.ee/6gVJ9Q2" target="_blank" rel="noopener"><span>LINEで相談する<small>友だち追加して、トークで気軽に</small></span></a>
+        <a class="btn demo" href="https://app.reposul.com/demo" target="_blank" rel="noopener"><span>デモを試す<small>登録なし・ボタンひとつで</small></span></a>
+        <a class="btn ask" href="https://app.reposul.com/demo/contact?type=inquiry" target="_blank" rel="noopener">メールで問い合わせる</a>
+        <p class="note">電話番号は入れなくても大丈夫です。</p>
+      </div>
+    </div>
+    <div class="phones">
+      <img src="lp1/img/p-line.webp" alt="公式LINEのメニューから日報を作る画面" width="900" height="1949">
+      <img src="lp1/img/p-report-edit.webp" alt="スマホの日報登録の画面" width="900" height="1949">
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2><span class="nb">こんなお悩み、</span><b class="nb">ありませんか？</b></h2>
+    <ul class="pains">
+      <li><span class="nb">現場からLINEで送られてくる日報を、</span><span class="nb">毎回まとめ直している</span></li>
+      <li><span class="nb">月末にならないと、</span><span class="nb">工数が集計できない</span></li>
+      <li><span class="nb">請求書の単価を、</span><span class="nb">毎回調べ直している</span></li>
+      <li><span class="nb">だれが日報を出しているか、</span><span class="nb">分からない</span></li>
+    </ul>
+    <p class="arrow">▼ レポスルなら</p>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="feats">
+      <div class="feat">
+        <img src="lp1/img/p-schedule-open.webp" alt="予定の中身と「日報を作る」ボタン" width="900" height="1949" loading="lazy">
+        <div><span class="no">01</span><h3>予定から、日報がほぼ入った状態で始まる</h3><p>現場・時間・作業員が入った日報ができます。現場の人は確かめてサインするだけ。</p></div>
+      </div>
+      <div class="feat">
+        <img src="lp1/img/p-qr.webp" alt="作業員のQRコード" width="900" height="1949" loading="lazy">
+        <div><span class="no">02</span><h3>作業員はQRを読むだけで追加</h3><p>名前を探して打ち込む手間がありません。</p></div>
+      </div>
+      <div class="feat wide">
+        <img src="lp1/img/pc-attendance.webp" alt="集計の出勤簿の画面" width="2400" height="1499" loading="lazy">
+        <div><span class="no">03</span><h3>出勤簿・出面帳は、日報から自動で</h3><p>月末を待たずに、いつでも工数を確認できます。Excel・PDFでも出せます。</p></div>
+      </div>
+      <div class="feat">
+        <img src="lp1/img/c-invoices.webp" alt="請求書を作る画面" width="900" height="1949" loading="lazy">
+        <div><span class="no">04</span><h3>請求書も、日報の工数から</h3><p>質問に答えていくだけで、元請会社ごとの請求書ができます。</p></div>
+      </div>
+      <div class="feat">
+        <img src="lp1/img/p-schedule-mine.webp" alt="現場の人の予定表" width="900" height="1949" loading="lazy">
+        <div><span class="no">05</span><h3>アプリのインストールは要りません</h3><p>現場はいつものLINE、事務所はブラウザ。スマホに入れる手間がありません。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="price">
+  <div class="wrap" style="max-width:720px">
+    <h2><span class="nb">料金は、</span><b class="nb">登録人数で決まる月額だけ</b></h2>
+    <table class="price">
+      <thead><tr><th scope="col">プラン</th><th scope="col">登録できる人数</th><th scope="col" style="text-align:right">月額（税抜）</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">TRY</th><td>10名まで</td><td class="yen">11,000<small>円</small></td></tr>
+        <tr><th scope="row">LITE</th><td>25名まで</td><td class="yen">25,000<small>円</small></td></tr>
+        <tr><th scope="row">STANDARD</th><td>35名まで</td><td class="yen">33,250<small>円</small></td></tr>
+        <tr><th scope="row">PREMIUM</th><td>50名まで</td><td class="yen">45,000<small>円</small></td></tr>
+        <tr><th scope="row">VIP</th><td>上限なし</td><td class="yen">55,000<small>円</small></td></tr>
+      </tbody>
+    </table>
+    <ul class="pnotes">
+      <li>最低契約期間なし・1名から</li>
+      <li>解約手数料・違約金なし</li>
+      <li>協力会社の作業員は、元請の人数に数えません</li>
+      <li>初期費用は御社に合わせてお見積り（最大20万円）</li>
+    </ul>
+    <p class="fine">※税抜・2026年9月時点。解約月の月額はかかります。協力会社側にも別途契約が必要です。</p>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <h2><span class="nb">はじめてでも、</span><b class="nb">安心して始められます</b></h2>
+    <div class="safe">
+      <div><b>初期設定・操作説明は本部</b><span>専門知識は要りません。</span></div>
+      <div><b>データは毎日バックアップ</b><span>別の場所へ毎日保管しています。</span></div>
+      <div><b>企業ログインは2段階認証</b><span>データは会社ごとに分けて守ります。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="last">
+  <div class="wrap">
+    <h2><span class="nb">まずは、</span><b class="nb">気軽に聞いてみてください。</b></h2>
+    <p><span class="nb">「うちの人数だといくら？」</span><span class="nb">「今の日報のやり方のままで使える？」</span><span class="nb">そんな質問だけでも大丈夫です。</span></p>
+    <div class="ctas">
+      <a class="btn lineb" href="https://lin.ee/6gVJ9Q2" target="_blank" rel="noopener"><span>LINEで相談する<small>友だち追加して、トークで気軽に</small></span></a>
+      <a class="btn demo" href="https://app.reposul.com/demo" target="_blank" rel="noopener"><span>デモを試す<small>登録なし・ボタンひとつで</small></span></a>
+      <a class="btn ask" href="https://app.reposul.com/demo/contact?type=inquiry" target="_blank" rel="noopener">メールで問い合わせる</a>
+      <p class="note">電話番号は入れなくても大丈夫です。</p>
+    </div>
+  </div>
+</section>
+
+<footer><a href="index.html">トップ</a><a href="home.html">詳しくはこちら</a><br>© 株式会社SIXMATE</footer>
+
+<nav class="dock" aria-label="相談・デモ">
+  <a class="btn lineb" href="https://lin.ee/6gVJ9Q2" target="_blank" rel="noopener">LINEで相談</a>
+  <a class="btn demo" href="https://app.reposul.com/demo" target="_blank" rel="noopener">デモを試す</a>
+</nav>
+<script src="track.js" defer></script>
+</body>
+</html>

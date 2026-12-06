@@ -261,6 +261,7 @@ button.hint{border:0;font-family:inherit;cursor:pointer}
 .finale .lede{margin-inline:auto}
 .finale .end{justify-content:center}
 .finale .btn.line{box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.line-app{background:#06c755;color:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
 .finale .btn.fill{position:relative;min-height:60px;padding:0 34px;font-size:18px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
 .finale .end{margin-top:52px}
 .finale .btn.fill:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
@@ -303,6 +304,7 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
   .end{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .end .btn{padding:0 8px}
   .end .btn.fill{grid-column:1/-1;min-height:60px;font-size:18px}
+  .end .btn.line-app{grid-column:1/-1}
   .sfx{left:10px;right:auto}
   .ph{border-radius:24px;padding:6px}
   .sc{border-radius:18px}
@@ -667,6 +669,7 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
         <p class="lede"><span class="nb">デモはログイン不要です。</span><span class="nb">ご質問・資料請求は、</span><span class="nb">お問い合わせからどうぞ。</span></p>
         <div class="end">
           <span class="push"><span class="pochi" aria-hidden="true">ポチッ！</span><a class="btn fill" href="https://app.reposul.com/demo" target="_blank" rel="noopener">デモを試す</a></span>
+          <a class="btn line-app" href="https://lin.ee/6gVJ9Q2" target="_blank" rel="noopener">LINEで相談</a>
           <a class="btn line" href="https://app.reposul.com/demo/contact?type=inquiry" target="_blank" rel="noopener">お問い合わせ</a>
           <a class="btn line" href="https://app.reposul.com/demo/contact?type=document" target="_blank" rel="noopener">資料請求</a>
         </div>
@@ -1042,5 +1045,6 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
 })();
 </script>
 
+<script src="track.js" defer></script>
 </body>
 </html>
