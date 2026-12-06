@@ -348,6 +348,10 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
 .vs-card.is-rp .vs-up{color:var(--green)}
 .vs-card>dl:last-child{padding-bottom:22px;margin-top:8px;border-top:1px solid var(--line)}
 .vs-note{margin-top:18px;font-size:13px;color:var(--soft)}
+.vs-ask{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 18px;background:var(--green);color:#fff;font-weight:900;font-size:15px;text-decoration:none;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.vs-card>dl:first-of-type{padding-bottom:14px}
+.vs-ask::after{content:"→";margin-left:8px}
+.vs-ask:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 @media (max-width:760px){.vs-grid{grid-template-columns:minmax(0,1fr)}.vs-card dl,.vs-total,.vs-up{margin-inline:16px}.vs-card dl{padding:0;margin-inline:16px}.vs-card h3{padding:10px 16px}}
 @media (max-width:560px){ .vs-card ul{font-size:13px;} .vs-up{font-size:12px; text-align:left;} .vs-card li span{text-wrap:pretty;} }
 /* ヘッダー：ロゴの横にアプリの切り替え（PC の広い画面だけ） */
@@ -636,7 +640,7 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
         <div class="vs-card is-rp">
           <h3>レポスル</h3>
           <dl>
-            <dt>初期費用</dt><dd><b>最大20万円</b><small>初期設定は本部がお手伝いします</small></dd>
+            <dt>初期費用</dt><dd><b>御社に合わせてお見積り</b><small>初期設定・操作説明をどこまで本部が行うかで決まります（最大20万円）。「まずは金額だけ知りたい」でも大丈夫です。</small><a class="vs-ask" href="https://app.reposul.com/demo/contact?type=inquiry&amp;topic=price" target="_blank" rel="noopener">御社の初期費用を聞いてみる（無料）</a></dd>
             <dt>毎月かかる費用</dt><dd><b>プランの月額だけ</b><small>登録できる人数で選ぶ5つのプラン。サーバー・データベース・毎日のバックアップも月額の中に入っています</small></dd>
           </dl>
           <p class="vs-total"><span>毎月の合計</span><b>最大5.5万円のみ</b></p>

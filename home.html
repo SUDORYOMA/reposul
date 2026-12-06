@@ -545,6 +545,10 @@ footer a:hover{color:#fff;}
 .vs-card.is-rp .vs-up{color:var(--c-green-700);}
 .vs-card>dl:last-child{padding-bottom:22px; margin-top:8px; border-top:1px solid var(--c-line);}
 .vs-note{font-size:12px; color:var(--c-ink-soft); margin-top:20px;}
+.vs-ask{display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:10px; padding:0 20px; border-radius:999px; background:var(--c-orange-500); color:#fff; font-weight:700; font-size:14.5px; text-decoration:none; box-shadow:0 10px 24px -8px rgba(255,122,26,.55); transition:transform .25s var(--ease);}
+.vs-card>dl:first-of-type{padding-bottom:14px}
+.vs-ask::after{content:"→";}
+.vs-ask:hover{transform:translateY(-2px);}
 @media (max-width:560px){ .vs-card dl{padding:0 16px;} .vs-total,.vs-up{margin-inline:16px;} }
 @media (max-width:560px){ .vs-card ul{font-size:13px;} .vs-up{font-size:12px; text-align:left;} .vs-card li span{text-wrap:pretty;} }
 .price-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:8px;}
@@ -1048,7 +1052,7 @@ footer a:hover{color:#fff;}
       ※表示金額は税抜・2026年9月時点のものです。最新の詳細は<a href="blog/pricing.html">料金についての記事</a>をご覧ください。<br>
       ※協力会社の作業員は元請け側の登録人数にはカウントされません（協力会社側にも別途契約が必要です）。<br>
       ※最低契約期間・最低利用人数はありません。1名から利用可能です。解約手数料・違約金はかかりません（解約月の月額は発生します）。<br>
-      ※初期費用は導入形態により異なります。
+      ※初期費用は導入の形により異なります（最大20万円）。御社の場合の金額は、<a href="https://app.reposul.com/demo/contact?type=inquiry&amp;topic=price" target="_blank" rel="noopener">お問い合わせ</a>でお伝えします。
     </p>
     <div class="price-cta reveal">
       <a class="btn btn-secondary" href="blog/pricing.html">料金の詳しい解説を見る →</a>
@@ -1084,7 +1088,7 @@ footer a:hover{color:#fff;}
         <div class="vs-card is-rp">
           <h3>レポスル</h3>
           <dl>
-            <dt>初期費用</dt><dd><b>最大20万円</b><small>初期設定は本部がお手伝いします</small></dd>
+            <dt>初期費用</dt><dd><b>御社に合わせてお見積り</b><small>初期設定・操作説明をどこまで本部が行うかで決まります（最大20万円）。「まずは金額だけ知りたい」でも大丈夫です。</small><a class="vs-ask" href="https://app.reposul.com/demo/contact?type=inquiry&amp;topic=price" target="_blank" rel="noopener">御社の初期費用を聞いてみる（無料）</a></dd>
             <dt>毎月かかる費用</dt><dd><b>プランの月額だけ</b><small>登録できる人数で選ぶ5つのプラン。サーバー・データベース・毎日のバックアップも月額の中に入っています</small></dd>
           </dl>
           <p class="vs-total"><span>毎月の合計</span><b>最大5.5万円のみ</b></p>
