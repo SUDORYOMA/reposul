@@ -36,6 +36,6 @@
 
 ## 広告から問い合わせを増やす（2026-12-06 利用者と決定）
 - 広告から来た人のための短いページ `start.html`（noindex。スライドなしで お悩み → できること → 料金 → 安心 → ボタン。スマホは下に「LINEで相談」「デモを試す」が残る）。広告のリンク先はここにする
-- 「LINEで相談」は公式LINE https://lin.ee/6gVJ9Q2（start.html・トップの最後・詳しくの問い合わせ欄）。代理店募集（agent.html）は代理店応募用の LINE のまま（lin.ee/vdqIVphA）
+- 「LINEで相談」は公式LINE https://lin.ee/6gVJ9Q2（start.html・トップの最後・詳しくの問い合わせ欄）。代理店募集（agent.html）は代理店応募用の LINE のまま（lin.ee/ub2rCEa）
 - 計測は `track.js`（全ページの </body> の前）：LINE・デモ・問い合わせのボタンを押したら Google 広告へ cta_line・cta_demo・cta_contact。コンバージョンのラベルをもらったら track.js の LABELS に入れる
 - 問い合わせを送り終えた画面（app.reposul.com/demo/contact?…&sent=1）はアプリ側でタグを置いた。電話番号は任意
