@@ -58,7 +58,7 @@ button.btn{border:0;font-family:inherit;cursor:pointer}
   visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s linear .45s}
 .scene.on{visibility:visible;opacity:1;transition:opacity .45s ease,visibility 0s}
 /* 下の料金などを見ている間は、舞台の場面を描かない（iPhone の Safari が描けなくなって真っ黒になるのを防ぐ） */
-.stage.sleep .scene{display:none}
+.stage.sleep .scene,.scene.far{display:none}
 .bg{position:absolute;inset:0;z-index:-1;background:#fff center/cover no-repeat;transform:scale(1.07);transition:transform 1.3s var(--ease)}
 .scene.on .bg{transform:none}
 
@@ -104,7 +104,7 @@ h1,h2,h3,p{margin:0}
 .sv img.cut{width:106%;max-width:none;margin:-2.9% 0 0 -3%}
 .foot{position:absolute;left:-1.5%;top:100%;width:103%;aspect-ratio:1/.44;transform-style:preserve-3d;transform-origin:50% 0;transform:rotateX(90deg);border-radius:4px 4px 14px 14px;background:linear-gradient(#d7d9dd,#d7d9dd) 50% 92%/26% 26% no-repeat,linear-gradient(#aeb0b5,#aeb0b5) 50% 92.6%/26.6% 27.6% no-repeat,linear-gradient(#1b1c1f,#1b1c1f) 50% 9%/88% 58% no-repeat,linear-gradient(#c6c8cd,#dfe1e5 60%,#cfd1d6)}
 .foot::before{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;transform-origin:50% 100%;transform:rotateX(-90deg);background:linear-gradient(#b4b6bb,#6f7176);border-radius:0 0 8px 8px}
-.foot::after{content:"";position:absolute;inset:-6% -4% -14%;transform:translateZ(-3px);background:rgba(0,20,20,.5);filter:blur(16px);border-radius:30px}
+.foot::after{content:"";position:absolute;inset:-12% -10% -22%;transform:translateZ(-3px);background:radial-gradient(closest-side,rgba(0,20,20,.45),rgba(0,20,20,.25) 60%,rgba(0,20,20,0));border-radius:30px}
 .foot b{position:absolute;left:6%;right:6%;top:6%;height:59%;background:repeating-linear-gradient(0deg,transparent 0 13.2%,#c9cbd0 13.2% 16.66%),repeating-linear-gradient(90deg,transparent 0 6.2%,#c9cbd0 6.2% 7.14%)}
 .sheet{background:#fff;box-shadow:0 0 0 3px var(--ink),9px 9px 0 var(--ink)}
 .combo.roster{width:min(86cqw,calc((100cqh - 26px)*1.414),1000px)}
@@ -918,6 +918,8 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
   function load(i) {
     scenes.forEach(function (sc, k) {
       var near = k >= i - 1 && k <= i + 1, el = sc.querySelector(".bg");
+      // 離れた場面は描かない（立体の画面をいくつも重ねると iPhone の Safari が描けなくなる）
+      sc.classList.toggle("far", !near);
       if (near) {
         if (el.dataset.src) { el.style.backgroundImage = "url(" + el.dataset.src + ")"; delete el.dataset.src; }
         [].forEach.call(sc.querySelectorAll("img[data-src]"), function (im) { im.src = im.dataset.src; delete im.dataset.src; });
@@ -965,7 +967,9 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
     if (dir < 0 && cur === 0) return;
     show(cur + dir);
   }
-  function back() { window.scrollTo(0, 0); pin(true); lockUntil = performance.now() + STEP_MS; }
+  // 舞台を描き直させる（iPhone の Safari が戻ったときに描けず真っ黒のままになることがあるため）
+  function repaint() { stage.style.display = "none"; void stage.offsetHeight; stage.style.display = ""; }
+  function back() { window.scrollTo(0, 0); pin(true); load(cur); repaint(); lockUntil = performance.now() + STEP_MS; }
   // 機能一覧・はじめのコマから、その場面へ（下の料金などを見ていても戻る）
   function jump(i) {
     closeMenu();
@@ -1045,10 +1049,13 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) {
       var vis = es[es.length - 1].isIntersecting;
-      if (vis) { stage.classList.remove("sleep"); if (cur >= 0) load(cur); }
+      if (vis) { stage.classList.remove("sleep"); if (cur >= 0) load(cur); repaint(); }
       else { stage.classList.add("sleep"); load(-10); }
     }).observe(stage);
   }
+
+  // 前のページから「戻る」で来たとき（Safari はページをそのまま取っておく）も描き直す
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { load(cur); repaint(); } });
 
   root.classList.add("locked");
   dots[0].setAttribute("aria-current", "true");
