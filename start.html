@@ -106,19 +106,27 @@ h2 b{color:var(--green)}
 .proof{display:inline-flex;align-items:baseline;gap:6px;margin:0 0 14px;padding:4px 12px;background:#fff;border:2px solid var(--ink);font-weight:700;font-size:14px}
 .proof b{font-family:var(--sfx);font-weight:400;font-size:22px;color:var(--green);line-height:1}
 /* これまで → レポスル */
-.vs{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.vs li{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:8px}
-.vs li>span{background:#fff;border:2px solid var(--ink);padding:10px 12px;font-size:14px;line-height:1.5}
-.vs li>span small{display:block;font-size:11.5px;font-weight:900;letter-spacing:.04em;margin-bottom:2px}
-.vs .old{color:var(--soft);background:#efefea}
-.vs .old small{color:#8a8a82}
-.vs .new{border-color:var(--deep);background:var(--mint);font-weight:700}
-.vs .new small{color:var(--green)}
-.vs i{align-self:center;font-style:normal;font-weight:900;color:var(--green)}
-.vs-head{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-bottom:8px;font-weight:900;font-size:14px;text-align:center}
-.vs-head span:first-child{color:var(--soft)}
-.vs-head span:last-child{color:var(--green)}
-.vs-head i{visibility:hidden;font-style:normal}
+.vs{margin:0;padding:0;list-style:none;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.vs li{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line);padding:14px 16px 15px}
+.vs li:last-child{border-bottom:0}
+.vs .k{justify-self:start;background:var(--ink);color:#fff;font-weight:900;font-size:12px;line-height:1.5;padding:1px 9px;letter-spacing:.06em;margin-bottom:8px}
+.vs .k br{display:none}
+.vs .c{padding:0}
+.vs .old{display:flex;gap:8px;align-items:baseline;margin:0;font-size:13px;color:#8a8a82;line-height:1.5}
+.vs .old::before{content:"これまで";flex:none;font-size:10.5px;font-weight:900;color:#8a8a82;border:1px solid #c9c9c1;padding:0 5px;line-height:1.6}
+.vs .old span{text-decoration:line-through;text-decoration-color:rgba(192,57,43,.55);text-decoration-thickness:1.5px}
+.vs .new{display:flex;gap:10px;align-items:center;margin:8px 0 0;font-size:17px;font-weight:900;color:var(--ink);line-height:1.45}
+.vs .new::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") 50% 50%/14px no-repeat}
+.vs .new b{color:var(--green);font-weight:900}
+@media (min-width:760px){
+  .vs li{grid-template-columns:110px 1fr;padding:0}
+  .vs .k{justify-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;margin:0;font-size:13px;padding:8px 6px;line-height:1.35}
+  .vs .k br{display:inline}
+  .vs .c{display:grid;grid-template-columns:1fr auto 1.1fr;align-items:center;gap:18px;padding:16px 22px}
+  .vs .c::after{content:"→";grid-column:2;grid-row:1;color:var(--green);font-weight:900;font-size:20px}
+  .vs .old{grid-column:1;grid-row:1;font-size:14px}
+  .vs .new{grid-column:3;grid-row:1;margin:0;font-size:18px}
+}
 /* AIで自社制作との比べ */
 .ai2{display:grid;gap:14px}
 @media (min-width:760px){.ai2{grid-template-columns:1fr 1fr}}
@@ -218,14 +226,13 @@ footer a{margin:0 8px}
 <section class="block" style="padding-top:0">
   <div class="wrap" style="max-width:820px">
     <h2><span class="nb">毎日の仕事が、</span><b class="nb">こう変わります</b></h2>
-    <div class="vs-head" aria-hidden="true"><span>これまで</span><i>→</i><span>レポスル</span></div>
     <ul class="vs">
-      <li><span class="old"><small>日報</small>紙やLINEの写真で届き、事務所で打ち直す</span><i aria-label="から">→</i><span class="new"><small>日報</small>予定表からワンプッシュ</span></li>
-      <li><span class="old"><small>作業員</small>名前を1人ずつ手で書く</span><i aria-label="から">→</i><span class="new"><small>作業員</small>QRコードを読むだけで追加</span></li>
-      <li><span class="old"><small>集計</small>月末にExcelへ打ち込んで数える</span><i aria-label="から">→</i><span class="new"><small>集計</small>日報から自動。出勤簿・出面帳もいつでも</span></li>
-      <li><span class="old"><small>請求書</small>工数と単価を調べて手で作る</span><i aria-label="から">→</i><span class="new"><small>請求書</small>日報の工数と前回の単価から作れる</span></li>
-      <li><span class="old"><small>提出の確認</small>出ていない人に電話で催促</span><i aria-label="から">→</i><span class="new"><small>提出の確認</small>予定表の色で、まだの日報がひと目で分かる</span></li>
-      <li><span class="old"><small>協力会社</small>紙やLINEで名簿・日報をやり取り</span><i aria-label="から">→</i><span class="new"><small>協力会社</small>連携すると日報・作業員をそのまま共有</span></li>
+      <li><span class="k">日報</span><div class="c"><p class="old"><span>紙やLINEの写真で届き、事務所で打ち直す</span></p><p class="new"><span><b>予定表から</b>ワンプッシュ</span></p></div></li>
+      <li><span class="k">作業員</span><div class="c"><p class="old"><span>名前を1人ずつ手で書く</span></p><p class="new"><span><b>QRコード</b>を読むだけで追加</span></p></div></li>
+      <li><span class="k">集計</span><div class="c"><p class="old"><span>月末にExcelへ打ち込んで数える</span></p><p class="new"><span>日報から<b>自動</b>。出勤簿・出面帳もいつでも</span></p></div></li>
+      <li><span class="k">請求書</span><div class="c"><p class="old"><span>工数と単価を調べて手で作る</span></p><p class="new"><span>日報の工数と<b>前回の単価</b>から作れる</span></p></div></li>
+      <li><span class="k">提出の<br>確認</span><div class="c"><p class="old"><span>出ていない人に電話で催促</span></p><p class="new"><span>予定表の<b>色</b>で、まだの日報がひと目で分かる</span></p></div></li>
+      <li><span class="k">協力会社</span><div class="c"><p class="old"><span>紙やLINEで名簿・日報をやり取り</span></p><p class="new"><span><b>連携</b>すると日報・作業員をそのまま共有</span></p></div></li>
     </ul>
   </div>
 </section>
