@@ -52,6 +52,20 @@ img{max-width:100%;height:auto;display:block}
 h1{margin:12px 0 10px;font-family:var(--sfx);font-weight:400;font-size:clamp(34px,9vw,56px);line-height:1.2;letter-spacing:.01em}
 h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--yellow) 58%)}
 .hero p.lead{margin:0 0 20px;font-size:16px;color:var(--soft);font-weight:700}
+/* ひと目で分かる流れ（LINE → 自動で集計 → 請求書） */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;gap:4px;margin:4px 0 20px;max-width:520px}
+.flow figure{margin:0;text-align:center}
+.flow .shot{display:block;height:118px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.flow .shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.flow .shot.ph img{object-position:top center}
+.flow .shot.zoom img{width:250%;height:auto;max-width:none;object-fit:initial}
+.flow .shot.z1 img{transform:translate(-25%,-3%)}
+.flow .shot.z2 img{transform:translate(-27%,-4%)}
+.flow figcaption{margin-top:8px;font-size:12px;font-weight:900;line-height:1.35}
+.flow figcaption b{display:block;font-size:15px;color:var(--green)}
+.flow .to{align-self:center;margin-top:-30px;font-size:18px;font-weight:900;color:var(--green)}
+@media (min-width:480px){.flow .shot{height:150px}.flow figcaption{font-size:13px}.flow figcaption b{font-size:17px}}
+@media (max-width:859px){.hero .phones{display:none}}
 .phones{display:flex;gap:12px;justify-content:center}
 .phones img{width:46%;max-width:230px;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);background:#fff}
 .phones img:nth-child(2){margin-top:28px}
@@ -199,7 +213,13 @@ footer a{margin:0 8px}
       <span class="tag">建設業の日報・工数管理</span>
       <p class="proof" style="margin-top:12px;display:flex;flex-wrap:wrap;width:fit-content"><span class="nb">全国の工業地帯を中心に</span><span class="nb"><b>200</b>社以上が利用中</span></p>
       <h1><span class="nb">日報は<em>LINE</em>で。</span><br><span class="nb">集計は<em>自動</em>で。</span></h1>
-      <p class="lead"><span class="nb">現場はいつものLINEから日報。</span><span class="nb">事務所では出勤簿・出面帳・</span><span class="nb">請求書まで、そのまま作れます。</span></p>
+      <div class="flow" aria-label="現場はLINEで日報、事務所では自動で集計、請求書までそのまま">
+        <figure><span class="shot ph"><img src="lp1/img/p-line.webp" alt="" width="900" height="1949"></span><figcaption>現場<b>LINEで日報</b></figcaption></figure>
+        <span class="to" aria-hidden="true">▶</span>
+        <figure><span class="shot zoom z1"><img src="lp1/img/pc-attendance.webp" alt="" loading="eager"></span><figcaption>事務所<b>自動で集計</b></figcaption></figure>
+        <span class="to" aria-hidden="true">▶</span>
+        <figure><span class="shot zoom z2"><img src="lp1/img/pc-invoice-detail.webp" alt="" loading="eager"></span><figcaption>そのまま<b>請求書</b></figcaption></figure>
+      </div>
       <div class="ctas">
         <a class="btn lineb" href="https://lin.ee/vdqIVphA" target="_blank" rel="noopener"><span>LINEで相談する<small>友だち追加して、トークで気軽に</small></span></a>
         <a class="btn demo" href="https://app.reposul.com/demo" target="_blank" rel="noopener"><span>デモを試す<small>登録なし・ボタンひとつで</small></span></a>
