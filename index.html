@@ -57,6 +57,8 @@ button.btn{border:0;font-family:inherit;cursor:pointer}
 .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(var(--head) + 4px) 16px calc(46px + env(safe-area-inset-bottom,0px));
   visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s linear .45s}
 .scene.on{visibility:visible;opacity:1;transition:opacity .45s ease,visibility 0s}
+/* 下の料金などを見ている間は、舞台の場面を描かない（iPhone の Safari が描けなくなって真っ黒になるのを防ぐ） */
+.stage.sleep .scene{display:none}
 .bg{position:absolute;inset:0;z-index:-1;background:#fff center/cover no-repeat;transform:scale(1.07);transition:transform 1.3s var(--ease)}
 .scene.on .bg{transform:none}
 
@@ -1037,6 +1039,16 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
     if (a.getAttribute("href") === "#top") { pin(true); window.scrollTo(0, 0); lockUntil = 0; show(0); return; }
     leave(document.querySelector(a.getAttribute("href")));
   });
+
+  // 舞台が画面から外れたら（下の料金などを見ている間）、場面の画像を外して描くのもやめる。
+  // 戻ってきたら今の場面の画像を読み直す。iPhone の Safari が下まで見て戻ると真っ黒になる（キーボードだけ見える）のを防ぐ
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      var vis = es[es.length - 1].isIntersecting;
+      if (vis) { stage.classList.remove("sleep"); if (cur >= 0) load(cur); }
+      else { stage.classList.add("sleep"); load(-10); }
+    }).observe(stage);
+  }
 
   root.classList.add("locked");
   dots[0].setAttribute("aria-current", "true");
