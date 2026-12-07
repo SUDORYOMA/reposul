@@ -55,17 +55,27 @@ h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--yellow)
 /* ひと目で分かる流れ（LINE → 自動で集計 → 請求書） */
 .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;gap:4px;margin:4px 0 20px;max-width:520px}
 .flow figure{margin:0;text-align:center}
-.flow .shot{display:block;height:118px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 var(--ink)}
-.flow .shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
-.flow .shot.ph img{object-position:top center}
-.flow .shot.zoom img{width:250%;height:auto;max-width:none;object-fit:initial}
-.flow .shot.z0 img{transform:translate(-25%,-3%)}
-.flow .shot.z1 img{transform:translate(-25%,-3%)}
-.flow .shot.z2 img{transform:translate(-27%,-4%)}
+.flow .no{display:inline-grid;place-items:center;width:22px;height:22px;margin-bottom:6px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:900}
+.flow .pic{display:flex;flex-direction:column;gap:4px;height:112px;padding:7px;border:2px solid var(--ink);border-radius:10px;background:#fff;box-shadow:3px 3px 0 var(--ink);text-align:left;font-weight:900;overflow:hidden}
+.flow .pic .hd{font-size:10px;color:var(--soft)}
+/* 予定表：日付と現場の帯 */
+.flow .cal .row{display:flex;align-items:center;gap:4px;font-size:10px}
+.flow .cal .d{width:16px;flex:none;color:var(--soft);text-align:right}
+.flow .cal .bar{flex:1;border-radius:4px;background:var(--green);color:#fff;padding:2px 5px;white-space:nowrap;overflow:hidden;font-size:10px}
+.flow .cal .bar.b2{background:#3b82c4}
+/* LINE：トークとボタン */
+.flow .line{background:#8cabd9}
+.flow .line .hd{color:#fff}
+.flow .line .msg{align-self:flex-start;background:#fff;border-radius:10px;padding:4px 7px;font-size:10px}
+.flow .line .go{margin-top:auto;border-radius:7px;background:var(--lineg);color:#fff;text-align:center;padding:6px 2px;font-size:12px;box-shadow:0 2px 0 #048a3b}
+/* 集計：名前と日数 */
+.flow .sum .row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:3px;font-size:11px}
+.flow .sum .row b{color:var(--green)}
+.flow .sum .tot{margin-top:auto;display:flex;justify-content:space-between;background:var(--yellow);border-radius:4px;padding:2px 5px;font-size:11px}
 .flow figcaption{margin-top:8px;font-size:12px;font-weight:900;line-height:1.35}
-.flow figcaption b{display:block;font-size:15px;color:var(--green)}
-.flow .to{align-self:center;margin-top:-30px;font-size:18px;font-weight:900;color:var(--green)}
-@media (min-width:480px){.flow .shot{height:150px}.flow figcaption{font-size:13px}.flow figcaption b{font-size:17px}}
+.flow figcaption b{display:block;font-size:16px;color:var(--green)}
+.flow .to{align-self:center;margin-top:-6px;font-size:18px;font-weight:900;color:var(--green)}
+@media (min-width:480px){.flow .pic{height:140px;padding:10px;gap:6px}.flow .pic .hd,.flow .cal .row,.flow .cal .bar,.flow .line .msg{font-size:12px}.flow .sum .row,.flow .sum .tot{font-size:13px}.flow figcaption{font-size:13px}.flow figcaption b{font-size:18px}}
 @media (max-width:859px){.hero .phones{display:none}}
 .phones{display:flex;gap:12px;justify-content:center}
 .phones img{width:46%;max-width:230px;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);background:#fff}
@@ -214,12 +224,12 @@ footer a{margin:0 8px}
       <span class="tag">建設業の日報・工数管理</span>
       <p class="proof" style="margin-top:12px;display:flex;flex-wrap:wrap;width:fit-content"><span class="nb">全国の工業地帯を中心に</span><span class="nb"><b>200</b>社以上が利用中</span></p>
       <h1><span class="nb">日報は<em>LINE</em>で。</span><br><span class="nb">集計は<em>自動</em>で。</span></h1>
-      <div class="flow" aria-label="事務所で予定表を組むと、現場はLINEで日報、集計は自動">
-        <figure><span class="shot zoom z0"><img src="lp1/img/pc-schedule.webp" alt="" loading="eager"></span><figcaption>事務所<b>予定表</b></figcaption></figure>
+      <div class="flow" aria-label="1 事務所が予定表を入れる、2 現場はLINEから日報、3 出勤簿は自動で集計">
+        <figure><span class="no">1</span><div class="pic cal" aria-hidden="true"><span class="hd">予定表</span><span class="row"><span class="d">月</span><span class="bar">品川 5人</span></span><span class="row"><span class="d">火</span><span class="bar">品川 5人</span></span><span class="row"><span class="d">水</span><span class="bar b2">横浜 3人</span></span></div><figcaption>事務所が<b>予定を入れる</b></figcaption></figure>
         <span class="to" aria-hidden="true">▶</span>
-        <figure><span class="shot ph"><img src="lp1/img/p-report-edit.webp" alt="" width="900" height="1949"></span><figcaption>現場はLINEで<b>日報</b></figcaption></figure>
+        <figure><span class="no">2</span><div class="pic line" aria-hidden="true"><span class="hd">LINE</span><span class="msg">今日は品川</span><span class="go">日報を作る</span></div><figcaption>現場は<b>LINEで日報</b></figcaption></figure>
         <span class="to" aria-hidden="true">▶</span>
-        <figure><span class="shot zoom z1"><img src="lp1/img/pc-attendance.webp" alt="" loading="eager"></span><figcaption>自動で<b>集計</b></figcaption></figure>
+        <figure><span class="no">3</span><div class="pic sum" aria-hidden="true"><span class="hd">出勤簿（今月）</span><span class="row">山田<b>22日</b></span><span class="row">佐藤<b>20日</b></span><span class="tot">合計<span>42人工</span></span></div><figcaption>自動で<b>集計</b></figcaption></figure>
       </div>
       <div class="ctas">
         <a class="btn lineb" href="https://lin.ee/vdqIVphA" target="_blank" rel="noopener"><span>LINEで相談する<small>友だち追加して、トークで気軽に</small></span></a>
