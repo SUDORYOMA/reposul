@@ -137,6 +137,9 @@ h2 b{color:var(--green)}
 .ai2 dt{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--soft)}
 .ai2 dd{margin:2px 0 0;font-weight:900;font-size:16px}
 .ai2 dd small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+.ai2 .cost{list-style:none;margin:4px 0 6px;padding:0;font-size:14px;font-weight:500}
+.ai2 .cost li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.ai2 .cost b{white-space:nowrap;font-weight:900}
 .ai2 .sum{display:flex;justify-content:space-between;align-items:baseline;margin:0 16px;padding:10px 0 14px;border-top:3px solid var(--ink);font-weight:700}
 .ai2 .sum b{font-size:22px;font-weight:900;color:#c0392b}
 .ai2 .rp .sum b{color:var(--deep)}
@@ -295,7 +298,14 @@ footer a{margin:0 8px}
         <h3>AIで自社制作</h3>
         <dl>
           <dt>初期費用</dt><dd>製作費 ＋ 制作時間<small>アプリを作る費用と、作る人の時間</small></dd>
-          <dt>毎月かかる費用</dt><dd>AI利用料・サーバー・データベース・バックアップ・メール・セキュリティなど<small>データの量が増えるほど、さらに上がります</small></dd>
+          <dt>毎月かかる費用</dt><dd><ul class="cost">
+            <li><span>AI利用料</span><b>1万円以上</b></li>
+            <li><span>サーバー費用</span><b>5千円以上</b></li>
+            <li><span>データベース費用</span><b>1万円以上</b></li>
+            <li><span>バックアップ保管用クラウド</span><b>5千円以上</b></li>
+            <li><span>ドメイン・メール・LINE の通知など</span><b>1万円以上</b></li>
+            <li><span>セキュリティソフト</span><b>1万円以上</b></li>
+          </ul><small>データの量が増えるほど、さらに上がります</small></dd>
           <dt>サポート・保守</dt><dd>ずっと自社で<small>バージョンアップに合わせた手直しを続けることになります</small></dd>
         </dl>
         <p class="sum"><span>毎月の目安</span><b>5万円以上</b></p>
