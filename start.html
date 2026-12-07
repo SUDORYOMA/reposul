@@ -77,6 +77,11 @@ h2 b{color:var(--green)}
 .feat h3{margin:2px 0 6px;font-size:18px;font-weight:900;line-height:1.4}
 .feat p{margin:0;font-size:14px;color:var(--soft)}
 .feat.wide{grid-template-columns:1fr}
+.feat.key{border-color:var(--lineg);box-shadow:6px 6px 0 var(--lineg);background:#f0fbf4;position:relative}
+.feat.key::before{content:"いちばんの特長";position:absolute;top:-13px;left:12px;background:var(--lineg);color:#fff;font-weight:900;font-size:12px;padding:2px 10px;border:2px solid var(--ink)}
+.feat.key h3{font-size:20px}
+.feat.key .pt{margin-top:8px;font-weight:900;color:var(--deep)}
+@media (min-width:760px){.feat.key{grid-column:1/-1;grid-template-columns:26% 1fr}.feat.key h3{font-size:24px}}
 @media (min-width:760px){.feat.wide{grid-column:1/-1;grid-template-columns:1fr 1fr}}
 
 /* 料金 */
@@ -228,25 +233,25 @@ footer a{margin:0 8px}
 <section class="block" style="padding-top:0">
   <div class="wrap">
     <div class="feats">
+      <div class="feat key">
+        <img src="lp1/img/p-line.webp" alt="公式LINEのメニュー。「日報を作る」ボタンが大きく出ている" width="900" height="1949" loading="lazy">
+        <div><span class="no">01</span><h3><span class="nb">いつものLINEから、</span><span class="nb">そのまま</span><span class="nb">日報を作成</span></h3><p>公式LINEのメニューの「日報を作る」を押すだけ。ID・パスワードを毎回入れる必要も、アプリのインストールもありません。</p><p class="pt">現場の人が覚えることは、ほぼゼロ。</p></div>
+      </div>
       <div class="feat">
         <img src="lp1/img/p-schedule-open.webp" alt="予定の中身と「日報を作る」ボタン" width="900" height="1949" loading="lazy">
-        <div><span class="no">01</span><h3>予定から、日報がほぼ入った状態で始まる</h3><p>現場・時間・作業員が入った日報ができます。現場の人は確かめてサインするだけ。</p></div>
+        <div><span class="no">02</span><h3>予定から、日報がほぼ入った状態で始まる</h3><p>現場・時間・作業員が入った日報ができます。現場の人は確かめてサインするだけ。</p></div>
       </div>
       <div class="feat">
         <img src="lp1/img/p-qr.webp" alt="作業員のQRコード" width="900" height="1949" loading="lazy">
-        <div><span class="no">02</span><h3>作業員はQRを読むだけで追加</h3><p>名前を探して打ち込む手間がありません。</p></div>
+        <div><span class="no">03</span><h3>作業員はQRを読むだけで追加</h3><p>名前を探して打ち込む手間がありません。</p></div>
       </div>
       <div class="feat wide">
         <img src="lp1/img/pc-attendance.webp" alt="集計の出勤簿の画面" width="2400" height="1499" loading="lazy">
-        <div><span class="no">03</span><h3>出勤簿・出面帳は、日報から自動で</h3><p>月末を待たずに、いつでも工数を確認できます。Excel・PDFでも出せます。</p></div>
+        <div><span class="no">04</span><h3>出勤簿・出面帳は、日報から自動で</h3><p>月末を待たずに、いつでも工数を確認できます。Excel・PDFでも出せます。</p></div>
       </div>
       <div class="feat">
         <img src="lp1/img/c-invoices.webp" alt="請求書を作る画面" width="900" height="1949" loading="lazy">
-        <div><span class="no">04</span><h3>請求書も、日報の工数から</h3><p>質問に答えていくだけで、元請会社ごとの請求書ができます。</p></div>
-      </div>
-      <div class="feat">
-        <img src="lp1/img/p-schedule-mine.webp" alt="現場の人の予定表" width="900" height="1949" loading="lazy">
-        <div><span class="no">05</span><h3>アプリのインストールは要りません</h3><p>現場はいつものLINE、事務所はブラウザ。スマホに入れる手間がありません。</p></div>
+        <div><span class="no">05</span><h3>請求書も、日報の工数から</h3><p>質問に答えていくだけで、元請会社ごとの請求書ができます。</p></div>
       </div>
     </div>
   </div>
