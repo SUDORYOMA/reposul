@@ -108,6 +108,8 @@ h2 b{color:var(--green)}
 .feat.key .pt{margin-top:8px;font-weight:900;color:var(--deep)}
 @media (min-width:760px){.feat.key{grid-column:1/-1;grid-template-columns:26% 1fr}.feat.key h3{font-size:24px}}
 @media (min-width:760px){.feat.wide{grid-column:1/-1;grid-template-columns:1fr 1fr}}
+/* PC：01 と 05 は横いっぱいで、スマホの画面は小さめに（間延びさせない） */
+@media (min-width:760px){.feat.key,.feat.solo{grid-column:1/-1;grid-template-columns:210px 1fr;gap:28px;padding:18px 28px}.feat.solo h3{font-size:22px}.feat.key p,.feat.solo p{font-size:15px}.feat.key img,.feat.solo img{width:100%;height:360px;object-fit:cover;object-position:top}.feat.key img{object-position:bottom}}
 
 /* 料金 */
 .price{width:100%;border-collapse:collapse;background:#fff;border:3px solid var(--ink)}
@@ -258,7 +260,7 @@ footer a{margin:0 8px}
   </div>
 </section>
 <section class="block" style="padding-top:0">
-  <div class="wrap" style="max-width:820px">
+  <div class="wrap">
     <h2><span class="nb">毎日の仕事が、</span><b class="nb">こう変わります</b></h2>
     <ul class="vs">
       <li><span class="k">日報</span><div class="c"><p class="old"><span>紙やLINEの写真で届き、事務所で打ち直す</span></p><p class="new"><span><b>予定表から</b>ワンプッシュ</span></p></div></li>
@@ -290,7 +292,7 @@ footer a{margin:0 8px}
         <img src="lp1/img/pc-attendance.webp" alt="集計の出勤簿の画面" width="2400" height="1499" loading="lazy">
         <div><span class="no">04</span><h3>出勤簿・出面帳は、日報から自動で</h3><p>月末を待たずに、いつでも工数を確認できます。Excel・PDFでも出せます。</p></div>
       </div>
-      <div class="feat">
+      <div class="feat solo">
         <img src="lp1/img/c-invoices.webp" alt="請求書を作る画面" width="900" height="1949" loading="lazy">
         <div><span class="no">05</span><h3>請求書も、日報の工数から</h3><p>質問に答えていくだけで、元請会社ごとの請求書ができます。</p></div>
       </div>
@@ -299,7 +301,7 @@ footer a{margin:0 8px}
 </section>
 
 <section class="block" id="price">
-  <div class="wrap" style="max-width:720px">
+  <div class="wrap">
     <h2><span class="nb">料金は、</span><b class="nb">登録人数で決まる月額だけ</b></h2>
     <table class="price">
       <thead><tr><th scope="col">プラン</th><th scope="col">登録できる人数</th><th scope="col" style="text-align:right">月額（税抜）</th></tr></thead>
@@ -322,7 +324,7 @@ footer a{margin:0 8px}
 </section>
 
 <section class="block" style="padding-top:0">
-  <div class="wrap" style="max-width:820px">
+  <div class="wrap">
     <h2><span class="nb">AIで自社制作するより、</span><b class="nb">レポスルが安心な理由</b></h2>
     <div class="ai2">
       <div>
@@ -376,7 +378,7 @@ footer a{margin:0 8px}
   </div>
 </section>
 <section class="block" style="padding-top:0">
-  <div class="wrap" style="max-width:820px">
+  <div class="wrap">
     <h2><span class="nb">よくある</span><b class="nb">ご質問</b></h2>
     <div class="qa">
       <details><summary>アプリのインストールは必要ですか？</summary><p>いいえ。現場の方はLINE、事務所の方はブラウザ（パソコン推奨）で使えます。</p></details>
