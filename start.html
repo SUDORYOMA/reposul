@@ -201,6 +201,102 @@ footer a{margin:0 8px}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(246,247,243,.96);border-top:2px solid var(--ink)}
 .dock .btn{min-height:48px;font-size:15px;box-shadow:3px 3px 0 var(--ink);border-width:2px}
 @media (min-width:860px){.dock{display:none}body{padding-bottom:0}}
+
+.topbtns{display:flex;gap:8px;align-items:center}
+.pconly{display:none}
+
+/* ===== PC 表示（1024px 以上）：横幅を使った並びにする（2026-12-08 利用者と決定） ===== */
+@media (min-width:1024px){
+  body{font-size:17px}
+  .wrap{max-width:1180px;padding:0 32px}
+  /* ヘッダー：上に残し、相談・デモのボタンも出す（PC は下のボタンが無いため） */
+  .top{position:sticky;top:0;z-index:30;max-width:none;padding:12px max(32px,calc((100% - 1180px)/2 + 32px));background:rgba(246,247,243,.95);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
+  .top img{width:140px}
+  .pconly{display:inline-block}
+  .top a.small{font-size:15px;padding:8px 16px;box-shadow:3px 3px 0 var(--ink)}
+  .top a.lineh{background:var(--lineg);color:#fff;border-color:var(--ink)}
+  .top a.demoh{background:var(--green);color:#fff}
+  /* はじめ */
+  .hero{padding:44px 0 24px}
+  .hero .wrap{grid-template-columns:1.15fr .85fr;gap:48px}
+  h1{font-size:clamp(54px,5.2vw,76px);margin:16px 0 22px}
+  .flow{max-width:620px;gap:8px}
+  .flow .pic{height:160px;padding:12px}
+  .ctas{max-width:620px}
+  .btn{min-height:64px;font-size:19px}
+  .phones img{max-width:250px}
+  /* 見出し・余白 */
+  section.block{padding:72px 0}
+  h2{font-size:42px;margin-bottom:30px}
+  /* お悩み：2×2 */
+  .pains{grid-template-columns:1fr 1fr;gap:16px}
+  .pains li{padding:22px 22px 22px 58px;font-size:19px}
+  .pains li::before{left:22px;top:20px;font-size:24px}
+  .arrow{margin-top:40px;font-size:38px}
+  /* これまで → レポスル */
+  .vs li{grid-template-columns:140px 1fr}
+  .vs .k{font-size:15px}
+  .vs .c{padding:20px 28px}
+  .vs .old{font-size:15px}
+  .vs .new{font-size:20px}
+  /* できること：01 は横いっぱい、02・03・05 は3つ並べ、04 は大きく */
+  .feats{grid-template-columns:repeat(3,1fr);grid-template-areas:"k k k" "a b c" "w w w";gap:26px}
+  .feat.key{grid-area:k;grid-template-columns:250px 1fr;gap:48px;padding:26px 48px}
+  .feat.key img{height:400px}
+  .feat.key h3{font-size:34px;line-height:1.35}
+  .feat.key p{font-size:17px}
+  .feat.key .pt{font-size:20px}
+  .feat.f2{grid-area:a}.feat.f3{grid-area:b}.feat.f5{grid-area:c}
+  .feat.f2,.feat.f3,.feat.f5{grid-template-columns:1fr;align-content:start;align-items:start;padding:22px;gap:18px}
+  .feat.f2 img,.feat.f3 img,.feat.f5 img{width:62%;height:300px;margin:0 auto;object-fit:cover;object-position:top}
+  .feat.f2 h3,.feat.f3 h3,.feat.f5 h3{font-size:21px}
+  .feat.f2 p,.feat.f3 p,.feat.f5 p{font-size:15px}
+  .feat.wide{grid-area:w;grid-template-columns:1.5fr 1fr;gap:36px;padding:26px 36px}
+  .feat.wide h3{font-size:28px}
+  .feat.wide p{font-size:16px}
+  /* 料金：表と条件を横に */
+  .pricegrid{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;align-items:start}
+  .price th,.price td{padding:16px 20px;font-size:17px}
+  .price thead th{font-size:14px}
+  .price td.yen{font-size:22px}
+  .pside{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:24px 26px}
+  .pside .pnotes{margin:0;gap:14px}
+  .pside .pnotes li{font-size:17px}
+  /* AI との比べ */
+  .ai2{gap:28px}
+  .ai2 h3{font-size:20px;padding:14px 22px}
+  .ai2 dl{padding:10px 22px 18px}
+  .ai2 dd{font-size:18px}
+  .ai2 .cost{font-size:15px}
+  .ai2 .sum{margin:0 22px;padding:14px 0 20px}
+  .ai2 .sum b{font-size:28px}
+  .ai2>div{display:flex;flex-direction:column}
+  .ai2 .sum{margin-top:auto}
+  /* 安心・流れ */
+  .safe{gap:20px}
+  .safe div{padding:22px 24px}
+  .safe b{font-size:19px}
+  .safe span{font-size:15px}
+  .steps{gap:20px}
+  .steps li{padding:22px 22px 22px 72px}
+  .steps li::before{left:22px;top:22px;width:36px;height:36px}
+  .steps b{font-size:18px}
+  .steps span{font-size:15px}
+  /* よくある質問：見出しは左、質問は右 */
+  .faqgrid{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start}
+  .faqgrid h2{position:sticky;top:110px}
+  .qa{padding:0 28px}
+  .qa summary{padding:20px 34px 20px 0;font-size:17px}
+  .qa summary::after{top:18px}
+  .qa p{font-size:15.5px}
+  /* 最後：まん中にそろえ、ボタンは3つ横に */
+  .last{padding:80px 0;text-align:center}
+  .last h2{font-size:46px}
+  .last p{font-size:18px;margin-bottom:30px}
+  .last .ctas{max-width:960px;margin:0 auto;grid-template-columns:1fr 1fr 1fr}
+  .last .ctas .ask{grid-column:auto}
+  .last .ctas .note{grid-column:1/-1}
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16769513601"></script>
@@ -217,7 +313,7 @@ footer a{margin:0 8px}
 <body>
 <header class="top">
   <a href="index.html" aria-label="レポスル トップへ"><img src="lp1/img/logo.webp" alt="シン・レポスル" width="260" height="113"></a>
-  <a class="small" href="https://app.reposul.com/demo/contact?type=inquiry" target="_blank" rel="noopener">お問い合わせ</a>
+  <span class="topbtns"><a class="small pconly lineh" href="https://lin.ee/vdqIVphA" target="_blank" rel="noopener">LINEで相談</a><a class="small pconly demoh" href="https://app.reposul.com/demo" target="_blank" rel="noopener">デモを試す</a><a class="small" href="https://app.reposul.com/demo/contact?type=inquiry" target="_blank" rel="noopener">お問い合わせ</a></span>
 </header>
 
 <section class="hero">
@@ -280,19 +376,19 @@ footer a{margin:0 8px}
         <img src="lp1/img/p-line.webp" alt="公式LINEのメニュー。「日報を作る」ボタンが大きく出ている" width="900" height="1949" loading="lazy">
         <div><span class="no">01</span><h3><span class="nb">いつものLINEから、</span><span class="nb">そのまま</span><span class="nb">日報を作成</span></h3><p>公式LINEのメニューの「日報を作る」を押すだけ。ID・パスワードを毎回入れる必要も、アプリのインストールもありません。</p><p class="pt">現場の人が覚えることは、ほぼゼロ。</p></div>
       </div>
-      <div class="feat">
+      <div class="feat f2">
         <img src="lp1/img/p-schedule-open.webp" alt="予定の中身と「日報を作る」ボタン" width="900" height="1949" loading="lazy">
         <div><span class="no">02</span><h3>予定から、日報がほぼ入った状態で始まる</h3><p>現場・時間・作業員が入った日報ができます。現場の人は確かめてサインするだけ。</p></div>
       </div>
-      <div class="feat">
+      <div class="feat f3">
         <img src="lp1/img/p-qr.webp" alt="作業員のQRコード" width="900" height="1949" loading="lazy">
         <div><span class="no">03</span><h3>作業員はQRを読むだけで追加</h3><p>名前を探して打ち込む手間がありません。</p></div>
       </div>
       <div class="feat wide">
         <img src="lp1/img/pc-attendance.webp" alt="集計の出勤簿の画面" width="2400" height="1499" loading="lazy">
-        <div><span class="no">04</span><h3>出勤簿・出面帳は、日報から自動で</h3><p>月末を待たずに、いつでも工数を確認できます。Excel・PDFでも出せます。</p></div>
+        <div><span class="no">04</span><h3><span class="nb">出勤簿・出面帳は、</span><span class="nb">日報から自動で</span></h3><p>月末を待たずに、いつでも工数を確認できます。Excel・PDFでも出せます。</p></div>
       </div>
-      <div class="feat solo">
+      <div class="feat solo f5">
         <img src="lp1/img/c-invoices.webp" alt="請求書を作る画面" width="900" height="1949" loading="lazy">
         <div><span class="no">05</span><h3>請求書も、日報の工数から</h3><p>質問に答えていくだけで、元請会社ごとの請求書ができます。</p></div>
       </div>
@@ -303,6 +399,7 @@ footer a{margin:0 8px}
 <section class="block" id="price">
   <div class="wrap">
     <h2><span class="nb">料金は、</span><b class="nb">登録人数で決まる月額だけ</b></h2>
+    <div class="pricegrid">
     <table class="price">
       <thead><tr><th scope="col">プラン</th><th scope="col">登録できる人数</th><th scope="col" style="text-align:right">月額（税抜）</th></tr></thead>
       <tbody>
@@ -313,12 +410,15 @@ footer a{margin:0 8px}
         <tr><th scope="row">VIP</th><td>上限なし</td><td class="yen">55,000<small>円</small></td></tr>
       </tbody>
     </table>
+    <div class="pside">
     <ul class="pnotes">
       <li>最低契約期間なし・1名から</li>
       <li>解約手数料・違約金なし</li>
       <li>連携している協力会社の作業員は、元請の人数に数えません</li>
       <li>初期費用は御社に合わせてお見積り（最大20万円）</li>
     </ul>
+    </div>
+    </div>
     <p class="fine">※税抜・2026年9月時点。解約月の月額はかかります。協力会社側にも別途契約が必要です。</p>
   </div>
 </section>
@@ -379,6 +479,7 @@ footer a{margin:0 8px}
 </section>
 <section class="block" style="padding-top:0">
   <div class="wrap">
+    <div class="faqgrid">
     <h2><span class="nb">よくある</span><b class="nb">ご質問</b></h2>
     <div class="qa">
       <details><summary>アプリのインストールは必要ですか？</summary><p>いいえ。現場の方はLINE、事務所の方はブラウザ（パソコン推奨）で使えます。</p></details>
@@ -388,6 +489,7 @@ footer a{margin:0 8px}
       <details><summary>最低契約期間や解約金はありますか？</summary><p>最低契約期間はなく、解約手数料・違約金もかかりません（解約月の月額はかかります）。</p></details>
       <details><summary>セキュリティは大丈夫ですか？</summary><p>企業ログインは2段階認証、通信とパスワードは暗号化、データは会社ごとに分けて守り、毎日別の場所へバックアップしています。</p></details>
       <details><summary>どうやって申し込めますか？</summary><p>まずはLINEかメールでご相談ください。人数に合ったプランと初期費用をご案内します。デモはログイン不要で、今すぐお試しいただけます。</p></details>
+    </div>
     </div>
   </div>
 </section>
