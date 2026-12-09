@@ -135,6 +135,7 @@ footer a:hover{color:#fff;}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
 <link rel="stylesheet" href="hikaku.css?v=34">
 <link rel="stylesheet" href="../site-comic.css?v=2">
+<link rel="stylesheet" href="cv.css?v=6">
 </head>
 <body>
 
@@ -164,19 +165,24 @@ footer a:hover{color:#fff;}
   <h1><span class="hk-l">建設業の日報アプリ</span><span class="hk-l">16選を比較</span><span class="hk-sub">4つの型と、目的別の選び方（2026年12月）</span></h1>
   <div class="hk-meta"><span>2026年12月9日 調べ</span><span>16製品を比較</span><span>各社の公式サイトで確認</span></div>
 
-  <p>「日報をアプリにしたいけれど、どれを選べばいいか分からない」。建設業の日報アプリは数が多く、施工管理まで何でもできる大きな製品から、チャットで日報を送るだけの使い方まで幅があります。</p>
+  <p class="cv-lede">16製品を、<wbr>会社の規模と<wbr>試し方で<wbr>並べました。<b>3つ押すだけ、<wbr>10秒で<wbr>自社に合う型が<wbr>分かります。</b></p>
+  <a class="cv-start" href="#shindan">10秒で診断する ↓</a>
 
-  <!--hk-disc--><div class="hk-disc"><b>この記事について</b><ul><li>各社の製品の内容は、<b>2026年12月9日</b>に各社の公式サイトに書かれていたことだけをもとにしています。実際に使って確かめたものではありません。</li><li>料金・機能・試し方は変わることがあります。導入を決める前に、必ず各社に直接お確かめください。</li><li>筆者（株式会社SIXMATE）は「レポスル」を提供しており、ここに載せた製品と競合する立場です。掲載している各社とは提携・広告の関係はありません。</li><li>まちがいや古い内容に気づかれた方は、<a href="../home.html#contact">お問い合わせ</a>からお知らせください。確かめて直します。</li></ul></div><!--/hk-disc-->
-  <h2>日報アプリの4つの型</h2>
-  <ol class="hk-types">
-    <li><b>案件管理型</b>日報に加えて、工程表・写真・図面・チャットなど現場の管理をまとめる</li>
-    <li><b>日報・人工集計型</b>日報から人工・出面を数え、出勤簿や請求書まで作ることに力を入れている</li>
-    <li><b>帳票電子化型</b>今の紙やExcelの帳票の形のまま電子にする。自社に合わせて作り込める</li>
-    <li><b>汎用の日報・共有型</b>業種を問わない日報・チャット・写真の共有。安く手軽に始められる</li>
-  </ol>
+  <details class="cv-about"><summary>この記事について<wbr>（各社の公式サイトの<wbr>記載だけで<wbr>比べています）</summary><ul><li>各社の製品の内容は、<b>2026年12月9日</b>に各社の公式サイトに書かれていたことだけをもとにしています。実際に使って確かめたものではありません。</li><li>料金・機能・試し方は変わることがあります。導入を決める前に、必ず各社に直接お確かめください。</li><li>筆者（株式会社SIXMATE）は「レポスル」を提供しており、ここに載せた製品と競合する立場です。掲載している各社とは提携・広告の関係はありません。</li><li>まちがいや古い内容に気づかれた方は、<a href="../home.html#contact">お問い合わせ</a>からお知らせください。確かめて直します。</li></ul></details>
 
-  <h2>分布図</h2>
-  <p>横は向いている会社の規模、縦は試し方です。帯を押すと紹介へ移ります。</p>
+  <section class="cv-quiz closed" id="shindan">
+    <h2>10秒診断：<wbr>自社に合う型は？</h2>
+    <div class="cv-q" data-q="size"><p><b>Q1</b> 協力会社も入れて、<wbr>現場の人は<wbr>何人くらい？</p>
+      <div class="cv-ch"><button data-v="5">〜10人</button><button data-v="30">11〜50人</button><button data-v="150">51〜300人</button><button data-v="600">300人より多い</button></div></div>
+    <div class="cv-q" data-q="pain"><p><b>Q2</b> いちばん<wbr>楽にしたいのは？</p>
+      <div class="cv-ch"><button data-v="input">現場の入力<wbr><span style="white-space:nowrap">（紙・持ち帰り）</span></button><button data-v="sum">月末の集計と<wbr>請求</button><button data-v="photo">写真・<wbr>工程表の管理</button><button data-v="excel">今のExcelの<wbr>形のまま電子に</button></div></div>
+    <div class="cv-q" data-q="partner"><p><b>Q3</b> 協力会社の職人にも<wbr>日報を<wbr>出してもらう？</p>
+      <div class="cv-ch"><button data-v="many">はい、多い</button><button data-v="few">少ない・いない</button></div></div>
+    <div class="cv-res" id="cv-res" hidden></div>
+  </section>
+
+  <h2 id="map">分布図で見る</h2>
+  <p>横は<wbr>向いている会社の規模、<wbr>縦は試し方です。<wbr>帯を押すと<wbr>紹介へ移ります。</p>
   <div class="hk-zmap">
     <div class="hk-legend"><span style="--tc:#c8f0d9"><i></i>案件管理型</span><span style="--tc:#ffe07a"><i></i>日報・人工集計型</span><span style="--tc:#bcd8ff"><i></i>帳票電子化型</span><span style="--tc:#ffc9b8"><i></i>汎用の日報・共有型</span></div>
     <div class="hk-ax"><b class="l">ひとり親方</b><b class="r">大企業</b></div>
@@ -222,11 +228,20 @@ footer a:hover{color:#fff;}
     <div class="hk-tk b"><span style="left:0.0%;width:23.0%">〜10人</span><span style="left:23.0%;width:16.1%">11〜50人</span><span style="left:39.0%;width:29.2%">51〜300人</span><span style="left:68.3%;width:31.7%">300人〜</span></div>
     </div>
   </div>
-  <p class="note-src">筆者が決めた位置で、製品の優劣を示すものではありません。</p>
-  <details class="hk-more"><summary>位置の決め方（根拠）を見る</summary>
+  <p class="note-src">筆者が決めた位置で、<wbr>製品の優劣を<wbr>示すものではありません。</p>
+  <details class="hk-more"><summary>位置の決め方<wbr>（根拠）を見る</summary>
   <p>規模は公式サイトの「〇〇向け」・料金の人数・導入事例から、試し方は公式サイトの案内から筆者が決めました（2026年12月9日時点）。</p>
   <div class="cmp-wrap"><table class="cmp hk-score"><thead><tr><th>製品</th><th>規模の幅（目安）</th><th>幅の根拠（公式サイト）</th><th>ゾーン（試し方）</th></tr></thead><tbody><tr><th>ANDPAD</th><td>10〜1000人〜</td><td class="hk-why">工務店向けのページと大林組・積水ハウスなどの事例。下は筆者の推測</td><td>申し込み後に会社から連絡</td></tr><tr><th>KANNA</th><td>10〜1000人〜</td><td class="hk-why">小・中・大規模事業者向けの3プラン。事例は49名以下から1000名以上まで</td><td>申し込み後に会社から連絡</td></tr><tr><th>サクミル</th><td>10〜300人</td><td class="hk-why">月額に20アカウント込み（21人目から1人月額1,000円）。幅は筆者の推測</td><td>申し込み後に会社から連絡</td></tr><tr><th>Anymore施工管理</th><td>5〜50人</td><td class="hk-why">「中小建設会社向け」。事例は8〜30名</td><td>申し込み後に会社から連絡</td></tr><tr><th>現場ポケット</th><td>5〜50人</td><td class="hk-why">料金の比べ方の前提が「20人程度（協力会社含）」。幅は筆者の推測</td><td>問い合わせ・資料・相談のみ</td></tr><tr><th>CORECA</th><td>5〜50人</td><td class="hk-why">事例は「〜10名」「〜50名」</td><td>問い合わせ・資料・相談のみ</td></tr><tr><th>日報365</th><td>5〜50人</td><td class="hk-why">「専門工事業者様向け」。人数の書き方なし（筆者の推測）</td><td>申し込み後に会社から連絡</td></tr><tr><th>Neo日報</th><td>10〜500人</td><td class="hk-why">事例は建設会社が中心で、大手ゼネコンも含む。幅は筆者の推測</td><td>申し込み後に会社から連絡</td></tr><tr><th>i勤怠＠工事日報</th><td>5〜30人</td><td class="hk-why">事例が10名前後の会社。幅は筆者の推測</td><td>問い合わせ・資料・相談のみ</td></tr><tr class="own"><th>レポスル日報</th><td>10〜300人</td><td class="hk-why">料金は社員などの登録が10〜50名の段と無制限。連携した協力会社の人は数えない</td><td>無料プラン・登録なしのデモ</td></tr><tr class="own"><th>レポスル原価</th><td>10〜300人</td><td class="hk-why">レポスル日報と同じ会社向け（テスト版）</td><td>無料プラン・登録なしのデモ</td></tr><tr><th>i-Reporter</th><td>30〜1000人〜</td><td class="hk-why">最小5ユーザー・月42,000円〜。大手製造業・ゼネコンのロゴ。下は筆者の推測</td><td>申し込み後に会社から連絡</td></tr><tr><th>kintone</th><td>10〜1000人〜</td><td class="hk-why">最小10ユーザー〜。「あらゆる企業規模」。1000ユーザー〜のコースもある</td><td>自分で申し込んで始める無料お試し</td></tr><tr><th>gamba!</th><td>5〜300人</td><td class="hk-why">1ユーザー単位の月額・最低5ユーザー。上は筆者の推測</td><td>自分で申し込んで始める無料お試し</td></tr><tr><th>nanoty</th><td>10〜200人</td><td class="hk-why">20名単位のプラン。200名以上は相談。事例は10〜160名</td><td>申し込み後に会社から連絡</td></tr><tr><th>houren.so</th><td>1〜30人</td><td class="hk-why">無料は「小規模なお試し」、ベーシックは「小規模チーム」向け。幅は筆者の推測</td><td>無料プラン・登録なしのデモ</td></tr><tr><th>LINE WORKS</th><td>1〜1000人〜</td><td class="hk-why">「様々な業種・規模」。無料は30人まで、有料は人数無制限</td><td>無料プラン・登録なしのデモ</td></tr></tbody></table></div>
   </details>
+  <div class="cv-mini"><span>どれが合うか<wbr>迷ったら</span><a href="#soudan" data-cv="map">無料で相談する →</a></div>
+  <h2>日報アプリの4つの型</h2>
+  <ol class="hk-types">
+    <li><b>案件管理型</b>日報に加えて、<wbr>工程表・写真・図面・チャットなど<wbr>現場の管理を<wbr>まとめる</li>
+    <li><b>日報・人工集計型</b>日報から<wbr>人工・出面を数え、<wbr>出勤簿や請求書まで<wbr>作ることに<wbr>力を入れている</li>
+    <li><b>帳票電子化型</b>今の紙や<wbr>Excelの帳票の形のまま<wbr>電子にする。<wbr>自社に合わせて<wbr>作り込める</li>
+    <li><b>汎用の日報・共有型</b>業種を問わない<wbr>日報・チャット・写真の共有。<wbr>安く<wbr>手軽に始められる</li>
+  </ol>
+
   <h2>製品の一覧（2026年12月9日、各社公式サイト調べ）</h2>
   <div class="hk-list">
     <div class="hk-row hk-row2" id="p-0fdd7022" style="--tc:#c8f0d9"><div class="hk-no">01</div><div class="hk-nm">ANDPAD<span class="hk-tg2">案件管理型</span></div><div class="hk-mid"><div class="hk-pr2"><b>料金</b>金額の掲載なし（初期・月額・オプションの構成。問い合わせ）</div><div class="hk-acts"><details class="hk-det"><summary>詳細を見る</summary><dl class="hk-dl"><div><dt>日報の入れ方</dt><dd>日報・月報・完了報告をスマホから。テンプレートを変えられる</dd></div><div><dt>集計・請求（公式の記載）</dt><dd>工程表・写真台帳・チャット・資料管理。別の製品で請求管理・引合粗利管理・歩掛管理</dd></div><div><dt>試し方</dt><dd>個別のデモ会</dd></div></dl></details><a class="hk-go" href="https://andpad.jp/" target="_blank" rel="noopener">公式サイト →</a></div></div></div>
@@ -248,6 +263,7 @@ footer a:hover{color:#fff;}
     <div class="hk-row hk-row2" id="p-f5564940" style="--tc:#ffc9b8"><div class="hk-no">17</div><div class="hk-nm">LINE WORKS<span class="hk-tg2">汎用の日報・共有型</span></div><div class="hk-mid"><div class="hk-pr2"><b>料金</b>フリー0円（30人まで）。スタンダード1人月額450円（年額契約。月額契約は540円）</div><div class="hk-acts"><details class="hk-det"><summary>詳細を見る</summary><dl class="hk-dl"><div><dt>日報の入れ方</dt><dd>仕事用のチャットで送る（日報の専用の機能の記載なし）</dd></div><div><dt>集計・請求（公式の記載）</dt><dd>チャット・掲示板・カレンダーなど</dd></div><div><dt>試し方</dt><dd>フリープラン・無料トライアル</dd></div></dl></details><a class="hk-go" href="https://line-works.com/" target="_blank" rel="noopener">公式サイト →</a></div></div></div>
   </div>
   <p class="note-src">出典（いずれも2026年12月9日に各社の公式サイトで確認）：<a href="https://andpad.jp/help/pricing/" target="_blank" rel="noopener">ANDPAD</a>・<a href="https://lp.kanna4u.com/pricing/" target="_blank" rel="noopener">KANNA</a>・<a href="https://sakumiru.jp/price" target="_blank" rel="noopener">サクミル</a>・<a href="https://lp.anymore.co.jp/" target="_blank" rel="noopener">Anymore</a>・<a href="https://gempo.info/plan" target="_blank" rel="noopener">現場ポケット</a>・<a href="https://coreca.jp/lp2/" target="_blank" rel="noopener">CORECA</a>・<a href="https://www.oakis.co.jp/np365/" target="_blank" rel="noopener">日報365</a>・<a href="https://advan-jpn.co.jp/products/neonipou/" target="_blank" rel="noopener">Neo日報</a>・<a href="https://www.saasforce.co.jp/Product/kouji/index.html" target="_blank" rel="noopener">i勤怠＠工事日報</a>・<a href="https://i-reporter.jp/price/" target="_blank" rel="noopener">i-Reporter</a>・<a href="https://kintone.cybozu.co.jp/price/" target="_blank" rel="noopener">kintone</a>・<a href="https://www.getgamba.com/price/" target="_blank" rel="noopener">gamba!</a>・<a href="https://www.nanotybp.jp/price/" target="_blank" rel="noopener">nanoty</a>・<a href="https://www.houren.so/" target="_blank" rel="noopener">houren.so</a>・<a href="https://line-works.com/line-works/" target="_blank" rel="noopener">LINE WORKS</a>。表は横にスクロールできます。「記載は見当たらず」は、公式サイトに書かれていなかったという意味で、その機能が無いという意味ではありません。</p>
+  <div class="cv-mini"><span>候補を2〜3つに<wbr>絞るところから、<wbr>一緒に整理します</span><a href="#soudan" data-cv="table">無料で相談する →</a></div>
   <!--/hk-end-->
   <!--hk-src
   <h2>比較表（2026年12月9日、各社公式サイト調べ）</h2>
@@ -304,14 +320,6 @@ footer a:hover{color:#fff;}
 
 -->
 
-  <h2>目的別のおすすめ</h2>
-  <ul>
-    <li><b>まずは無料・安く、日報を出す習慣を作りたい</b> → 汎用の日報・共有型（LINE WORKS、houren.so、gamba! など）</li>
-    <li><b>写真・工程表まで施工管理をまとめたい</b> → 案件管理型（ANDPAD、KANNA、サクミル、Anymore、現場ポケット など）</li>
-    <li><b>今のExcelの帳票の形を変えたくない</b> → 帳票電子化型（i-Reporter、kintone など）</li>
-    <li><b>月末の人工の集計と請求が一番の負担</b> → 日報・人工集計型（CORECA、日報365、Neo日報、レポスル など）</li>
-    <li><b>協力会社が多く、職人にアプリを入れてもらうのが難しい</b> → LINEから日報を出せる製品（CORECA、Anymore、レポスル など）</li>
-  </ul>
 
 
   <!--hk-disc--><div class="hk-disc"><b>おことわり</b><ul><li>この記事の表・分布図・おすすめは、公式サイトの記載をもとに筆者が決めた基準で整理したもので、製品の優劣や品質、使いやすさを評価・保証するものではありません。</li><li>公式サイトに書かれていない機能は「×」「記載なし」としていますが、その機能が無いという意味ではありません（オプション・別製品・個別の対応で使える場合があります）。</li><li>この記事の内容によって生じた損害について、筆者は責任を負いかねます。製品名・サービス名は各社の商標または登録商標です。</li></ul></div><!--/hk-disc-->
@@ -327,10 +335,29 @@ footer a:hover{color:#fff;}
     </ul>
   </div>
 
-  <div class="article-cta">
-    <p>レポスルは登録なしで、本物の画面をそのまま試せます。</p>
-    <a class="btn btn-primary" href="https://app.reposul.com/demo">無料のデモを試す →</a>
-  </div>
+  <section class="cv-form" id="soudan">
+    <h2>無料で相談する</h2>
+    <p class="cv-note">レポスルを提供する<wbr>株式会社SIXMATEが、<wbr>他社製品も含めて<wbr>選び方を<wbr>一緒に整理します。<wbr>1営業日以内に<wbr>メールでご連絡します。<wbr>売り込みの電話は<wbr>しません。</p>
+    <form id="cv-f" action="https://formspree.io/f/mljryprd" method="POST">
+      <input type="hidden" name="_subject" value="【レポスル】比較記事（日報アプリ・試し版）からのご相談">
+      <input type="hidden" name="source" value="blog/nippou-app-hikaku">
+      <input type="hidden" name="utm" id="cv-utm" value="">
+      <input type="hidden" name="診断" id="cv-diag" value="">
+      <input type="text" name="_gotcha" class="cv-hp" tabindex="-1" autocomplete="off">
+      <label>会社名<input type="text" name="company" required autocomplete="organization"></label>
+      <label>お名前<input type="text" name="name" required autocomplete="name"></label>
+      <label>メールアドレス<input type="email" name="email" required autocomplete="email"></label>
+      <fieldset><legend>ご相談の内容</legend>
+        <label class="cv-r"><input type="radio" name="kind" value="選び方の相談" checked>選び方を相談したい</label>
+        <label class="cv-r"><input type="radio" name="kind" value="レポスルの料金">レポスルの料金を知りたい</label>
+        <label class="cv-r"><input type="radio" name="kind" value="レポスルを試したい">レポスルを試したい</label>
+      </fieldset>
+      <label>ひとこと（任意）<textarea name="message" id="cv-msg" rows="3"></textarea></label>
+      <button type="submit" class="btn btn-primary cv-send">この内容で送る</button>
+      <p class="cv-err" id="cv-err" hidden>送れませんでした。時間をおいてもう一度お試しください。</p>
+    </form>
+    <div class="cv-done" id="cv-done" hidden><b>送りました。</b>1営業日以内に、<wbr>入力いただいた<wbr>メールアドレスへ<wbr>ご連絡します。</div>
+  </section>
 </article>
 
 <footer>
@@ -352,5 +379,7 @@ const links=document.querySelector('.nav-links');
 if(toggle) toggle.addEventListener('click',()=>links.classList.toggle('open'));
 </script>
 <script src="../site-chrome.js?v=20261209b"></script>
+<div class="cv-bar" id="cv-bar"><a href="#shindan" data-cv="bar-quiz">10秒診断してみよう</a></div>
+<script src="cv.js?v=8"></script>
 </body>
 </html>
