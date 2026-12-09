@@ -23,6 +23,15 @@
     var bcta = navCta.querySelector('.btn');
     if(bcta){ bcta.textContent = '無料で相談する'; if(document.getElementById('soudan')) bcta.setAttribute('href', '#soudan'); }
   }
+  var DEMO_URL = 'https://app.reposul.com/demo';
+  if(navCta && IS_BLOG && !navCta.querySelector('.sc-login')){
+    var demoBtn = document.createElement('a');
+    demoBtn.className = 'sc-login sc-demo';
+    demoBtn.href = DEMO_URL; demoBtn.target = '_blank'; demoBtn.rel = 'noopener';
+    demoBtn.textContent = 'デモを試す';
+    demoBtn.addEventListener('click', function(){ try{ gtag('event','cv_click',{where:'header-demo'}); }catch(e){} });
+    navCta.insertBefore(demoBtn, navCta.firstChild);
+  }
   if(navCta && !IS_BLOG && !navCta.querySelector('.sc-login')){
     var loginBtn = document.createElement('a');
     loginBtn.className = 'sc-login';
@@ -111,7 +120,7 @@
     var cta = document.querySelector('.nav-cta .btn');
     drawer.innerHTML = '<div class="sc-drawer-head"><span>MENU</span><button type="button" class="sc-drawer-x" aria-label="メニューを閉じる">×</button></div>' +
       '<nav aria-label="サイト内メニュー">' + navHtml + '</nav>' +
-      '<div class="sc-drawer-cta">' + (IS_BLOG ? '' : '<a class="sc-login" href="' + LOGIN_URL + '">ログイン</a>') +
+      '<div class="sc-drawer-cta">' + (IS_BLOG ? '<a class="sc-login" href="' + DEMO_URL + '" target="_blank" rel="noopener">デモを試す</a>' : '<a class="sc-login" href="' + LOGIN_URL + '">ログイン</a>') +
       (cta ? '<a class="btn btn-primary" href="' + cta.getAttribute('href') + '">' + cta.textContent.trim() + '</a>' : '') + '</div>';
     document.body.appendChild(scrim);
     document.body.appendChild(drawer);
