@@ -292,3 +292,6 @@ article > h1 .hk-l{display:block;}
 .hk-acts .hk-det summary{width:9.5em; box-sizing:border-box; text-align:center; height:40px; line-height:26px;}
 .hk-acts .hk-go{position:absolute; top:0; left:calc(9.5em + 10px); height:40px; box-sizing:border-box; display:inline-flex; align-items:center; margin:0; white-space:nowrap;}
 @media (max-width:760px){ .hk-row.hk-row2{grid-template-columns:36px 1fr;} }
+/* 分布図は黒い影なし */
+.hk-zmap,.hk-bar,.hk-bar:hover{box-shadow:none !important;}
+.hk-bar:hover{transform:none; filter:brightness(.95);}
