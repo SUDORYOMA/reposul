@@ -95,7 +95,7 @@ article > h1 .hk-sub{display:block; margin-top:12px; font-family:"Noto Sans JP",
 
 /* 製品の一覧（横長のリスト） */
 .hk-list{border:3px solid var(--ink); box-shadow:7px 7px 0 var(--ink); background:#fff; margin:14px 0 44px;}
-.hk-row{display:grid; grid-template-columns:64px minmax(150px,1.1fr) 2fr minmax(160px,1.2fr) 124px; gap:18px; align-items:center; padding:16px 20px; border-bottom:2px solid var(--ink); scroll-margin-top:110px;}
+.hk-row{display:grid; grid-template-columns:64px minmax(150px,1.2fr) 2fr 124px; gap:18px; align-items:center; padding:16px 20px; border-bottom:2px solid var(--ink); scroll-margin-top:110px;}
 .hk-row:last-child{border-bottom:0;}
 .hk-row:target{animation:hkflash 1.6s ease;}
 @keyframes hkflash{0%,40%{background:var(--yellow);}100%{background:transparent;}}

@@ -48,17 +48,6 @@
   "image": "https://lp.reposul.com/og-image.png"
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"作業員の配置をExcelで管理するのはだめですか？","acceptedAnswer":{"@type":"Answer","text":"少人数なら十分です。ただし同時に編集しにくい・外から見にくい・二重の手配に気づきにくい・日報や出面に転記が要る、といった点で、人数と現場が増えると手間が増えます。"}},
-    {"@type":"Question","name":"同じ作業員を別の現場に入れてしまうのを防げますか？","acceptedAnswer":{"@type":"Answer","text":"重なりを確かめる機能のある製品なら防げます。DOKO-PLANは同じ日時の重なりを警告し、レポスルは同じ日に別の現場に入っている人や車を割り振るときに確認が出ます。"}},
-    {"@type":"Question","name":"職人に翌日の現場をどうやって伝えればいいですか？","acceptedAnswer":{"@type":"Answer","text":"アプリで職人が自分の予定を見られる製品を選ぶと、一人ずつ電話する手間が減ります。レポスルは職人がふだん使うLINEのメニューから予定表を開けます。"}}
-  ]
-}
-</script>
 <style>
 :root{
   --c-green-900:#123324; --c-green-700:#1c9d68; --c-green-500:#2dcb86; --c-green-100:#eaf6ef;
@@ -144,7 +133,7 @@ footer a:hover{color:#fff;}
 <link rel="icon" type="image/png" href="../favicon.png" sizes="512x512">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
-<link rel="stylesheet" href="hikaku.css?v=22">
+<link rel="stylesheet" href="hikaku.css?v=23">
 <link rel="stylesheet" href="../site-comic.css?v=2">
 </head>
 <body>
@@ -179,14 +168,6 @@ footer a:hover{color:#fff;}
   <div class="callout">筆者は、予定表とホワイトボードで配置して、そのまま日報を作れる「レポスル」を提供している株式会社SIXMATEです。レポスルの苦手なところも含めて書きます。料金や機能は変わることがあるので、申し込む前に各社の公式サイトで確かめてください。</div>
 
   <!--hk-disc--><div class="hk-disc"><b>この記事について</b><ul><li>各社の製品の内容は、<b>2026年12月9日</b>に各社の公式サイトに書かれていたことだけをもとにしています。実際に使って確かめたものではありません。</li><li>料金・機能・試し方は変わることがあります。導入を決める前に、必ず各社に直接お確かめください。</li><li>筆者（株式会社SIXMATE）は「レポスル」を提供しており、ここに載せた製品と競合する立場です。掲載している各社とは提携・広告の関係はありません。</li><li>まちがいや古い内容に気づかれた方は、<a href="../home.html#contact">お問い合わせ</a>からお知らせください。確かめて直します。</li></ul></div><!--/hk-disc-->
-  <h2>先に決めること：配置の何に困っているか</h2>
-  <ul>
-    <li><b>だれがどこにいるか、事務所でしか分からない</b>：ホワイトボードを外から見られない・写真で送っている</li>
-    <li><b>人や車の取り合い・二重の手配が起きる</b>：同じ日に同じ人・同じ車を別の現場に入れてしまう</li>
-    <li><b>職人への連絡に時間がかかる</b>：前の日の夜に一人ずつ電話・LINEで伝えている</li>
-    <li><b>配置と日報・出面が別になっている</b>：配置したのに、日報でまた同じことを書いている</li>
-  </ul>
-
   <h2>手配・配置アプリの3つの型</h2>
   <ol class="hk-types">
     <li><b>ホワイトボード・配置表型</b>人や車を現場にドラッグで割り振ることに特化</li>
@@ -238,17 +219,16 @@ footer a:hover{color:#fff;}
   <p>規模は公式サイトの「〇〇向け」・料金の人数・導入事例から、試し方は公式サイトの案内から筆者が決めました（2026年12月9日時点）。</p>
   <div class="cmp-wrap"><table class="cmp hk-score"><thead><tr><th>製品</th><th>規模の幅（目安）</th><th>幅の根拠（公式サイト）</th><th>ゾーン（試し方）</th></tr></thead><tbody><tr><th>DOKO-PLAN</th><td>5〜100人</td><td class="hk-why">5ライセンス年9万円〜のライセンス制。上は筆者の推測</td><td>申し込み後に会社から連絡</td></tr><tr><th>WeBoard</th><td>1〜300人</td><td class="hk-why">「小規模チーム向けは無料」（50人まで）。有料は300人まで</td><td>無料プラン・登録なしのデモ</td></tr><tr><th>日報365</th><td>5〜50人</td><td class="hk-why">「専門工事業者様向け」。人数の書き方なし（筆者の推測）</td><td>申し込み後に会社から連絡</td></tr><tr><th>サクミル</th><td>1〜100人</td><td class="hk-why">月額に20アカウント込み。事例は1〜99人</td><td>申し込み後に会社から連絡</td></tr><tr class="own"><th>レポスル日報</th><td>10〜300人</td><td class="hk-why">料金は社員などの登録が10〜50名の段と無制限。連携した協力会社の人は数えない</td><td>無料プラン・登録なしのデモ</td></tr><tr class="own"><th>レポスル原価</th><td>10〜300人</td><td class="hk-why">レポスル日報と同じ会社向け（テスト版）</td><td>無料プラン・登録なしのデモ</td></tr><tr><th>ANDPADボード</th><td>30〜1000人〜</td><td class="hk-why">「数多くの現場を抱える企業様に最適」。幅は筆者の推測</td><td>申し込み後に会社から連絡</td></tr><tr><th>サポスケ</th><td>10〜30人</td><td class="hk-why">事例は約15〜26名</td><td>申し込み後に会社から連絡</td></tr><tr><th>ダンドリワーク</th><td>5〜1000人〜</td><td class="hk-why">「1〜5棟の会社様から、数千棟の会社様まで」。幅は筆者の推測</td><td>問い合わせ・資料・相談のみ</td></tr></tbody></table></div>
   <h2>製品の一覧</h2>
-  <p class="hk-small">ひとことは各社の公式サイトの説明を短くまとめたものです。料金は税抜・税込が各社で違うため、公式サイトの表記のままにしています。</p>
   <div class="hk-list">
-    <div class="hk-row" id="p-af99d2c1" style="--tc:#c8f0d9"><div class="hk-no">01</div><div><div class="hk-nm">DOKO-PLAN</div><span class="hk-tg">ホワイトボード・配置表型</span></div><div class="hk-ft">ホワイトボードのマグネットのようにドラッグで配置。案件別・人別を切り替え</div><div class="hk-pr">初期設定料30,000円＋5ライセンス年90,000円、税抜<small>for kintone は体験版</small></div><a class="hk-go" href="https://www.kentem.jp/product-service/doko-plan/plan/" target="_blank" rel="noopener">公式サイト →</a></div>
-    <div class="hk-row" id="p-ed7a4533" style="--tc:#c8f0d9"><div class="hk-no">02</div><div><div class="hk-nm">WeBoard</div><span class="hk-tg">ホワイトボード・配置表型</span></div><div class="hk-ft">用途ごとのボードで行き先や作業状況を共有（建設専用ではない）</div><div class="hk-pr">フリー0円（50人まで）<small>フリープラン</small></div><a class="hk-go" href="https://weboard.biz/" target="_blank" rel="noopener">公式サイト →</a></div>
-    <div class="hk-row" id="p-7ada10f8" style="--tc:#ffe07a"><div class="hk-no">03</div><div><div class="hk-nm">日報365</div><span class="hk-tg">日報とつながる手配型</span></div><div class="hk-ft">職長や本社が作業員・車両・資機材を手配して共有。前の日の手配をコピー（事前手配はオプション）</div><div class="hk-pr">金額の掲載なし<small>最大30日の無償トライアル（問い合わせフォームから申し込み）</small></div><a class="hk-go" href="https://www.oakis.co.jp/np365/" target="_blank" rel="noopener">公式サイト →</a></div>
-    <div class="hk-row" id="p-d3a883f7" style="--tc:#ffe07a"><div class="hk-no">04</div><div><div class="hk-nm">サクミル</div><span class="hk-tg">日報とつながる手配型</span></div><div class="hk-ft">予定に人員と作業内容を結び付け、担当ごとに見る</div><div class="hk-pr">月額9,800円〜（税抜・20アカウントまで）<small>2か月の無料トライアル</small></div><a class="hk-go" href="https://sakumiru.jp/features/schedule_management" target="_blank" rel="noopener">公式サイト →</a></div>
-    <div class="hk-row own" id="p-00a61ac3" style="--tc:#ffe07a"><div class="hk-no">05</div><div><div class="hk-nm">レポスル日報</div><span class="hk-tg">筆者の製品</span></div><div class="hk-ft">月・週の予定表と、日ごとのホワイトボード。作業員・作業車をドラッグで現場へ（スマホは長押し）。予定もドラッグで別の日へ</div><div class="hk-pr">月額11,000円（10名まで）〜55,000円（人数の制限なし）、税抜<small>登録なしで触れるデモ</small></div><a class="hk-go" href="https://app.reposul.com/demo" target="_blank" rel="noopener">デモを試す →</a></div>
-    <div class="hk-row own" id="p-101b71b3" style="--tc:#ffe07a"><div class="hk-no">06</div><div><div class="hk-nm">レポスル原価</div><span class="hk-tg">筆者の製品</span></div><div class="hk-ft">レポスル日報の人工から、案件ごとの原価・粗利。見積・請求・入金・実行予算まで（テスト版）</div><div class="hk-pr">レポスル日報とセットのご契約（金額はお問い合わせ）<small>登録なしで触れるデモ（企業アカウントのデモで切り替え）</small></div><a class="hk-go" href="https://app.reposul.com/demo" target="_blank" rel="noopener">デモを試す →</a></div>
-    <div class="hk-row" id="p-befc0823" style="--tc:#bcd8ff"><div class="hk-no">07</div><div><div class="hk-nm">ANDPADボード</div><span class="hk-tg">カレンダー・工程表型</span></div><div class="hk-ft">現場カレンダーで予定をドラッグして日程と担当者を変える。時間単位で空きが見える</div><div class="hk-pr">金額の掲載なし（ANDPAD本体と別の契約）<small>個別デモ会</small></div><a class="hk-go" href="https://andpad.jp/products/board" target="_blank" rel="noopener">公式サイト →</a></div>
-    <div class="hk-row" id="p-2c66f960" style="--tc:#bcd8ff"><div class="hk-no">08</div><div><div class="hk-nm">サポスケ</div><span class="hk-tg">カレンダー・工程表型</span></div><div class="hk-ft">シフトを入れると休みの人が分かる。決まった予定は自動でカレンダーに（建設専用ではない）</div><div class="hk-pr">初期費用＋月額（金額の掲載なし）<small>2週間の無料トライアル（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）</small></div><a class="hk-go" href="https://saposuke.jp/price" target="_blank" rel="noopener">公式サイト →</a></div>
-    <div class="hk-row" id="p-01273b93" style="--tc:#bcd8ff"><div class="hk-no">09</div><div><div class="hk-nm">ダンドリワーク</div><span class="hk-tg">カレンダー・工程表型</span></div><div class="hk-ft">工程表を全員で共有（日ごとに職人を割り振る機能の記載はなし）</div><div class="hk-pr">金額の掲載なし（提案）<small>見積り依頼・資料請求</small></div><a class="hk-go" href="https://dandori-work.com/" target="_blank" rel="noopener">公式サイト →</a></div>
+    <div class="hk-row" id="p-af99d2c1" style="--tc:#c8f0d9"><div class="hk-no">01</div><div><div class="hk-nm">DOKO-PLAN</div><span class="hk-tg">ホワイトボード・配置表型</span></div><div class="hk-pr">初期設定料30,000円＋5ライセンス年90,000円、税抜<small>for kintone は体験版</small></div><a class="hk-go" href="https://www.kentem.jp/product-service/doko-plan/plan/" target="_blank" rel="noopener">公式サイト →</a></div>
+    <div class="hk-row" id="p-ed7a4533" style="--tc:#c8f0d9"><div class="hk-no">02</div><div><div class="hk-nm">WeBoard</div><span class="hk-tg">ホワイトボード・配置表型</span></div><div class="hk-pr">フリー0円（50人まで）<small>フリープラン</small></div><a class="hk-go" href="https://weboard.biz/" target="_blank" rel="noopener">公式サイト →</a></div>
+    <div class="hk-row" id="p-7ada10f8" style="--tc:#ffe07a"><div class="hk-no">03</div><div><div class="hk-nm">日報365</div><span class="hk-tg">日報とつながる手配型</span></div><div class="hk-pr">金額の掲載なし<small>最大30日の無償トライアル（問い合わせフォームから申し込み）</small></div><a class="hk-go" href="https://www.oakis.co.jp/np365/" target="_blank" rel="noopener">公式サイト →</a></div>
+    <div class="hk-row" id="p-d3a883f7" style="--tc:#ffe07a"><div class="hk-no">04</div><div><div class="hk-nm">サクミル</div><span class="hk-tg">日報とつながる手配型</span></div><div class="hk-pr">月額9,800円〜（税抜・20アカウントまで）<small>2か月の無料トライアル</small></div><a class="hk-go" href="https://sakumiru.jp/features/schedule_management" target="_blank" rel="noopener">公式サイト →</a></div>
+    <div class="hk-row own" id="p-00a61ac3" style="--tc:#ffe07a"><div class="hk-no">05</div><div><div class="hk-nm">レポスル日報</div><span class="hk-tg">筆者の製品</span></div><div class="hk-pr">月額11,000円（10名まで）〜55,000円（人数の制限なし）、税抜<small>登録なしで触れるデモ</small></div><a class="hk-go" href="https://app.reposul.com/demo" target="_blank" rel="noopener">デモを試す →</a></div>
+    <div class="hk-row own" id="p-101b71b3" style="--tc:#ffe07a"><div class="hk-no">06</div><div><div class="hk-nm">レポスル原価</div><span class="hk-tg">筆者の製品</span></div><div class="hk-pr">レポスル日報とセットのご契約（金額はお問い合わせ）<small>登録なしで触れるデモ（企業アカウントのデモで切り替え）</small></div><a class="hk-go" href="https://app.reposul.com/demo" target="_blank" rel="noopener">デモを試す →</a></div>
+    <div class="hk-row" id="p-befc0823" style="--tc:#bcd8ff"><div class="hk-no">07</div><div><div class="hk-nm">ANDPADボード</div><span class="hk-tg">カレンダー・工程表型</span></div><div class="hk-pr">金額の掲載なし（ANDPAD本体と別の契約）<small>個別デモ会</small></div><a class="hk-go" href="https://andpad.jp/products/board" target="_blank" rel="noopener">公式サイト →</a></div>
+    <div class="hk-row" id="p-2c66f960" style="--tc:#bcd8ff"><div class="hk-no">08</div><div><div class="hk-nm">サポスケ</div><span class="hk-tg">カレンダー・工程表型</span></div><div class="hk-pr">初期費用＋月額（金額の掲載なし）<small>2週間の無料トライアル（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）（申し込み後にWebでの説明あり）</small></div><a class="hk-go" href="https://saposuke.jp/price" target="_blank" rel="noopener">公式サイト →</a></div>
+    <div class="hk-row" id="p-01273b93" style="--tc:#bcd8ff"><div class="hk-no">09</div><div><div class="hk-nm">ダンドリワーク</div><span class="hk-tg">カレンダー・工程表型</span></div><div class="hk-pr">金額の掲載なし（提案）<small>見積り依頼・資料請求</small></div><a class="hk-go" href="https://dandori-work.com/" target="_blank" rel="noopener">公式サイト →</a></div>
   </div>
   <!--/hk-end-->
   <h2>比較表（2026年12月9日、各社公式サイト調べ）</h2>
@@ -286,24 +266,7 @@ footer a:hover{color:#fff;}
   </div>
   <p class="note-src">出典（いずれも2026年12月9日に各社の公式サイトで確認）：<a href="https://www.kentem.jp/product-service/doko-plan/plan/" target="_blank" rel="noopener">DOKO-PLAN</a>・<a href="https://weboard.biz/" target="_blank" rel="noopener">WeBoard</a>・<a href="https://www.oakis.co.jp/np365/" target="_blank" rel="noopener">日報365</a>・<a href="https://sakumiru.jp/features/schedule_management" target="_blank" rel="noopener">サクミル</a>・<a href="https://andpad.jp/products/board" target="_blank" rel="noopener">ANDPADボード</a>・<a href="https://saposuke.jp/price" target="_blank" rel="noopener">サポスケ</a>・<a href="https://dandori-work.com/" target="_blank" rel="noopener">ダンドリワーク</a>。表は横にスクロールできます。「記載なし」は公式サイトに書かれていなかったという意味で、その機能が無いという意味ではありません。</p>
 
-  <h2>型ごとの向き・不向き</h2>
-  <div class="pc">
-    <h3>ホワイトボード・配置表型：今のホワイトボードをそのまま画面にしたい</h3>
-    <p>DOKO-PLAN・WeBoardなど。人や車をマグネットのように動かせるので、ホワイトボードに慣れた人でも迷いにくく、事務所の外からも見られます。DOKO-PLANは同じ日時の重なりを警告します。</p>
-    <p>日報や出面とは別の仕組みになることが多く、配置した内容を日報でもう一度入れることがあります。</p>
-  </div>
-  <div class="pc">
-    <h3>日報とつながる手配型：配置したら、そのまま日報・出面にしたい</h3>
-    <p>日報365・サクミル・レポスルなど。手配した人・車がそのまま日報や出面に使われるので、同じことを2回入れずに済み、月末の集計までつながります。</p>
-    <p>配置だけを目的にすると、日報や集計など使わない機能も含まれます。</p>
-  </div>
-  <div class="pc">
-    <h3>カレンダー・工程表型：工程や予定を関係者で共有したい</h3>
-    <p>ANDPADボード・サポスケ・ダンドリワークなど。予定や工程を協力会社も含めて共有し、変更を通知で知らせるのが得意です。</p>
-    <p>「日ごとに、だれをどの現場に」という人の割り振りは、製品によっては機能が無いか、細かくは扱えません。</p>
-  </div>
-  <div class="pc">
-    <h3>レポスル（筆者の製品）について</h3>
+  <h2>レポスル（筆者の製品）について</h2>
     <p>日報とつながる手配型です。月・週の予定表と、日ごとのホワイトボードで作業員・作業車を現場にドラッグで割り振ります。同じ日にほかの現場に入っている人や車は確認が出て、空いている作業員・作業車の数も日ごとに見られます。職人は公式LINEのメニューから自分の予定を見られ、予定から日報を作ると作業員・作業車・工数が入った状態で始まります。</p>
     <p><b>苦手なところ</b>：工程表（ガントチャート）はありません。時間単位の細かなシフト管理や、職人への自動のプッシュ通知もありません。</p>
   </div>
@@ -316,20 +279,8 @@ footer a:hover{color:#fff;}
     <li><b>まずは費用をかけずに試したい</b> → Excel・Google スプレッドシート、WeBoard のフリープラン</li>
   </ul>
 
-  <h2>まとめ</h2>
-  <ul>
-    <li>手配・配置アプリは「ホワイトボード・配置表型」「日報とつながる手配型」「カレンダー・工程表型」の3つに分かれる</li>
-    <li>二重の手配を防ぎたいなら、重なりを確かめる機能があるかを見る</li>
-    <li>配置と日報を2回入れているなら、日報とつながる型で手間が減る</li>
-  </ul>
-
-  <h2>よくある質問</h2>
-  <p><b>Q. 作業員の配置をExcelで管理するのはだめですか？</b><br>A. 少人数なら十分です。ただし同時に編集しにくい・外から見にくい・二重の手配に気づきにくい・日報や出面に転記が要る、といった点で、人数と現場が増えると手間が増えます。</p>
-  <p><b>Q. 同じ作業員を別の現場に入れてしまうのを防げますか？</b><br>A. 重なりを確かめる機能のある製品なら防げます。DOKO-PLANは同じ日時の重なりを警告し、レポスルは同じ日に別の現場に入っている人や車を割り振るときに確認が出ます。</p>
-  <p><b>Q. 職人に翌日の現場をどうやって伝えればいいですか？</b><br>A. アプリで職人が自分の予定を見られる製品を選ぶと、一人ずつ電話する手間が減ります。レポスルは職人がふだん使うLINEのメニューから予定表を開けます。</p>
-
   <!--hk-disc--><div class="hk-disc"><b>おことわり</b><ul><li>この記事の表・分布図・おすすめは、公式サイトの記載をもとに筆者が決めた基準で整理したもので、製品の優劣や品質、使いやすさを評価・保証するものではありません。</li><li>公式サイトに書かれていない機能は「×」「記載なし」としていますが、その機能が無いという意味ではありません（オプション・別製品・個別の対応で使える場合があります）。</li><li>この記事の内容によって生じた損害について、筆者は責任を負いかねます。製品名・サービス名は各社の商標または登録商標です。</li></ul></div><!--/hk-disc-->
-  <div class="related">
+<div class="related">
     <h3>関連記事</h3>
     <ul>
       <li><a href="sagyouin-haichi.html">作業員の配置管理｜誰がどう決めているかが、1人の頭の中にある問題</a></li>
