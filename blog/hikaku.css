@@ -282,3 +282,4 @@ ol.hk-types:has(> li:nth-child(4)){grid-template-columns:repeat(4,1fr);}
 .hk-det[open] summary::after{content:" ▲";}
 .hk-det .hk-dl{margin-top:10px;}
 @media (max-width:760px){ .hk-row2 .hk-det{grid-column:2;} }
+article > h1 .hk-l{display:block;}
