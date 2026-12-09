@@ -187,3 +187,46 @@ article > h1 .hk-sub{display:block; margin-top:12px; font-family:"Noto Sans JP",
 .hk-xt:before{content:""; position:absolute; left:50%; top:-8px; width:2px; height:6px; background:var(--ink);}
 @media (max-width:760px){ .hk-xt{font-size:9px;} }
 @media (max-width:760px){ .hk-xt[style*="left:18%"]{display:none;} }
+
+/* 分布図（ゾーン×規模の帯）：縦＝試し方の4ゾーン、横＝向いている会社の規模の幅 */
+.hk-zmap{background:#fff; border:3px solid var(--ink); box-shadow:7px 7px 0 var(--ink); padding:20px 22px 18px; margin:10px 0 18px;}
+.hk-ax{display:flex; justify-content:space-between; margin-bottom:6px;}
+.hk-ax b{background:var(--ink); color:#fff; font-size:13px; font-weight:900; padding:3px 10px;}
+.hk-ax b.l::before{content:"◀ ";} .hk-ax b.r::after{content:" ▶";}
+.hk-tk{position:relative; height:18px; font-size:11px; font-weight:700; color:#8a8b84;}
+.hk-tk span{position:absolute; top:0; transform:translateX(-50%); white-space:nowrap;}
+.hk-tk span:first-child{transform:none;} .hk-tk span:last-child{transform:translateX(-100%);}
+.hk-tk b{display:none;}
+.hk-tk.b{margin-top:4px;}
+.hk-zone{border-top:3px solid var(--ink); padding:10px 0 12px;}
+.hk-zone:last-of-type{border-bottom:3px solid var(--ink);}
+.hk-zl{display:inline-block; font-size:13px; font-weight:900; color:var(--ink); background:var(--yellow); border:2px solid var(--ink); padding:2px 10px; margin-bottom:6px;}
+.hk-zone.z4 .hk-zl::after{content:"（いちばん手軽）"; font-weight:700; font-size:11.5px;}
+.hk-zone.z1 .hk-zl{background:#fff;}
+.hk-zb{position:relative; padding:2px 0;
+  background:linear-gradient(var(--ink),var(--ink)) 50% 0/2px 100% no-repeat,
+    linear-gradient(#d9dad3,#d9dad3) 23.0% 0/1px 100% no-repeat, linear-gradient(#d9dad3,#d9dad3) 33.9% 0/1px 100% no-repeat, linear-gradient(#d9dad3,#d9dad3) 81.7% 0/1px 100% no-repeat;}
+.hk-bar{position:relative; display:block; height:28px; margin:7px 0; background:var(--tc); border:2.5px solid var(--ink); border-radius:999px; box-shadow:3px 3px 0 var(--ink); text-decoration:none; color:var(--ink); box-sizing:border-box; transition:transform .12s;}
+.hk-bar:hover{transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--ink);}
+.hk-bar span{position:absolute; left:10px; top:50%; transform:translateY(-50%); white-space:nowrap; font-size:13px; font-weight:900; line-height:1;}
+.hk-bar span small{font-size:10.5px; font-weight:700; margin-left:6px; color:var(--soft);}
+.hk-bar.rl span{left:auto; right:10px;}
+.hk-bar.own{background:var(--green); color:#fff; height:32px;}
+.hk-bar.own span{font-family:var(--sfx); font-weight:400; font-size:14px;}
+.hk-bar.own span small{color:#d8f2e3; font-family:"Noto Sans JP",sans-serif;}
+.hk-none{margin:4px 0; font-size:12px; color:var(--soft);}
+.hk-zmap .hk-legend{margin-top:12px;}
+.hk-legend .own i{border-radius:999px; width:22px; background:var(--green);}
+@media (max-width:760px){
+  .hk-zmap{padding:14px 10px 12px;}
+  .hk-bar{height:24px; margin:6px 0;} .hk-bar.own{height:28px;}
+  .hk-bar span{font-size:11px; left:7px;} .hk-bar.rl span{right:7px;}
+  .hk-bar span small{font-size:9.5px; margin-left:4px;}
+  .hk-bar.own span{font-size:12px;}
+  .hk-tk{font-size:9.5px;}
+}
+.hk-bar.out span{left:calc(100% + 8px);}
+.hk-bar.outl span{left:auto; right:calc(100% + 8px);}
+.hk-bar.out span small,.hk-bar.outl span small{color:var(--soft);}
+.hk-bar.own.out span,.hk-bar.own.outl span{color:var(--ink);}
+.hk-bar.out span,.hk-bar.outl span{background:#fff; padding:2px 4px;}
