@@ -40,7 +40,8 @@ function show(){
   const line=ans.partner.v==='many'?`<p class="cv-tip">協力会社が多いなら、職人がアプリを入れずにLINEから日報を出せる製品（${LINE.join('・')} など）も候補です。</p>`:'';
   res.innerHTML=`<p class="cv-k">あなたの会社に近いのは</p><p class="cv-t">${esc(T.name)}</p><p>${esc(T.why)}</p>`
     +`<p class="cv-k">規模に合う候補</p><div class="cv-chips">${chips}</div>${line}`
-    +`<a class="btn btn-primary cv-go" href="#soudan" data-cv="result">この結果をもとに無料で相談する →</a>`
+    +`<div class="cv-acts"><a class="btn cv-go cv-map" href="#map" data-cv="result-map">分布図を見る ↓</a>`
+    +`<a class="btn btn-primary cv-go" href="#soudan" data-cv="result">この結果をもとに無料で相談する →</a></div>`
     +`<p class="cv-small">他社製品も含めて、候補の絞り方を一緒に整理します。</p>`;
   res.hidden=false;
   // 分布図に自社の人数の列を出し、その人数に合わない製品を薄くする

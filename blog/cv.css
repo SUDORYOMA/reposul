@@ -57,3 +57,7 @@
   .cv-t{font-size:24px;}
 }
 @media (prefers-reduced-motion:reduce){.cv-bar{transition:none;}}
+.cv-acts{display:grid; grid-template-columns:1fr 1.4fr; gap:10px; margin-top:12px;}
+.cv-acts .cv-go{margin-top:0;}
+.cv-map{background:#fff; color:var(--ink,#1a1a1a); border:3px solid var(--ink,#1a1a1a);}
+@media (max-width:560px){ .cv-acts{grid-template-columns:1fr;} }

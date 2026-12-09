@@ -238,7 +238,7 @@ article > h1 .hk-sub{display:block; margin-top:12px; font-family:"Noto Sans JP",
 /* 型が4つのときは 4列 → 2列（1・2／3・4）→ 1列。3つが上・1つが下にならないように */
 ol.hk-types:has(> li:nth-child(4)){grid-template-columns:repeat(4,1fr);}
 @media (max-width:1100px){ ol.hk-types:has(> li:nth-child(4)){grid-template-columns:repeat(2,1fr);} }
-@media (max-width:560px){ ol.hk-types:has(> li:nth-child(4)){grid-template-columns:1fr;} }
+@media (max-width:560px){ ol.hk-types:has(> li:nth-child(4)){grid-template-columns:repeat(2,1fr); gap:10px;} ol.hk-types:has(> li:nth-child(4)) li{padding:46px 11px 12px; font-size:12.5px; line-height:1.6; box-shadow:4px 4px 0 var(--ink);} ol.hk-types:has(> li:nth-child(4)) li::before{font-size:26px; top:8px; left:11px;} ol.hk-types:has(> li:nth-child(4)) li b{font-size:15px;} }
 /* 人数の区切り（〜10人／11〜50人／51〜300人／300人〜）を背景の列で塗り分ける */
 .hk-plotz{position:relative;}
 .hk-bands{position:absolute; inset:0; pointer-events:none;}
@@ -261,7 +261,6 @@ ol.hk-types:has(> li:nth-child(4)){grid-template-columns:repeat(4,1fr);}
 .hk-dl > div{display:grid; grid-template-columns:9.5em 1fr; gap:10px; font-size:13.5px; line-height:1.55;}
 .hk-dl dt{font-weight:900; color:var(--soft);}
 .hk-dl dd{margin:0;}
-.hk-dl > div:first-child dd{display:inline-block; justify-self:start; background:var(--tc); border:2px solid var(--ink); padding:0 8px; font-weight:900; font-size:12.5px;}
 .hk-row2.own{background:#fff;}
 .hk-row2 .hk-go{align-self:center;}
 .hk-row2.own .hk-go{background:var(--green); color:#fff;}
@@ -273,3 +272,13 @@ ol.hk-types:has(> li:nth-child(4)){grid-template-columns:repeat(4,1fr);}
   .hk-dl > div{grid-template-columns:1fr; gap:0;}
   .hk-dl dt{font-size:12px;}
 }
+
+/* 製品の一覧：型の札と「詳細を見る」 */
+.hk-tg2{display:block; width:max-content; margin-top:6px; background:var(--tc); border:2px solid var(--ink); padding:1px 8px; font-family:var(--sans,'Noto Sans JP',sans-serif); font-weight:900; font-size:12.5px; letter-spacing:0;}
+.hk-row.hk-row2{align-items:center;}
+.hk-det summary{cursor:pointer; display:inline-block; font-weight:900; font-size:13.5px; border:2px solid var(--ink); padding:5px 12px; background:#fff; list-style:none;}
+.hk-det summary::-webkit-details-marker{display:none;}
+.hk-det summary::after{content:" ▼"; font-size:10px;}
+.hk-det[open] summary::after{content:" ▲";}
+.hk-det .hk-dl{margin-top:10px;}
+@media (max-width:760px){ .hk-row2 .hk-det{grid-column:2;} }

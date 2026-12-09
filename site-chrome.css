@@ -117,3 +117,5 @@ article .sc-alert b{color:inherit;}
   .sc-toc-side{left:auto; right:clamp(16px,4vw,64px); width:240px;}
   body:has(.sc-toc-side) article{padding-right:calc(240px + clamp(16px,4vw,64px) + 40px) !important;}
 }
+/* ブログ：ログインの代わりに「無料で相談する」をスマホでも出す */
+@media (max-width:700px){ header.sc-blog .nav-cta .btn{display:inline-flex !important; align-items:center; height:38px; padding:0 14px !important; font-size:13.5px !important; white-space:nowrap;} }
