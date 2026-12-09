@@ -235,3 +235,7 @@ article > h1 .hk-sub{display:block; margin-top:12px; font-family:"Noto Sans JP",
 .hk-more summary::-webkit-details-marker{display:none;}
 .hk-more summary::after{content:" ▼";} .hk-more[open] summary::after{content:" ▲";}
 .hk-more[open] summary{margin-bottom:12px;}
+/* 型が4つのときは 4列 → 2列（1・2／3・4）→ 1列。3つが上・1つが下にならないように */
+ol.hk-types:has(> li:nth-child(4)){grid-template-columns:repeat(4,1fr);}
+@media (max-width:1100px){ ol.hk-types:has(> li:nth-child(4)){grid-template-columns:repeat(2,1fr);} }
+@media (max-width:560px){ ol.hk-types:has(> li:nth-child(4)){grid-template-columns:1fr;} }
