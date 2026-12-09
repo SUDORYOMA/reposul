@@ -283,3 +283,12 @@ ol.hk-types:has(> li:nth-child(4)){grid-template-columns:repeat(4,1fr);}
 .hk-det .hk-dl{margin-top:10px;}
 @media (max-width:760px){ .hk-row2 .hk-det{grid-column:2;} }
 article > h1 .hk-l{display:block;}
+.hk-pr2{font-size:14px; line-height:1.6; margin-bottom:8px;}
+.hk-pr2 b{display:inline-block; font-size:12px; font-weight:900; color:#fff; background:var(--ink); padding:0 7px; margin-right:8px;}
+@media (max-width:760px){ .hk-row2 .hk-mid{grid-column:2;} }
+/* 「詳細を見る」と「公式サイト」を横に並べる（開いても横のまま、中身はその下） */
+.hk-row.hk-row2{grid-template-columns:52px minmax(130px,190px) 1fr;}
+.hk-acts{position:relative;}
+.hk-acts .hk-det summary{width:9.5em; box-sizing:border-box; text-align:center; height:40px; line-height:26px;}
+.hk-acts .hk-go{position:absolute; top:0; left:calc(9.5em + 10px); height:40px; box-sizing:border-box; display:inline-flex; align-items:center; margin:0; white-space:nowrap;}
+@media (max-width:760px){ .hk-row.hk-row2{grid-template-columns:36px 1fr;} }
