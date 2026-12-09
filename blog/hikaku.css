@@ -239,3 +239,18 @@ article > h1 .hk-sub{display:block; margin-top:12px; font-family:"Noto Sans JP",
 ol.hk-types:has(> li:nth-child(4)){grid-template-columns:repeat(4,1fr);}
 @media (max-width:1100px){ ol.hk-types:has(> li:nth-child(4)){grid-template-columns:repeat(2,1fr);} }
 @media (max-width:560px){ ol.hk-types:has(> li:nth-child(4)){grid-template-columns:1fr;} }
+/* 人数の区切り（〜10人／11〜50人／51〜300人／300人〜）を背景の列で塗り分ける */
+.hk-plotz{position:relative;}
+.hk-bands{position:absolute; inset:0; pointer-events:none;}
+.hk-bands i{position:absolute; top:0; bottom:0;}
+.hk-bands i:nth-child(odd){background:#f1f2ec;}
+.hk-bands i.me{background:#fff1b8; box-shadow:inset 0 0 0 3px #f0b400;}
+.hk-zmap .hk-tk{height:24px; position:relative; z-index:1;}
+.hk-zmap .hk-tk span,.hk-zmap .hk-tk span:first-child,.hk-zmap .hk-tk span:last-child{transform:none; text-align:center; font-size:12.5px; font-weight:900; color:var(--ink); line-height:24px;}
+.hk-zmap .hk-tk span.me{color:#8a5a00;}
+.hk-zmap .hk-tk span.me::before{content:"あなた ▶ "; }
+.hk-zone{position:relative; z-index:1;}
+.hk-zmap .hk-zb{background:none;}
+.hk-zmap .hk-legend{margin:0 0 12px;}
+.hk-bar.dim{opacity:.28; box-shadow:none;}
+@media (max-width:760px){ .hk-zmap .hk-tk span{font-size:10px;} .hk-zmap .hk-tk span.me::before{content:"▶";} }

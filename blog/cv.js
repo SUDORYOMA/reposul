@@ -6,6 +6,7 @@ const TYPES={
   chohyo:{name:'帳票電子化型',why:'今の紙やExcelの形のまま電子にできる型です。作り込む人と時間が要ります。',items:[['i-Reporter',30,1000],['kintone',10,1000]]},
   hanyo:{name:'汎用の日報・共有型',why:'無料や少ない費用で、日報を出す習慣から始められる型です。人工の集計や請求は手作業が残りがちです。',items:[['LINE WORKS',1,1000],['houren.so',1,30],['gamba!',5,300],['nanoty',10,200]]},
 };
+const RANGE={};Object.values(TYPES).forEach(T=>T.items.forEach(([nm,lo,hi])=>RANGE[nm]=[lo,hi]));RANGE['レポスル原価']=[10,300];
 const LINE=['レポスル日報','CORECA','Anymore施工管理'];
 const ans={};
 const ids={};
@@ -42,6 +43,9 @@ function show(){
     +`<a class="btn btn-primary cv-go" href="#soudan" data-cv="result">この結果をもとに無料で相談する →</a>`
     +`<p class="cv-small">他社製品も含めて、候補の絞り方を一緒に整理します。</p>`;
   res.hidden=false;
+  // 分布図に自社の人数の列を出し、その人数に合わない製品を薄くする
+  document.querySelectorAll('.hk-bands i').forEach((b,i)=>{const [a,z]=b.dataset.band.split('-').map(Number);const me=n>a&&n<=z||(a===1&&n<=z);b.classList.toggle('me',me);document.querySelectorAll('.hk-tk').forEach(t=>t.children[i]&&t.children[i].classList.toggle('me',me));});
+  document.querySelectorAll('.hk-bar').forEach(b=>{const nm=b.textContent.trim();const r=RANGE[nm];b.classList.toggle('dim',!!r&&(n<r[0]||n>r[1]));});
   const d=`人数：${ans.size.t}／楽にしたい：${ans.pain.t}／協力会社：${ans.partner.t} → ${T.name}`;
   document.getElementById('cv-diag').value=d;
   const m=document.getElementById('cv-msg'); if(m&&!m.value) m.value='診断の結果：'+T.name+'\n';
