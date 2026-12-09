@@ -1,12 +1,12 @@
 // 比較記事（試し版）：3問の診断 → 相談のフォーム
 {
 const TYPES={
-  kanri:{name:'施工管理型',why:'写真・工程表・図面まで1つにまとめられる型です。',items:[['ANDPAD',10,1000],['KANNA',10,1000],['サクミル',1,100],['Anymore施工管理',5,50],['現場ポケット',5,50]]},
+  kanri:{name:'案件管理型',why:'案件ごとの写真・工程表・図面・原価までまとめられる型です。',items:[['レポスル原価',10,300],['ANDPAD',10,1000],['KANNA',10,1000],['サクミル',1,100],['Anymore施工管理',5,50],['現場ポケット',5,50]]},
   ninku:{name:'日報・人工集計型',why:'日報の人工から、出勤簿・出面・請求書まで作れる型です。',items:[['レポスル日報',10,300],['CORECA',5,50],['日報365',5,50],['Neo日報',10,500],['i勤怠＠工事日報',5,30]]},
   chohyo:{name:'帳票電子化型',why:'今の紙やExcelの形のまま電子にできる型です。作り込む人と時間が要ります。',items:[['i-Reporter',30,1000],['kintone',10,1000]]},
   hanyo:{name:'汎用の日報・共有型',why:'無料や少ない費用で、日報を出す習慣から始められる型です。人工の集計や請求は手作業が残りがちです。',items:[['LINE WORKS',1,1000],['houren.so',1,30],['gamba!',5,300],['nanoty',10,200]]},
 };
-const RANGE={};Object.values(TYPES).forEach(T=>T.items.forEach(([nm,lo,hi])=>RANGE[nm]=[lo,hi]));RANGE['レポスル原価']=[10,300];
+const RANGE={};Object.values(TYPES).forEach(T=>T.items.forEach(([nm,lo,hi])=>RANGE[nm]=[lo,hi]));
 const LINE=['レポスル日報','CORECA','Anymore施工管理'];
 const ans={};
 const ids={};
@@ -49,7 +49,7 @@ function show(){
   const d=`人数：${ans.size.t}／楽にしたい：${ans.pain.t}／協力会社：${ans.partner.t} → ${T.name}`;
   document.getElementById('cv-diag').value=d;
   const m=document.getElementById('cv-msg'); if(m&&!m.value) m.value='診断の結果：'+T.name+'\n';
-  document.getElementById('cv-bar').querySelector('a').textContent='結果をもとに相談する';
+  {const a=document.getElementById('cv-bar').querySelector('a');a.textContent='無料で相談する';a.href='#soudan';a.dataset.cv='bar';}
   res.scrollIntoView({behavior:'smooth',block:'start'});
   track('shindan_done',{type:T.name});
 }

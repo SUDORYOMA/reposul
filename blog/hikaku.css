@@ -254,3 +254,22 @@ ol.hk-types:has(> li:nth-child(4)){grid-template-columns:repeat(4,1fr);}
 .hk-zmap .hk-legend{margin:0 0 12px;}
 .hk-bar.dim{opacity:.28; box-shadow:none;}
 @media (max-width:760px){ .hk-zmap .hk-tk span{font-size:10px;} .hk-zmap .hk-tk span.me::before{content:"▶";} }
+/* 製品の一覧（比較表の中身を「型」などの項目で並べる） */
+.hk-row.hk-row2{grid-template-columns:52px minmax(130px,170px) 1fr 124px; align-items:start;}
+.hk-row2 .hk-nm{font-size:17px; padding-top:2px;}
+.hk-dl{margin:0; display:grid; gap:6px;}
+.hk-dl > div{display:grid; grid-template-columns:9.5em 1fr; gap:10px; font-size:13.5px; line-height:1.55;}
+.hk-dl dt{font-weight:900; color:var(--soft);}
+.hk-dl dd{margin:0;}
+.hk-dl > div:first-child dd{display:inline-block; justify-self:start; background:var(--tc); border:2px solid var(--ink); padding:0 8px; font-weight:900; font-size:12.5px;}
+.hk-row2.own{background:#fff;}
+.hk-row2 .hk-go{align-self:center;}
+.hk-row2.own .hk-go{background:var(--green); color:#fff;}
+.hk-bar.own{background:var(--tc); color:var(--ink);}
+.hk-bar.own span small{color:var(--soft);}
+@media (max-width:760px){
+  .hk-row.hk-row2{grid-template-columns:36px 1fr; gap:8px 10px;}
+  .hk-row2 .hk-dl,.hk-row2 .hk-go{grid-column:2;}
+  .hk-dl > div{grid-template-columns:1fr; gap:0;}
+  .hk-dl dt{font-size:12px;}
+}
