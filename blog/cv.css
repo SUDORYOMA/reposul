@@ -64,3 +64,5 @@
 .cv-quiz.closed .cv-q,.cv-quiz.closed #cv-res{display:none !important;}
 .cv-open{display:block; width:100%; text-align:center; font-size:17px; padding:15px 18px !important; cursor:pointer;}
 .cv-quiz:not(.closed) .cv-open{display:none;}
+/* 診断は「10秒で診断する」か下の帯を押すまで、欄ごと閉じておく */
+.cv-quiz.closed{display:none !important;}
