@@ -1,0 +1,67 @@
+/* サイト全体を トップ（index.html）と同じ漫画のコマの見た目に。home.html・ブログに読み込む（各ページの style と site-chrome.css のあと） */
+:root{--k-ink:#1c1c1a; --k-paper:#f6f7f3; --k-green:#1a7a4c; --k-deep:#125c38; --k-mint:#e6f4ec; --k-yellow:#ffe07a; --k-soft:#55554f;
+  --k-sfx:"Dela Gothic One","Noto Sans JP",sans-serif; --k-dots:radial-gradient(rgba(28,28,26,.10) 1.1px,transparent 1.5px) 0 0/11px 11px;}
+body{background:var(--k-paper) var(--k-dots); color:var(--k-ink);}
+header{background:rgba(255,255,255,.96) !important; border-bottom:3px solid var(--k-ink) !important;}
+
+/* 見出し */
+.section h2,.sp-section h2,.final-cta h2,.app-download h2{font-family:var(--k-sfx) !important; font-weight:400 !important; letter-spacing:.01em; color:var(--k-ink);}
+.final-cta h2{color:#fff;}
+.eyebrow{font-family:var(--k-sfx); font-weight:400; letter-spacing:.04em; color:#fff !important; background:var(--k-ink); padding:3px 12px; transform:rotate(-2deg);}
+.eyebrow::before{display:none !important;}
+.section-alt{background:transparent !important;}
+.section{border-top:3px solid var(--k-ink);}
+.lede{color:#44443f !important;}
+
+/* ボタン */
+.btn{border-radius:8px !important; border:3px solid var(--k-ink) !important; box-shadow:4px 4px 0 var(--k-ink) !important; font-weight:900 !important;}
+.btn:hover{transform:translate(-2px,-2px) !important; box-shadow:6px 6px 0 var(--k-ink) !important;}
+.btn-primary{background:var(--k-green) !important; color:#fff !important;}
+.btn-secondary,.btn-ghost{background:#fff !important; color:var(--k-ink) !important;}
+.nav-cta .btn,header .btn{box-shadow:3px 3px 0 var(--k-ink) !important;}
+
+/* コマ（カード） */
+.flow-step,.case-card,.price-card,.vs-card,.post-teaser-card,.post-card,.related,.article-cta,.sp-panel,.mini-cta .btn-group{
+  background:#fff !important; border:3px solid var(--k-ink) !important; border-radius:0 !important; box-shadow:6px 6px 0 var(--k-ink) !important;}
+.flow-step:hover,.case-card:hover,.post-teaser-card:hover,.post-card:hover{transform:translate(-2px,-2px) !important; box-shadow:8px 8px 0 var(--k-ink) !important;}
+.flow-step .num{background:var(--k-green) !important; border:3px solid var(--k-ink); font-family:var(--k-sfx); font-weight:400 !important;}
+.flow-step h3,.case-card h3,.case-headline,.price-name,.post-title,.post-teaser-title{font-family:var(--k-sfx) !important; font-weight:400 !important;}
+.price-amount{font-family:var(--k-sfx) !important; font-weight:400 !important;}
+.post-tag,.post-teaser-tag,.cat-btn{border-radius:0 !important; border:2px solid var(--k-ink) !important; font-weight:900 !important;}
+.cat-btn.active{background:var(--k-ink) !important; color:var(--k-yellow) !important;}
+.news-item{border-bottom:2px solid var(--k-ink) !important;}
+.faq-item{border-bottom:2px solid var(--k-ink) !important;}
+.check-item{border-bottom:2px dashed #b9bbb4 !important;}
+.sp-tab[aria-selected="true"],.sp-tab.active,.sp-tab.is-active{background:var(--k-ink) !important; color:var(--k-yellow) !important; border-radius:0 !important;}
+.final-cta{background:var(--k-green) radial-gradient(rgba(255,255,255,.15) 1.1px,transparent 1.5px) 0 0/9px 9px !important; border-top:3px solid var(--k-ink);}
+.final-cta .btn-primary{background:var(--k-yellow) !important; color:var(--k-ink) !important;}
+footer{border-top:3px solid var(--k-ink);}
+
+/* ヒーロー：見出しをコマに */
+.hero h1{font-family:var(--k-sfx) !important; font-weight:400 !important;}
+
+/* ブログの記事 */
+article p,article li{color:var(--k-ink);}
+article > h1{font-family:var(--k-sfx); font-weight:400 !important; font-size:clamp(24px,3.4vw,42px) !important; line-height:1.4; color:var(--k-ink) !important;
+  background:#fff; border:3px solid var(--k-ink); box-shadow:7px 7px 0 var(--k-ink); padding:24px 26px; margin:6px 0 26px !important;}
+article h2{font-family:var(--k-sfx); font-weight:400 !important; font-size:clamp(20px,2.2vw,26px) !important; color:var(--k-ink); margin:56px 0 18px !important; display:flex; align-items:center; gap:12px;}
+article h2::before{content:""; flex:0 0 14px; height:14px; background:var(--k-green); border:3px solid var(--k-ink); transform:rotate(45deg);}
+article h3{color:var(--k-ink);}
+article b,article strong{background:linear-gradient(transparent 58%,var(--k-yellow) 58%);}
+.post-meta,.breadcrumb{font-weight:700;}
+.callout{position:relative; background:#fff !important; border:3px solid var(--k-ink) !important; border-radius:22px !important; color:var(--k-ink) !important; font-weight:700;
+  padding:20px 24px !important; margin:28px 0 36px !important; box-shadow:5px 5px 0 var(--k-ink);}
+.callout::after{content:""; position:absolute; left:42px; bottom:-17px; width:24px; height:24px; background:#fff; border-right:3px solid var(--k-ink); border-bottom:3px solid var(--k-ink); transform:rotate(45deg) skew(8deg,8deg);}
+table.diff{background:#fff; border:3px solid var(--k-ink); box-shadow:6px 6px 0 var(--k-ink);}
+table.diff thead th{background:var(--k-ink); color:#fff !important; border-bottom:0 !important;}
+table.diff td,table.diff th{border-bottom:2px solid var(--k-ink) !important;}
+pre{border:3px solid var(--k-ink); border-radius:0 !important; box-shadow:5px 5px 0 var(--k-ink);}
+details,.toc{border-radius:0 !important;}
+.article-cta{background:var(--k-green) radial-gradient(rgba(255,255,255,.15) 1.1px,transparent 1.5px) 0 0/9px 9px !important;}
+.article-cta p{color:#fff !important; font-family:var(--k-sfx); font-size:20px;}
+.article-cta .btn{background:var(--k-yellow) !important; color:var(--k-ink) !important;}
+@media (max-width:600px){ article > h1{padding:20px 18px; box-shadow:5px 5px 0 var(--k-ink);} }
+.final-cta .lede{color:rgba(255,255,255,.88) !important;}
+.final-cta .eyebrow{background:var(--k-yellow); color:var(--k-ink) !important;}
+.contact-card,.form-panel{border:3px solid var(--k-ink) !important; border-radius:0 !important; box-shadow:6px 6px 0 var(--k-ink) !important;}
+.form-panel input,.form-panel textarea,.form-panel select{border:2px solid var(--k-ink) !important; border-radius:0 !important;}
