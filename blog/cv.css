@@ -61,3 +61,6 @@
 .cv-acts .cv-go{margin-top:0;}
 .cv-map{background:#fff; color:var(--ink,#1a1a1a); border:3px solid var(--ink,#1a1a1a);}
 @media (max-width:560px){ .cv-acts{grid-template-columns:1fr;} }
+.cv-quiz.closed .cv-q,.cv-quiz.closed #cv-res{display:none !important;}
+.cv-open{display:block; width:100%; text-align:center; font-size:17px; padding:15px 18px !important; cursor:pointer;}
+.cv-quiz:not(.closed) .cv-open{display:none;}

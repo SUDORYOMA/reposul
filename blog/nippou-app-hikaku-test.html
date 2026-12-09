@@ -171,8 +171,9 @@ footer a:hover{color:#fff;}
 
   <details class="cv-about"><summary>この記事について（各社の公式サイトの記載だけで比べています）</summary><ul><li>各社の製品の内容は、<b>2026年12月9日</b>に各社の公式サイトに書かれていたことだけをもとにしています。実際に使って確かめたものではありません。</li><li>料金・機能・試し方は変わることがあります。導入を決める前に、必ず各社に直接お確かめください。</li><li>筆者（株式会社SIXMATE）は「レポスル」を提供しており、ここに載せた製品と競合する立場です。掲載している各社とは提携・広告の関係はありません。</li><li>まちがいや古い内容に気づかれた方は、<a href="../home.html#contact">お問い合わせ</a>からお知らせください。確かめて直します。</li></ul></details>
 
-  <section class="cv-quiz" id="shindan">
+  <section class="cv-quiz closed" id="shindan">
     <h2>10秒診断：自社に合う型は？</h2>
+    <button type="button" class="btn btn-primary cv-open" data-cv="quiz-open">診断する（3問・10秒）</button>
     <div class="cv-q" data-q="size"><p><b>Q1</b> 協力会社も入れて、現場の人は何人くらい？</p>
       <div class="cv-ch"><button data-v="5">〜10人</button><button data-v="30">11〜50人</button><button data-v="150">51〜300人</button><button data-v="600">300人より多い</button></div></div>
     <div class="cv-q" data-q="pain"><p><b>Q2</b> いちばん楽にしたいのは？</p>
@@ -381,6 +382,6 @@ if(toggle) toggle.addEventListener('click',()=>links.classList.toggle('open'));
 </script>
 <script src="../site-chrome.js"></script>
 <div class="cv-bar" id="cv-bar"><a href="#shindan" data-cv="bar-quiz">10秒診断してみよう</a></div>
-<script src="cv.js?v=4"></script>
+<script src="cv.js?v=5"></script>
 </body>
 </html>

@@ -77,3 +77,12 @@ const bar=document.getElementById('cv-bar'),form=document.getElementById('soudan
 const io=new IntersectionObserver(es=>es.forEach(x=>bar.classList.toggle('hide',x.isIntersecting)));
 io.observe(form);
 }
+
+// 診断は「診断する」を押すまで折りたたむ（上の「10秒で診断する」・下の帯から来ても開く）
+(function(){
+  const q=document.getElementById('shindan'); if(!q) return;
+  const open=()=>{ if(!q.classList.contains('closed')) return; q.classList.remove('closed'); track('quiz_open',{}); };
+  const b=q.querySelector('.cv-open'); if(b) b.addEventListener('click',()=>{open(); q.querySelector('.cv-q').scrollIntoView({behavior:'smooth',block:'start'});});
+  document.querySelectorAll('a[href="#shindan"]').forEach(a=>a.addEventListener('click',open));
+  if(location.hash==='#shindan') open();
+})();
