@@ -143,7 +143,7 @@ article > h1 .hk-sub{display:block; margin-top:12px; font-family:"Noto Sans JP",
 .hk-map{display:block; overflow:visible; padding:44px 24px 20px;}
 .hk-plot{min-width:0; height:560px; border:0; margin:0 0 40px;
   background:linear-gradient(var(--ink),var(--ink)) 50% 0/3px 100% no-repeat, linear-gradient(var(--ink),var(--ink)) 0 50%/100% 3px no-repeat,
-  repeating-linear-gradient(to bottom,transparent 0 calc(25% - 1px),#e2e3dc calc(25% - 1px) 25%), radial-gradient(rgba(28,28,26,.10) 1.1px,transparent 1.5px) 0 0/11px 11px;}
+  radial-gradient(rgba(28,28,26,.10) 1.1px,transparent 1.5px) 0 0/11px 11px;}
 .hk-end{position:absolute; z-index:3; background:var(--ink); color:#fff; font-size:13px; font-weight:900; padding:3px 10px; white-space:nowrap;}
 .hk-end.t{left:50%; top:-34px; transform:translateX(-50%);} .hk-end.t::before{content:"▲ ";}
 .hk-end.b{left:50%; bottom:-34px; transform:translateX(-50%);} .hk-end.b::after{content:" ▼";}
@@ -182,3 +182,4 @@ article > h1 .hk-sub{display:block; margin-top:12px; font-family:"Noto Sans JP",
 .hk-score th,.hk-score td{padding:6px 8px; font-size:12.5px; text-align:center; white-space:nowrap;}
 .hk-score th:first-child{text-align:left;}
 @media (max-width:760px){ .hk-dot.rl{transform:translate(calc(-100% + 8px),-50%);} .hk-dot.star.rl{transform:translate(calc(-100% + 15px),-50%);} }
+.hk-score td.hk-why{white-space:normal; text-align:left; min-width:260px; font-size:12px;}
