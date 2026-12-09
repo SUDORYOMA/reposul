@@ -230,3 +230,8 @@ article > h1 .hk-sub{display:block; margin-top:12px; font-family:"Noto Sans JP",
 .hk-bar.out span small,.hk-bar.outl span small{color:var(--soft);}
 .hk-bar.own.out span,.hk-bar.own.outl span{color:var(--ink);}
 .hk-bar.out span,.hk-bar.outl span{background:#fff; padding:2px 4px;}
+.hk-more{margin:6px 0 22px;}
+.hk-more summary{display:inline-block; cursor:pointer; font-weight:900; font-size:14px; background:#fff; border:2.5px solid var(--ink); box-shadow:3px 3px 0 var(--ink); padding:6px 14px; list-style:none;}
+.hk-more summary::-webkit-details-marker{display:none;}
+.hk-more summary::after{content:" ▼";} .hk-more[open] summary::after{content:" ▲";}
+.hk-more[open] summary{margin-bottom:12px;}
