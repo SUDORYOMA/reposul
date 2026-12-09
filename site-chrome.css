@@ -112,3 +112,8 @@ article .sc-alert{position:relative; background:#eef4fb; border:1px solid #c9dbe
 article .sc-alert::before{content:"i"; position:absolute; left:16px; top:16px; width:22px; height:22px; border-radius:50%; background:#2f6db0; color:#fff; font-family:Georgia, 'Times New Roman', serif; font-style:italic; font-weight:700; font-size:14px; line-height:22px; text-align:center;}
 article .sc-alert a{color:#2f6db0;}
 article .sc-alert b{color:inherit;}
+/* ブログの記事は画面の幅いっぱい。PC の右の目次は右端に置き、本文はその左まで */
+@media (min-width:1280px){
+  .sc-toc-side{left:auto; right:clamp(16px,4vw,64px); width:240px;}
+  body:has(.sc-toc-side) article{padding-right:calc(240px + clamp(16px,4vw,64px) + 40px) !important;}
+}
