@@ -1,0 +1,52 @@
+/* 比較記事（*-hikaku.html）の見た目 */
+.hk-meta{display:flex; flex-wrap:wrap; gap:8px; margin:-8px 0 28px;}
+.hk-meta span{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--c-green-900); background:var(--c-green-100); border-radius:999px; padding:6px 14px;}
+.hk-meta span::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--c-green-700);}
+
+/* 型の一覧 */
+ol.hk-types{list-style:none; padding:0; margin:8px 0 28px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; counter-reset:hk;}
+ol.hk-types li{counter-increment:hk; position:relative; margin:0; padding:20px 20px 18px; border-radius:16px; background:#fff; border:1px solid var(--c-line); box-shadow:0 6px 20px -14px rgba(18,51,36,.35); font-size:14.5px; line-height:1.7;}
+ol.hk-types li::before{content:"TYPE " counter(hk); display:block; font-family:var(--f-mono); font-size:11px; letter-spacing:.14em; font-weight:700; color:var(--hk-c,var(--c-green-700)); margin-bottom:6px;}
+ol.hk-types li b{display:block; font-size:17px; color:var(--c-green-900); margin-bottom:4px;}
+ol.hk-types li:nth-child(1){--hk-c:#1c9d68;} ol.hk-types li:nth-child(2){--hk-c:#ff7a1a;}
+ol.hk-types li:nth-child(3){--hk-c:#3b6fd8;} ol.hk-types li:nth-child(4){--hk-c:#8a5cd6;}
+ol.hk-types li{border-top:4px solid var(--hk-c,var(--c-green-700));}
+
+/* 製品カード */
+.hk-cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; margin:12px 0 36px;}
+.hk-card{position:relative; display:flex; flex-direction:column; background:#fff; border:1px solid var(--c-line); border-radius:18px; padding:20px; box-shadow:0 10px 30px -20px rgba(18,51,36,.45); transition:transform .2s ease, box-shadow .2s ease;}
+.hk-card:hover{transform:translateY(-3px); box-shadow:0 18px 36px -20px rgba(18,51,36,.5);}
+.hk-card-head{display:flex; align-items:center; gap:12px; margin-bottom:12px;}
+.hk-badge{flex:0 0 48px; height:48px; border-radius:14px; display:grid; place-items:center; color:#fff; font-weight:900; font-size:15px; letter-spacing:-.02em; background:var(--hk-c,#1c9d68); box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);}
+.hk-name{font-weight:900; font-size:16.5px; color:var(--c-green-900); line-height:1.35;}
+.hk-type{display:inline-block; margin-top:3px; font-size:11.5px; font-weight:700; color:var(--hk-c,#1c9d68); background:color-mix(in srgb,var(--hk-c,#1c9d68) 10%, #fff); border-radius:999px; padding:2px 10px;}
+.hk-card dl{margin:0; display:grid; gap:8px; font-size:13.5px; line-height:1.6; flex:1;}
+.hk-card dt{font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--c-ink-soft);}
+.hk-card dd{margin:0; color:var(--c-ink);}
+.hk-card .hk-price{font-weight:700; color:var(--c-green-900);}
+.hk-link{margin-top:14px; align-self:flex-start; font-size:13px; font-weight:700; color:var(--c-green-700); text-decoration:none; border-bottom:1px solid currentColor;}
+.hk-card.own{border:2px solid var(--c-orange-500); background:linear-gradient(180deg,#fff7ef 0,#fff 120px);}
+.hk-card.own::after{content:"筆者の製品"; position:absolute; top:-11px; right:16px; background:var(--c-orange-500); color:#fff; font-size:11px; font-weight:700; border-radius:999px; padding:3px 10px;}
+.hk-card.own .hk-badge{background:var(--c-orange-500);}
+
+/* 比較表 */
+article h3 + .cmp-wrap{margin-top:4px;}
+.cmp-wrap{border:none !important; border-radius:16px !important; box-shadow:0 0 0 1px var(--c-line), 0 14px 34px -24px rgba(18,51,36,.5); background:#fff; margin-bottom:18px !important;}
+.cmp{width:100%; font-size:13.5px !important;}
+.cmp thead th{background:var(--c-green-900) !important; color:#fff !important; font-size:12.5px; letter-spacing:.04em; padding:13px 14px !important; border:none !important;}
+.cmp thead th:first-child{border-top-left-radius:16px;}
+.cmp thead th:last-child{border-top-right-radius:16px;}
+.cmp tbody th{position:sticky; left:0; z-index:1; background:#f3f8f5 !important; color:var(--c-green-900); font-size:14px; min-width:150px; box-shadow:1px 0 0 var(--c-line);}
+.cmp td,.cmp tbody th{padding:14px !important;}
+.cmp tbody tr:nth-child(even) td{background:#fbfdfc;}
+.cmp tbody tr:hover td{background:#f1f8f4;}
+.cmp tr.own td{background:#fff6ec !important;}
+.cmp tr.own th{background:#ffe9d6 !important; color:#7a3500; box-shadow:inset 4px 0 0 var(--c-orange-500), 1px 0 0 var(--c-line);}
+.mk{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; font-size:12px; font-weight:900; margin-right:6px; vertical-align:-2px;}
+.mk-a{background:#1c9d68; color:#fff;} .mk-b{background:#d9f2e5; color:#14704a;} .mk-c{background:#fff1d6; color:#a35a00;} .mk-d{background:#fde4e4; color:#b42424;}
+.note-src{background:var(--c-paper-warm); border-radius:12px; padding:12px 16px; line-height:1.8;}
+.pc{background:#fff; box-shadow:0 10px 28px -22px rgba(18,51,36,.45);}
+@media (max-width:600px){
+  .hk-cards{grid-template-columns:1fr;}
+  .cmp tbody th{min-width:110px; font-size:13px;}
+}
