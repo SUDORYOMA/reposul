@@ -295,3 +295,7 @@ article > h1 .hk-l{display:block;}
 /* 分布図は黒い影なし */
 .hk-zmap,.hk-bar,.hk-bar:hover{box-shadow:none !important;}
 .hk-bar:hover{transform:none; filter:brightness(.95);}
+/* 試し方ごとに箱で囲む */
+.hk-zmap .hk-zone,.hk-zmap .hk-zone:last-of-type{border:3px solid var(--ink); padding:0 0 8px; margin:10px 0;}
+.hk-zmap .hk-zl{margin:0 0 4px; border-width:0 2px 2px 0;}
+.hk-zmap .hk-zb{padding:0 6px;}
