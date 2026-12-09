@@ -66,3 +66,5 @@
 .cv-quiz:not(.closed) .cv-open{display:none;}
 /* 診断は「10秒で診断する」か下の帯を押すまで、欄ごと閉じておく */
 .cv-quiz.closed{display:none !important;}
+/* 言葉の途中で折り返さない（切れ目は <wbr>・ゼロ幅の空白で入れてある） */
+.cv-lede,.cv-about summary,.cv-quiz h2,.cv-q p,.cv-ch button,.cv-res,.cv-mini span,ol.hk-types li,.cv-note,.cv-done,.hk-more summary,#map + p,.note-src:has(wbr){word-break:keep-all; overflow-wrap:anywhere;}

@@ -1,10 +1,10 @@
 // 比較記事（試し版）：3問の診断 → 相談のフォーム
 {
 const TYPES={
-  kanri:{name:'案件管理型',why:'案件ごとの写真・工程表・図面・原価までまとめられる型です。',items:[['レポスル原価',10,300],['ANDPAD',10,1000],['KANNA',10,1000],['サクミル',1,100],['Anymore施工管理',5,50],['現場ポケット',5,50]]},
-  ninku:{name:'日報・人工集計型',why:'日報の人工から、出勤簿・出面・請求書まで作れる型です。',items:[['レポスル日報',10,300],['CORECA',5,50],['日報365',5,50],['Neo日報',10,500],['i勤怠＠工事日報',5,30]]},
-  chohyo:{name:'帳票電子化型',why:'今の紙やExcelの形のまま電子にできる型です。作り込む人と時間が要ります。',items:[['i-Reporter',30,1000],['kintone',10,1000]]},
-  hanyo:{name:'汎用の日報・共有型',why:'無料や少ない費用で、日報を出す習慣から始められる型です。人工の集計や請求は手作業が残りがちです。',items:[['LINE WORKS',1,1000],['houren.so',1,30],['gamba!',5,300],['nanoty',10,200]]},
+  kanri:{name:'案件管理型',why:'案件ごとの​写真・工程表・図面・原価まで​まとめられる型です。',items:[['レポスル原価',10,300],['ANDPAD',10,1000],['KANNA',10,1000],['サクミル',1,100],['Anymore施工管理',5,50],['現場ポケット',5,50]]},
+  ninku:{name:'日報・人工集計型',why:'日報の人工から、​出勤簿・出面・請求書まで​作れる型です。',items:[['レポスル日報',10,300],['CORECA',5,50],['日報365',5,50],['Neo日報',10,500],['i勤怠＠工事日報',5,30]]},
+  chohyo:{name:'帳票電子化型',why:'今の紙や​Excelの形のまま​電子にできる型です。​作り込む人と​時間が要ります。',items:[['i-Reporter',30,1000],['kintone',10,1000]]},
+  hanyo:{name:'汎用の日報・共有型',why:'無料や少ない費用で、​日報を出す習慣から​始められる型です。​人工の集計や請求は​手作業が​残りがちです。',items:[['LINE WORKS',1,1000],['houren.so',1,30],['gamba!',5,300],['nanoty',10,200]]},
 };
 const RANGE={};Object.values(TYPES).forEach(T=>T.items.forEach(([nm,lo,hi])=>RANGE[nm]=[lo,hi]));
 const LINE=['レポスル日報','CORECA','Anymore施工管理'];
@@ -37,12 +37,12 @@ function show(){
   let list=T.items.filter(([,lo,hi])=>n>=lo&&n<=hi);
   if(!list.length) list=T.items;
   const chips=list.map(([nm])=>`<a href="#${ids[nm]||''}" class="${nm.startsWith('レポスル')?'own':''}">${esc(nm)}</a>`).join('');
-  const line=ans.partner.v==='many'?`<p class="cv-tip">協力会社が多いなら、職人がアプリを入れずにLINEから日報を出せる製品（${LINE.join('・')} など）も候補です。</p>`:'';
+  const line=ans.partner.v==='many'?`<p class="cv-tip">協力会社が多いなら、​職人がアプリを入れずに​LINEから日報を出せる製品​（${LINE.join('・')} など）も​候補です。</p>`:'';
   res.innerHTML=`<p class="cv-k">あなたの会社に近いのは</p><p class="cv-t">${esc(T.name)}</p><p>${esc(T.why)}</p>`
     +`<p class="cv-k">規模に合う候補</p><div class="cv-chips">${chips}</div>${line}`
     +`<div class="cv-acts"><a class="btn cv-go cv-map" href="#map" data-cv="result-map">分布図を見る ↓</a>`
-    +`<a class="btn btn-primary cv-go" href="#soudan" data-cv="result">この結果をもとに無料で相談する →</a></div>`
-    +`<p class="cv-small">他社製品も含めて、候補の絞り方を一緒に整理します。</p>`;
+    +`<a class="btn btn-primary cv-go" href="#soudan" data-cv="result">この結果をもとに​無料で相談する →</a></div>`
+    +`<p class="cv-small">他社製品も含めて、​候補の絞り方を​一緒に整理します。</p>`;
   res.hidden=false;
   // 分布図に自社の人数の列を出し、その人数に合わない製品を薄くする
   document.querySelectorAll('.hk-bands i').forEach((b,i)=>{const [a,z]=b.dataset.band.split('-').map(Number);const me=n>a&&n<=z||(a===1&&n<=z);b.classList.toggle('me',me);document.querySelectorAll('.hk-tk').forEach(t=>t.children[i]&&t.children[i].classList.toggle('me',me));});
