@@ -183,3 +183,7 @@ article > h1 .hk-sub{display:block; margin-top:12px; font-family:"Noto Sans JP",
 .hk-score th:first-child{text-align:left;}
 @media (max-width:760px){ .hk-dot.rl{transform:translate(calc(-100% + 8px),-50%);} .hk-dot.star.rl{transform:translate(calc(-100% + 15px),-50%);} }
 .hk-score td.hk-why{white-space:normal; text-align:left; min-width:260px; font-size:12px;}
+.hk-xt{position:absolute; top:calc(50% + 4px); z-index:1; transform:translateX(-50%); font-size:10.5px; font-weight:700; color:#9a9b94; text-align:center; line-height:1.3; white-space:nowrap; pointer-events:none;}
+.hk-xt:before{content:""; position:absolute; left:50%; top:-8px; width:2px; height:6px; background:var(--ink);}
+@media (max-width:760px){ .hk-xt{font-size:9px;} }
+@media (max-width:760px){ .hk-xt[style*="left:18%"]{display:none;} }
