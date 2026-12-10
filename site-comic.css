@@ -119,3 +119,20 @@ details,.toc{border-radius:0 !important;}
 .sc-banner{background:var(--k-ink) !important; border-bottom:3px solid var(--k-ink);}
 .sc-banner a,.sc-banner-x{color:var(--k-yellow) !important; font-weight:900;}
 .hero-koma .nb{display:inline-block;}
+
+/* home の「シン・レポスルでできること」：コマの中に余白・印と端末の枠もコマに（2026-12-10） */
+.sp-panel{padding:40px 44px !important; gap:40px !important;}
+.sp-copy h3{font-family:var(--k-sfx) !important; font-weight:400 !important; color:var(--k-ink);}
+.sp-copy p{color:#44443f !important;}
+.sp-copy li{padding-left:24px !important; margin-bottom:12px !important; font-weight:700;}
+.sp-copy li::before{content:"" !important; top:.5em; width:7px; height:7px; background:var(--k-green); border:2px solid var(--k-ink); transform:rotate(45deg);}
+.sp-phone{border:5px solid var(--k-ink) !important; box-shadow:6px 6px 0 var(--k-ink) !important;}
+.sp-sheet{border:3px solid var(--k-ink) !important; border-radius:0 !important; box-shadow:6px 6px 0 var(--k-ink) !important;}
+.sp-sheet figcaption{border-top:2px solid var(--k-ink) !important; background:var(--k-mint) !important; color:var(--k-ink) !important;}
+.sp-tabs{background:#fff !important; border:3px solid var(--k-ink) !important; border-radius:0 !important; box-shadow:4px 4px 0 var(--k-ink); padding:4px !important;}
+.sp-tab{border-radius:0 !important; font-weight:900 !important; color:var(--k-ink) !important;}
+.sp-tab:hover{background:var(--k-mint) !important;}
+.sp-tab[aria-selected="true"]{color:var(--k-yellow) !important;}
+.sp-foot{border-top:2px dashed var(--k-ink) !important; margin-top:36px !important;}
+.sp-note{color:var(--k-soft) !important;}
+@media (max-width:760px){ .sp-panel{padding:22px 18px !important; gap:24px !important;} .sp-tabs{box-shadow:3px 3px 0 var(--k-ink);} }
