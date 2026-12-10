@@ -313,3 +313,5 @@ article > h1 .hk-l{display:block;}
 /* つなぎは札と同じ高さの1本の棒（札は棒の上に字だけ） */
 .hk-ax::before{top:0; bottom:0; height:auto; margin-top:0;}
 .hk-ax b,.hk-ax b.l,.hk-ax b.c{background:none; font-size:13px;}
+/* 人数の説明は棒の上に */
+.hk-axn{margin:0 0 4px;}
