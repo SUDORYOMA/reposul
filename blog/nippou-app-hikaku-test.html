@@ -117,38 +117,9 @@ footer a:hover{color:#fff;}
 .cmp tbody th{background:var(--c-paper-warm); font-weight:700; white-space:nowrap;}
 .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:none;}
 .cmp .own{background:#fffaf3;}
-/* AIで自社制作との比べ（lp.reposul.com のトップと同じカード） */
-.hk-vs{--ink:#1c1c1a;--green:#1a7a4c;--deep:#125c38;--soft:#55554f;--line:#d9dad3}
-.hk-vs .vs-card h3{border-left:none;padding-left:22px}
-.hk-vs .vs-card h3::before,.hk-vs .vs-card h3::after{content:none}
-.hk-vs b{background:none !important;box-shadow:none !important;padding:0 !important}
-.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px;align-items:stretch}
-.vs-card{background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);display:flex;flex-direction:column}
-.vs-card h3{margin:0;padding:12px 22px;font-size:clamp(18px,2.2vw,22px);font-weight:900;background:#e9e9e4;color:var(--ink);border-bottom:3px solid var(--ink)}
-.vs-card.is-rp h3{background:var(--green);color:#fff}
-.vs-card dl{margin:0;padding:0 22px}
-.vs-card dt{margin-top:16px;font-size:13px;font-weight:700;color:var(--soft)}
-.vs-card dd{margin:4px 0 0}
-.vs-card dd>b{display:block;font-size:clamp(17px,2vw,20px);font-weight:900}
-.vs-card.is-rp dd>b{color:var(--deep)}
-.vs-card dd>small{display:block;margin-top:2px;font-size:13.5px;color:var(--soft)}
-.vs-card ul{list-style:none;margin:6px 0 0;padding:0;font-size:14.5px}
-.vs-card li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
-.vs-card li b{white-space:nowrap;font-weight:900}
-.vs-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 22px 0;padding-top:10px;border-top:3px solid var(--ink);font-weight:700}
-.vs-total b{font-size:clamp(24px,3.4vw,32px);font-weight:900;color:#c0392b;font-variant-numeric:tabular-nums}
-.vs-card.is-rp .vs-total{margin-top:auto}
-.vs-card.is-rp .vs-total b{color:var(--green)}
-.vs-up{margin:2px 22px 0;text-align:right;font-size:13.5px;font-weight:700;color:#c0392b}
-.vs-card.is-rp .vs-up{color:var(--green)}
-.vs-card>dl:last-child{padding-bottom:22px;margin-top:8px;border-top:1px solid var(--line)}
-.vs-note{margin-top:18px;font-size:13px;color:var(--soft)}
-.vs-ask{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 18px;background:var(--green);color:#fff;font-weight:900;font-size:15px;text-decoration:none;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
-.vs-card>dl:first-of-type{padding-bottom:14px}
-.vs-ask::after{content:"→";margin-left:8px}
-.vs-ask:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-@media (max-width:760px){.vs-grid{grid-template-columns:minmax(0,1fr)}.vs-card dl,.vs-total,.vs-up{margin-inline:16px}.vs-card dl{padding:0;margin-inline:16px}.vs-card h3{padding:10px 16px}}
-@media (max-width:560px){ .vs-card ul{font-size:13px;} .vs-up{font-size:12px; text-align:left;} .vs-card li span{text-wrap:pretty;} }
+.cmp.hk-ai .hk-yen{display:table; font-size:15px; font-weight:900; margin-bottom:2px;}
+.hk-note{font-size:12.5px; color:#555;}
+.cmp.hk-ai tr.hk-grp th{position:static !important; background:#ffe066 !important; color:#111 !important; font-size:13.5px !important; text-align:left; padding:8px 14px !important; border-right:none !important;}
 .pc{border:1px solid var(--c-line); border-radius:14px; padding:18px 22px; margin:0 0 20px;}
 .pc h3{margin-top:0;}
 .pc p:last-child,.pc ul:last-child{margin-bottom:0;}
@@ -355,38 +326,27 @@ footer a:hover{color:#fff;}
 
   <h2>AIで自社制作すると、かかるお金</h2>
   <p>AIでアプリは作れても、動かし続けるには毎月の費用と、保守の知識・時間がかかります。</p>
-  <div class="hk-vs">
-      <div class="vs-grid">
-        <div class="vs-card is-ai">
-          <h3>AIで自社制作</h3>
-          <dl>
-            <dt>初期費用</dt><dd><b>製作費 ＋ 制作時間</b><small>アプリを作る費用と、作る人の時間</small></dd>
-            <dt>毎月かかる費用</dt><dd><ul>
-              <li><span>AI利用料</span><b>1万円以上</b></li>
-              <li><span>サーバー費用</span><b>5千円以上</b></li>
-              <li><span>データベース費用</span><b>1万円以上</b></li>
-              <li><span>バックアップデータ保管用クラウド</span><b>5千円以上</b></li>
-              <li><span>ドメイン・メールサーバー・Google や LINE の通知など</span><b>1万円以上</b></li>
-              <li><span>セキュリティソフト</span><b>1万円以上</b></li>
-            </ul></dd>
-          </dl>
-          <p class="vs-total"><span>毎月の合計</span><b>5万円以上</b></p>
-          <p class="vs-up">データの量が増えるほど、さらに金額が上がります</p>
-          <dl><dt>サポート・保守</dt><dd><b>ずっと知識と時間が必要</b><small>各サーバーや言語のバージョンアップに合わせたメンテナンスを、自社で続けることになります</small></dd></dl>
-        </div>
-        <div class="vs-card is-rp">
-          <h3>レポスル</h3>
-          <dl>
-            <dt>初期費用</dt><dd><b>御社に合わせてお見積り</b><small>初期設定・操作説明をどこまで本部が行うかで決まります（最大20万円）。「まずは金額だけ知りたい」でも大丈夫です。</small><a class="vs-ask" href="https://app.reposul.com/demo/contact?type=inquiry&amp;topic=price" target="_blank" rel="noopener">御社の初期費用を聞いてみる（無料）</a></dd>
-            <dt>毎月かかる費用</dt><dd><b>プランの月額だけ</b><small>登録できる人数で選ぶ5つのプラン。サーバー・データベース・毎日のバックアップも月額の中に入っています</small></dd>
-          </dl>
-          <p class="vs-total"><span>毎月の合計</span><b>1〜5.5万円</b></p>
-          <p class="vs-up">データの量が増えても、月額は変わりません</p>
-          <dl><dt>サポート・保守</dt><dd><b>サポート費用 0円・保守費用 0円</b><small>バージョンアップに伴うメンテナンスも本部が行います</small></dd></dl>
-        </div>
-      </div>
-      <p class="vs-note">※AIで自社制作の費用は1か月あたりの目安です。レポスルの金額は税抜です。</p>
+  <div class="cmp-wrap">
+  <table class="cmp hk-ai">
+    <thead><tr><th></th><th>AIで自社制作</th><th>レポスル日報</th></tr></thead>
+    <tbody>
+      <tr class="hk-grp"><th colspan="3">初期にかかるお金</th></tr>
+      <tr><th>初期費用</th><td><b class="hk-yen">製作費 ＋ 制作時間</b>アプリを作る費用と、作る人の時間</td><td><b class="hk-yen">御社に合わせてお見積り</b>初期設定・操作説明をどこまで本部が行うかで決まる（最大20万円）</td></tr>
+      <tr class="hk-grp"><th colspan="3">毎月かかるお金</th></tr>
+      <tr><th>AI利用料</th><td><b class="hk-yen">1万円以上</b></td><td><b class="hk-yen">0円</b>かからない</td></tr>
+      <tr><th>サーバー費用</th><td><b class="hk-yen">5千円以上</b></td><td><b class="hk-yen">0円</b>月額に入っている</td></tr>
+      <tr><th>データベース<br>費用</th><td><b class="hk-yen">1万円以上</b></td><td><b class="hk-yen">0円</b>月額に入っている</td></tr>
+      <tr><th>バックアップ</th><td><b class="hk-yen">5千円以上</b>データを保管するクラウド</td><td><b class="hk-yen">0円</b>毎日のバックアップも月額に入っている</td></tr>
+      <tr><th>ドメイン・<br>メール・通知</th><td><b class="hk-yen">1万円以上</b>メールサーバー・Google や LINE の通知など</td><td><b class="hk-yen">0円</b>月額に入っている</td></tr>
+      <tr><th>セキュリティ</th><td><b class="hk-yen">1万円以上</b>セキュリティソフト</td><td><b class="hk-yen">0円</b>月額に入っている</td></tr>
+      <tr><th>毎月の合計</th><td><b class="hk-yen">5万円以上</b>データの量が増えるほど、さらに金額が上がる</td><td><b class="hk-yen">1〜5.5万円</b>プランの月額だけ。データの量が増えても変わらない</td></tr>
+      <tr class="hk-grp"><th colspan="3">サポート・保守</th></tr>
+      <tr><th>サポート・<br>保守</th><td><b class="hk-yen">ずっと知識と時間が必要</b>サーバーや言語のバージョンアップに合わせたメンテナンスを自社で続ける</td><td><b class="hk-yen">0円</b>サポート費用・保守費用とも0円。メンテナンスも本部が行う</td></tr>
+    </tbody>
+  </table>
   </div>
+  <p class="hk-note">※AIで自社制作の費用は1か月あたりの目安です。レポスルの金額は税抜です。</p>
+  <p><a href="https://app.reposul.com/demo/contact?type=inquiry&amp;topic=price" target="_blank" rel="noopener">御社の初期費用を聞いてみる（無料）→</a></p>
 
 
 
