@@ -306,3 +306,7 @@ article > h1 .hk-l{display:block;}
 .hk-ax{position:relative; align-items:center;}
 .hk-ax::before{content:""; position:absolute; left:0; right:0; top:50%; height:3px; margin-top:-1.5px; background:var(--ink);}
 .hk-ax b{position:relative;}
+/* 横の軸は小さい会社（薄い）→ 大きい会社（濃い）のグラデーション */
+.hk-ax::before{background:linear-gradient(90deg,#c9c9c4,#7a7a75 50%,var(--ink));}
+.hk-ax b.l{background:#c9c9c4; color:var(--ink);}
+.hk-ax b.c{background:#7a7a75; color:#fff;}
