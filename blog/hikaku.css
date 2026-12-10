@@ -318,3 +318,5 @@ article > h1 .hk-l{display:block;}
 /* 人数の説明は色の説明と同じ行の右端に（入らなければ次の行の右端） */
 .hk-legend .hk-axn{margin:0 0 0 auto; font-size:12px; font-weight:800;}
 .hk-legend .hk-axn{background:none; padding:0; box-shadow:none;}
+/* 製品の一覧のメイン端末（料金の上） */
+.hk-pr2.hk-dev{margin-bottom:4px;}
