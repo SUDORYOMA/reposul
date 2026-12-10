@@ -299,3 +299,6 @@ article > h1 .hk-l{display:block;}
 .hk-zmap .hk-zone,.hk-zmap .hk-zone:last-of-type{border:3px solid var(--ink); padding:0 0 8px; margin:10px 0;}
 .hk-zmap .hk-zl{margin:0 0 4px; border-width:0 2px 2px 0;}
 .hk-zmap .hk-zb{padding:0 6px;}
+/* 横の軸のまん中に「中小企業」・人数の説明 */
+.hk-ax b.c{font-size:12px;}
+.hk-axn{margin:-2px 0 6px; text-align:right; font-size:12px; font-weight:800; color:var(--ink);}
