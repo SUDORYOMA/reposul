@@ -116,6 +116,7 @@ footer a:hover{color:#fff;}
 .cmp tbody th{background:var(--c-paper-warm); font-weight:700; white-space:nowrap;}
 .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:none;}
 .cmp .own{background:#fffaf3;}
+.cmp.hk-ai tr.hk-grp th{position:static !important; background:#ffe066 !important; color:#111 !important; font-size:13.5px !important; text-align:left; padding:8px 14px !important; border-right:none !important;}
 .pc{border:1px solid var(--c-line); border-radius:14px; padding:18px 22px; margin:0 0 20px;}
 .pc h3{margin-top:0;}
 .pc p:last-child,.pc ul:last-child{margin-bottom:0;}
@@ -321,23 +322,25 @@ footer a:hover{color:#fff;}
 -->
 
   <h2>AIで自社制作すると、かかるお金</h2>
-  <p>今は ChatGPT などの AI やノーコードを使えば、日報の入力画面は数日で作れます。ただ、お金がかかるのは作ったあとです。直す人の時間やサーバーの費用が、毎月かかり続けます。</p>
+  <p>今は ChatGPT などの AI やノーコードを使えば、日報の入力画面は数日で作れます。比べるときは、はじめにかかるお金と、毎月かかるお金を分けて見てください。</p>
   <div class="cmp-wrap">
   <table class="cmp hk-ai">
     <thead><tr><th></th><th>AIで自社制作</th><th>レポスル日報</th></tr></thead>
     <tbody>
-      <tr><th>作る</th><td>作る人の人件費</td><td>0円。すぐ使える</td></tr>
+      <tr class="hk-grp"><th colspan="3">初期にかかるお金</th></tr>
+      <tr><th>作る</th><td>作る人の人件費。外注すれば制作費</td><td>0円。できあがっているので、すぐ使える</td></tr>
+      <tr><th>使い始め</th><td>データの移しかえ・使い方の説明も自社の人の時間で</td><td>初期費用は0円から。初期設定・操作説明を本部に頼む範囲で変わる（最大20万円）</td></tr>
+      <tr class="hk-grp"><th colspan="3">毎月かかるお金</th></tr>
       <tr><th>直す・<br>足す</th><td>集計・請求書・協力会社の画面など、足すたびに人件費</td><td>月額の中で運営が直す・足す</td></tr>
-      <tr><th>サーバー</th><td>サーバー・保存先の月額を自社で払う</td><td>月額に入っている</td></tr>
-      <tr><th>ツール代</th><td>AI・ノーコードの月額。人数や使った量で増えることも</td><td>かからない</td></tr>
-      <tr><th>守り</th><td>情報が漏れたときの調査・お詫びは自社持ち</td><td>2段階認証・会社ごとの分離・毎日の保存</td></tr>
+      <tr><th>サーバー・<br>ツール代</th><td>サーバー・保存先・AI やノーコードの月額を自社で払う。人数や使った量で増えることも</td><td>月額に入っている</td></tr>
+      <tr><th>守り</th><td>2段階認証・バックアップを自社で用意。情報が漏れたときの調査・お詫びも自社持ち</td><td>2段階認証・会社ごとの分離・毎日の保存が月額に入っている</td></tr>
       <tr><th>担当が<br>辞めたら</th><td>引き継ぎや外注の費用</td><td>運営が直し続ける</td></tr>
-      <tr><th>毎月の<br>お金</th><td>見えにくい費用がかかり続ける</td><td>月額11,000円（税抜）から</td></tr>
+      <tr><th>毎月の<br>合計</th><td>人件費・サーバー・ツール代の合計。月によって変わり、見えにくい</td><td>月額11,000円（税抜）から。決まった金額</td></tr>
     </tbody>
   </table>
   </div>
-  <p>たとえば担当の人が月に10時間直すだけでも、時給2,000円なら月2万円です（例）。</p>
-  <p><b>作るお金より、使い続けるお金で比べてください。</b></p>
+  <p>たとえば担当の人が月に10時間直すだけでも、時給2,000円なら月2万円です（例）。これにサーバー・ツール代が足されます。</p>
+  <p><b>はじめの安さだけでなく、毎月かかり続けるお金まで足して比べてください。</b></p>
 
 
 
