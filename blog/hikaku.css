@@ -302,3 +302,7 @@ article > h1 .hk-l{display:block;}
 /* 横の軸のまん中に「中小企業」・人数の説明 */
 .hk-ax b.c{font-size:12px;}
 .hk-axn{margin:-2px 0 6px; text-align:right; font-size:12px; font-weight:800; color:var(--ink);}
+/* 横の軸の札を1本の線でつなぐ */
+.hk-ax{position:relative; align-items:center;}
+.hk-ax::before{content:""; position:absolute; left:0; right:0; top:50%; height:3px; margin-top:-1.5px; background:var(--ink);}
+.hk-ax b{position:relative;}
