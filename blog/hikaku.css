@@ -310,3 +310,6 @@ article > h1 .hk-l{display:block;}
 .hk-ax::before{background:linear-gradient(90deg,#c9c9c4,#7a7a75 50%,var(--ink));}
 .hk-ax b.l{background:#c9c9c4; color:var(--ink);}
 .hk-ax b.c{background:#7a7a75; color:#fff;}
+/* つなぎは札と同じ高さの1本の棒（札は棒の上に字だけ） */
+.hk-ax::before{top:0; bottom:0; height:auto; margin-top:0;}
+.hk-ax b,.hk-ax b.l,.hk-ax b.c{background:none; font-size:13px;}
