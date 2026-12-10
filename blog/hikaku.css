@@ -320,3 +320,10 @@ article > h1 .hk-l{display:block;}
 .hk-legend .hk-axn{background:none; padding:0; box-shadow:none;}
 /* 製品の一覧のメイン端末（料金の上） */
 .hk-pr2.hk-dev{margin-bottom:4px;}
+.cmp.hk-ai{min-width:0; width:100%; table-layout:fixed;}
+.cmp.hk-ai th,.cmp.hk-ai td{white-space:normal; font-size:13px; padding:8px 8px; line-height:1.5;}
+.cmp.hk-ai thead th:first-child{width:28%;}
+.cmp.hk-ai thead th:last-child{background:var(--green,#1a7a4c); color:#fff;}
+.cmp.hk-ai tbody td:last-child{font-weight:800; background:#f2faf5;}
+.cmp.hk-ai thead th:first-child{width:24%;}
+table.cmp.hk-ai thead tr th:last-child{background:#1a7a4c !important; color:#fff !important;}
