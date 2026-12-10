@@ -65,3 +65,57 @@ details,.toc{border-radius:0 !important;}
 .final-cta .eyebrow{background:var(--k-yellow); color:var(--k-ink) !important;}
 .contact-card,.form-panel{border:3px solid var(--k-ink) !important; border-radius:0 !important; box-shadow:6px 6px 0 var(--k-ink) !important;}
 .form-panel input,.form-panel textarea,.form-panel select{border:2px solid var(--k-ink) !important; border-radius:0 !important;}
+
+/* ヘッダー：ログインもコマのボタンに・高さをそろえる（2026-12-10） */
+.sc-login{border:3px solid var(--k-ink) !important; border-radius:8px !important; color:var(--k-ink) !important; background:#fff !important; font-weight:900 !important; box-shadow:3px 3px 0 var(--k-ink);}
+.sc-login:hover{transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--k-ink);}
+@media (min-width:1025px){ .sc-login{height:44px;} header:not(.sc-blog) .nav-cta .btn{height:44px; padding-top:0 !important; padding-bottom:0 !important; display:inline-flex; align-items:center;} }
+
+/* home のヒーロー：写真は白黒の網点、文字は白いコマに（トップと同じ） */
+.hero{align-items:center !important; min-height:min(88vh,820px) !important; border-bottom:3px solid var(--k-ink);}
+.hero-photo img{filter:grayscale(1) contrast(1.15) brightness(1.08);}
+.hero-scrim{background:radial-gradient(rgba(28,28,26,.34) 1.2px,transparent 1.7px) 0 0/7px 7px, linear-gradient(90deg,rgba(246,247,243,.55) 0%,rgba(246,247,243,.15) 55%,rgba(246,247,243,0) 100%) !important;}
+.hero-content{padding:128px 24px 72px !important;}
+.hero-koma{position:relative; max-width:660px; background:#fff; border:3px solid var(--k-ink); box-shadow:9px 9px 0 var(--k-ink); padding:30px 34px 32px;}
+.hero-koma .hero-badges{gap:8px; margin:0 0 14px;}
+.hero-koma .pill{border-radius:0 !important; background:#fff !important; color:var(--k-ink) !important; border:2px solid var(--k-ink) !important; font-weight:900; font-size:13px; padding:4px 12px;}
+.hero-koma .pill-green{background:var(--k-mint) !important;}
+.hero-koma .pill-orange{background:var(--k-yellow) !important;}
+.hero-koma .hero-prod{background:var(--k-ink) !important; color:#fff !important; border-radius:0 !important; font-family:var(--k-sfx); font-weight:400 !important; font-size:15px; padding:3px 14px; margin:0 0 6px; transform:rotate(-2deg);}
+.hero-koma h1{color:var(--k-ink) !important; font-size:clamp(28px,3.3vw,42px) !important; line-height:1.4 !important; margin:6px 0 18px !important; max-width:none !important;}
+.hero-koma h1 .mk{background:linear-gradient(transparent 52%,var(--k-yellow) 52%); padding:0 .08em;}
+/* 約70%削減：コマの右上の角に貼るシール */
+.hero-koma .hero-stat{position:absolute; top:-30px; right:-26px; margin:0; flex-direction:column; align-items:center; gap:0; background:var(--k-yellow); border:3px solid var(--k-ink); box-shadow:5px 5px 0 var(--k-ink); padding:10px 16px 8px; transform:rotate(6deg); text-align:center;}
+.hero-koma .hero-stat .stat-label{font-family:"Noto Sans JP",sans-serif; font-weight:900; font-size:12px; color:var(--k-ink); letter-spacing:.04em;}
+.hero-koma .hero-stat .stat-num{font-family:var(--k-sfx); font-weight:400; font-size:34px; line-height:1.1; color:var(--k-ink);}
+.hero-koma .hero-stat .stat-num small{color:var(--k-ink); font-size:.55em;}
+.hero-koma .hero-bullets{margin:0 0 24px; gap:8px; max-width:none;}
+.hero-koma .hero-bullets li{color:var(--k-ink); font-size:15.5px; padding-left:26px;}
+.hero-koma .hero-bullets li::before{width:14px; height:14px; top:.42em; border-radius:0; background:var(--k-green); border:2px solid var(--k-ink); transform:rotate(45deg) scale(.8);}
+.hero-koma .hero-bullets b{color:var(--k-green);}
+.hero-koma .hero-ctas{display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:14px; align-items:end;}
+.hero-koma .cta-group{align-items:stretch; gap:6px;}
+.hero-koma .cta-label{font-family:"Noto Sans JP",sans-serif; font-weight:700; font-size:11px; color:var(--k-soft); text-align:center; white-space:nowrap;}
+.hero-koma .hero-ctas .btn{min-height:52px; justify-content:center; padding:0 10px; font-size:15px; white-space:nowrap;}
+@media (max-width:900px){
+  .hero-koma .hero-ctas{grid-template-columns:1fr 1fr;}
+  .hero-koma .cta-group:first-child{grid-column:1 / -1;}
+}
+@media (max-width:760px){
+  .hero-content{padding:96px 16px 44px !important;}
+  .hero-koma .hero-badges .pill{font-size:12px; padding:3px 8px;}
+  .hero-koma{padding:24px 18px 22px; box-shadow:6px 6px 0 var(--k-ink);}
+  .hero-koma .hero-stat{position:static; display:inline-flex; flex-direction:row; align-items:baseline; gap:8px; transform:rotate(-1.5deg); margin:4px 0 14px; padding:6px 14px;}
+  .hero-koma .hero-stat .stat-num{font-size:28px;}
+  .hero-koma h1{font-size:clamp(24px,7vw,32px) !important;}
+  .hero-koma .hero-bullets li{font-size:14px; padding-left:22px;}
+  .hero-koma .hero-bullets li::before{width:11px; height:11px;}
+  .hero-koma .hero-ctas{grid-template-columns:1fr;}
+  .hero-koma .cta-label{white-space:normal;}
+}
+.hero-koma .hero-badges{align-items:center;}
+.hero-koma .hero-prod{margin:0 6px 0 0;}
+/* 上のお知らせの帯もコマの色に */
+.sc-banner{background:var(--k-ink) !important; border-bottom:3px solid var(--k-ink);}
+.sc-banner a,.sc-banner-x{color:var(--k-yellow) !important; font-weight:900;}
+.hero-koma .nb{display:inline-block;}

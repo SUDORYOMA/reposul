@@ -577,7 +577,7 @@ footer a:hover{color:#fff;}
 </style>
 <link rel="stylesheet" href="site-chrome.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
-<link rel="stylesheet" href="site-comic.css?v=2">
+<link rel="stylesheet" href="site-comic.css?v=3">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16769513601"></script>
 <script>
@@ -618,7 +618,9 @@ footer a:hover{color:#fff;}
   <div class="hero-photo"><img src="hero.jpg" alt="現場でレポスルを確認する作業員と、事務所でパソコンを操作する担当者"></div>
   <div class="hero-scrim"></div>
   <div class="wrap hero-content">
+   <div class="hero-koma">
     <div class="hero-badges reveal">
+      <span class="hero-prod">レポスル日報</span>
       <span class="pill pill-green">集計時間 20h→0分</span>
       <span class="pill pill-orange">スマホで30秒入力</span>
     </div>
@@ -626,12 +628,11 @@ footer a:hover{color:#fff;}
       <span class="stat-label">事務作業の時間</span>
       <span class="stat-num">約<span class="countup" data-target="70">0</span><small>%</small>削減</span>
     </div>
-    <p class="hero-prod">レポスル日報</p>
-    <h1>建設業の事務作業を、<br>ひとつに。シン・レポスル。</h1>
+    <h1>建設業の事務作業を、<br><span class="mk">ひとつに。シン・レポスル。</span></h1>
     <ul class="hero-bullets reveal">
-      <li>現場は<b>LINE</b>、事務所は<b>ブラウザ</b>。アプリは要りません。</li>
-      <li>予定表から<b>日報をワンプッシュ</b>。作業員はQRで追加。</li>
-      <li>集計・請求書・作業員名簿まで、<b>質問を選ぶだけ</b>。</li>
+      <li><span class="nb">現場は<b>LINE</b>、事務所は<b>ブラウザ</b>。</span><span class="nb">アプリは要りません。</span></li>
+      <li><span class="nb">予定表から<b>日報をワンプッシュ</b>。</span><span class="nb">作業員はQRで追加。</span></li>
+      <li><span class="nb">集計・請求書・作業員名簿まで、</span><span class="nb"><b>質問を選ぶだけ</b>。</span></li>
     </ul>
     <div class="hero-ctas reveal">
       <div class="cta-group">
@@ -647,6 +648,7 @@ footer a:hover{color:#fff;}
         <a class="btn btn-ghost" href="#price">料金を見る →</a>
       </div>
     </div>
+   </div>
   </div>
 </section>
 
@@ -1223,11 +1225,11 @@ if(checkList) setupStagger(checkList, Array.from(checkList.children), 80);
 
 // hero intro sequence: badge → number → heading → bullets → CTA
 if(!reduceMotion){
-  const seq = ['.hero-badges','.hero-stat','.hero-prod','h1','.hero-bullets','.hero-ctas']
+  const seq = ['.hero-badges','.hero-stat','h1','.hero-bullets','.hero-ctas']
     .map(s=>document.querySelector('#hero '+s)).filter(Boolean);
   seq.forEach(el=>{ el.classList.remove('in'); el.style.opacity='0'; el.style.transform='translateY(30px)'; el.style.transition='opacity .85s var(--ease), transform .85s var(--ease)'; });
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    seq.forEach((el,i)=>{ el.style.transitionDelay=(140+i*150)+'ms'; el.style.opacity='1'; el.style.transform='none'; });
+    seq.forEach((el,i)=>{ el.style.transitionDelay=(140+i*150)+'ms'; el.style.opacity='1'; el.style.transform=''; });
   }));
 }
 
