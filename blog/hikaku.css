@@ -315,3 +315,6 @@ article > h1 .hk-l{display:block;}
 .hk-ax b,.hk-ax b.l,.hk-ax b.c{background:none; font-size:13px;}
 /* 人数の説明は棒の上に */
 .hk-axn{margin:0 0 4px;}
+/* 人数の説明は色の説明と同じ行の右端に（入らなければ次の行の右端） */
+.hk-legend .hk-axn{margin:0 0 0 auto; font-size:12px; font-weight:800;}
+.hk-legend .hk-axn{background:none; padding:0; box-shadow:none;}
