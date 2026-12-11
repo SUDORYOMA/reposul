@@ -136,3 +136,6 @@ details,.toc{border-radius:0 !important;}
 .sp-foot{border-top:2px dashed var(--k-ink) !important; margin-top:36px !important;}
 .sp-note{color:var(--k-soft) !important;}
 @media (max-width:760px){ .sp-panel{padding:22px 18px !important; gap:24px !important;} .sp-tabs{box-shadow:3px 3px 0 var(--k-ink);} }
+
+/* ヘッダーの「デモを試す」：高さ44px・幅は文字に合わせて小さめに（2026-12-11） */
+.nav-cta .btn{height:44px; padding:0 20px !important; font-size:14px !important; display:inline-flex; align-items:center;}
