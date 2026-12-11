@@ -121,10 +121,10 @@ footer a:hover{color:#fff;}
 .hk-note{font-size:12.5px; color:#555;}
 .st-tbl{min-width:1280px; font-size:13px;}
 .st-tbl thead th{text-align:center; line-height:1.3; padding:8px 6px; white-space:nowrap;}
-.st-wrap{max-height:80vh; overflow:auto;}
 .st-tbl{border-collapse:separate !important; border-spacing:0;}
-.st-tbl thead th{position:sticky; top:0; z-index:2;}
-.st-tbl thead th:first-child{left:0; z-index:3;}
+.st-tbl thead th:first-child{position:sticky; left:0; z-index:3;}
+.st-float{position:fixed; z-index:40; overflow:hidden; pointer-events:none; display:none; box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.st-float table{margin:0;}
 .st-tbl tbody th{position:sticky; left:0; z-index:1; min-width:150px; border-left:6px solid var(--tc);}
 .st-tbl tbody th a{color:inherit; text-decoration:underline; text-underline-offset:3px;}
 .st-tbl tbody th .st-type{display:block; font-size:11px; font-weight:500; color:#666; margin-top:2px;}
@@ -135,7 +135,8 @@ footer a:hover{color:#fff;}
 .st-tbl td.st-ease{text-align:center; min-width:110px;} .st-tbl td.st-ease b{font-size:17px; display:block;}
 .st-tbl td.st-ease small{display:block; font-size:11px; color:#555; line-height:1.4;}
 .st-tbl td.st-pr{min-width:150px;} .st-tbl td.st-note{min-width:220px; font-size:12px; color:#444;}
-.st-tbl tr.own td,.st-tbl tr.own th{background:#fff8d6;}
+.st-tbl tr.own td{background:#fff8d6 !important;}
+.cmp.st-tbl tr.own th,.cmp.st-tbl tr.own th a{color:#fff !important;} .cmp.st-tbl tr.own th .st-type{color:#d8f5e6 !important;}
 .cmp.hk-ai tr.hk-grp th{position:static !important; background:#ffe066 !important; color:#111 !important; font-size:13.5px !important; text-align:left; padding:8px 14px !important; border-right:none !important;}
 .pc{border:1px solid var(--c-line); border-radius:14px; padding:18px 22px; margin:0 0 20px;}
 .pc h3{margin-top:0;}
@@ -429,6 +430,28 @@ const links=document.querySelector('.nav-links');
 if(toggle) toggle.addEventListener('click',()=>links.classList.toggle('open'));
 </script>
 <script src="../site-chrome.js?v=20261209b"></script>
+<script>
+// 星取表：ページを下に動かしても見出しの行を画面の上に出す（表の中に縦のスクロールは作らない）
+(function(){
+  var w=document.querySelector('.st-wrap'); if(!w) return;
+  var t=w.querySelector('table'), f=document.createElement('div'); f.className='st-float';
+  var c=document.createElement('table'); c.className=t.className; c.appendChild(t.tHead.cloneNode(true)); f.appendChild(c); document.body.appendChild(f);
+  function top(){var h=document.querySelector('header'); var b=h?h.getBoundingClientRect().bottom:0; return Math.max(0,b);}
+  function size(){
+    c.style.width=t.offsetWidth+'px';
+    var a=t.tHead.rows[0].cells, b=c.tHead.rows[0].cells;
+    for(var i=0;i<a.length;i++){var x=a[i].getBoundingClientRect().width+'px'; b[i].style.width=x; b[i].style.minWidth=x; b[i].style.maxWidth=x; b[i].style.boxSizing='border-box';}
+  }
+  function upd(){
+    var r=w.getBoundingClientRect(), y=top(), hh=t.tHead.offsetHeight;
+    if(r.top<y && r.bottom>y+hh*2){f.style.display='block'; f.style.top=y+'px'; f.style.left=r.left+'px'; f.style.width=w.clientWidth+'px'; f.scrollLeft=w.scrollLeft;}
+    else f.style.display='none';
+  }
+  size(); upd();
+  window.addEventListener('scroll',upd,{passive:true}); w.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',function(){size();upd();});
+})();
+</script>
 <div class="cv-bar" id="cv-bar"><a href="#shindan" data-cv="bar-quiz">10秒診断してみよう</a></div>
 <script src="cv.js?v=9"></script>
 </body>
