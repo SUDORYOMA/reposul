@@ -374,6 +374,14 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
 html.menu-open .top{background:var(--ink);pointer-events:auto}
 html.menu-open .qa{display:none !important}
 .menu .menu-top a.fill{color:var(--yellow)}
+/* スマホ：ノート PC の立体を「入れ子の立体（preserve-3d）」で描かない。画面とキーボードにそれぞれ遠近をつけて平らに重ねる。
+   入れ子の立体は iPhone の Safari が読み込みやメニューのあとに画面の部分を描けず、キーボードだけ残って真っ黒になっていた（2026-12-15） */
+@media (max-width:760px){
+  .lap{transform:none;transform-style:flat}
+  .lid{transform:perspective(1500px) rotateX(-13deg) rotateY(9deg) rotateX(20deg)}
+  .foot{transform-style:flat;transform:perspective(1500px) rotateX(-13deg) rotateY(9deg) rotateX(90deg)}
+  .foot::before,.foot::after{display:none}
+}
 @keyframes menuin{from{opacity:0}}
 .menu-back,.menu-x{display:none}
 .menu-panel{max-width:760px;margin:0 auto;text-align:center}
