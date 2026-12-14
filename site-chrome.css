@@ -132,3 +132,5 @@ article .sc-alert b{color:inherit;}
   header.sc-blog .nav-cta .btn{height:34px; padding:0 9px !important; font-size:12px !important; box-shadow:2px 2px 0 #1a1a1a !important;}
   header.sc-blog .nav-toggle{padding:0 2px;}
 }
+/* スマホではアイコンの下に小さく「ログイン」（横に長いと右のボタンがはみ出すため。2026-12-15） */
+@media (max-width:700px){ .nav-cta .sc-login{flex-direction:column-reverse; gap:1px; padding:0 4px; font-size:10px; line-height:1; letter-spacing:0;} .nav-cta .sc-login .login-ico{width:20px; height:20px;} }

@@ -142,3 +142,7 @@ details,.toc{border-radius:0 !important;}
 
 /* ヘッダーの「デモを試す」：高さ44px・幅は文字に合わせて小さめに（2026-12-11） */
 .nav-cta .btn{height:44px; padding:0 20px !important; font-size:14px !important; display:inline-flex; align-items:center;}
+/* スマホではアイコンの下に小さく「ログイン」（2026-12-15） */
+@media (max-width:700px){ .nav-cta .sc-login{flex-direction:column-reverse; gap:1px; padding:0 4px; font-size:10px; line-height:1; letter-spacing:0;} .nav-cta .sc-login .login-ico{width:20px; height:20px;} }
+/* スマホではヘッダーの大きなボタンを隠す（各ページの「700px 以下は隠す」を上の .nav-cta .btn が上書きしていた。ブログのヘッダー sc-blog は出したまま。2026-12-15） */
+@media (max-width:700px){ header:not(.sc-blog) .nav-cta .btn{display:none !important;} }
