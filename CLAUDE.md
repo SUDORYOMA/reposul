@@ -48,3 +48,8 @@
 - メニュー：右上の「MENU ＝」（PC もスマホも）→ 黒い網点の全画面。項目の文字はタイプライターのように左から出る（.tw・--i の順番。動きを減らす設定では出さない）。ヘッダーはメニューの上に残り、2本線が × になる
 - 選択枠の飾り（.sel：細い枠と四隅の小さな四角）：動画2本・比べるカードのレポスル側・シリーズのカード（触れたときだけ）
 - 白抜きの大きな番号（01 と右下の小さな四角）：お悩みの6つ（CSS の counter）・シリーズの3つ（.num-o）
+
+## ワンプッシュ問い合わせ（2026-12-15 利用者と決定）
+- `quick-ask.js`：右下にずっと浮かぶ「ワンプッシュ問い合わせ」→ メールアドレスの欄1つ → app.reposul.com/demo/quick が運営にメール（返信先はお客様）。成功で Google 広告へ generate_lead（place: quick_ask）
+- 下に固定の帯（.dock・#cv-bar・トップの .count）があれば、その上に浮かべる
+- 置いている所：index.html・start.html・blog/nippou-app-hikaku.html・nippou-app-hikaku-lp.html
