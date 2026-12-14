@@ -1043,6 +1043,13 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
   // ずれるとヘッダーと見出しが重なるので、固定している間は一番上に戻す
   function keepTop() { if (pinned && window.scrollY !== 0) window.scrollTo(0, 0); }
   window.addEventListener("scroll", keepTop, { passive: true });
+  // 下（料金など）から指で一番上まで戻ってきたら、スライドに戻す（戻さないと、上へスワイプしてもページが流れるだけでめくれない。iPhone。2026-12-15）
+  var lastY = 0;
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY;
+    if (!pinned && y <= 1 && lastY > 1 && performance.now() >= lockUntil) back();
+    lastY = y;
+  }, { passive: true });
   window.addEventListener("resize", keepTop);
   if (window.visualViewport) window.visualViewport.addEventListener("resize", keepTop);
 
