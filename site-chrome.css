@@ -32,6 +32,10 @@ header .nav{gap:20px;}
 .nav-links .nav-login{display:none !important;}
 .sc-login{display:inline-flex; align-items:center; justify-content:center; height:42px; padding:0 20px; border:1.5px solid #2dcb86; border-radius:999px; background:#fff; color:#123324; font-weight:700; font-size:14px; text-decoration:none; white-space:nowrap; flex-shrink:0;}
 .sc-login:hover{background:#eaf6ef; color:#1c9d68;}
+/* ヘッダーのログインは枠なしの文字＋入るアイコン（2026-12-14） */
+.nav-cta .sc-login{border:0; background:transparent; padding:0 6px; gap:6px; font-size:15px; color:#123324;}
+.nav-cta .sc-login:hover{background:transparent; color:#123324; opacity:.7;}
+.sc-login .login-ico{flex-shrink:0;}
 header.sc-compact .sc-login{height:38px;}
 @media (max-width:700px){ .sc-login{height:38px; padding:0 16px;} }
 .nav-login-badge{position:absolute; top:50%; right:-7px; transform:translateY(-50%); padding:1px 6px; border-radius:999px; background:var(--c-ink-soft); color:#fff; font-family:var(--f-mono); font-size:9.5px; font-weight:700; letter-spacing:.02em; line-height:1.5; box-shadow:0 0 0 2px #fff;}

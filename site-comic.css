@@ -69,6 +69,9 @@ details,.toc{border-radius:0 !important;}
 /* ヘッダー：ログインもコマのボタンに・高さをそろえる（2026-12-10） */
 .sc-login{border:3px solid var(--k-ink) !important; border-radius:8px !important; color:var(--k-ink) !important; background:#fff !important; font-weight:900 !important; box-shadow:3px 3px 0 var(--k-ink);}
 .sc-login:hover{transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--k-ink);}
+/* ヘッダーのログインは枠なしの文字＋入るアイコン（2026-12-14） */
+.nav-cta .sc-login{border:0 !important; box-shadow:none; background:transparent !important; padding:0 6px; gap:6px;}
+.nav-cta .sc-login:hover{transform:none; box-shadow:none; opacity:.7;}
 @media (min-width:1025px){ .sc-login{height:44px;} header:not(.sc-blog) .nav-cta .btn{height:44px; padding-top:0 !important; padding-bottom:0 !important; display:inline-flex; align-items:center;} }
 
 /* home のヒーロー：写真は白黒の網点、文字は白いコマに（トップと同じ） */

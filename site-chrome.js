@@ -31,7 +31,7 @@
     var loginBtn = document.createElement('a');
     loginBtn.className = 'sc-login';
     loginBtn.href = LOGIN_URL;
-    loginBtn.textContent = 'ログイン';
+    loginBtn.innerHTML = 'ログイン<svg class="login-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M3 12h11"/><path d="M10 8l4 4-4 4"/></svg>';
     navCta.insertBefore(loginBtn, navCta.firstChild);
   }
   // 旧レポスルのログインは出さない（2026-11-20）。ページに残っている旧のリンクも消す
