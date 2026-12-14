@@ -39,3 +39,7 @@
 - 「LINEで相談」はレポスル公式の LINE https://lin.ee/vdqIVphA（2026-12-06 利用者が指定。現場の人のログイン用の公式LINE lin.ee/6gVJ9Q2 とは別）（start.html・トップの最後・詳しくの問い合わせ欄）。代理店募集（agent.html）は代理店応募用の LINE のまま（lin.ee/ub2rCEa）
 - 計測は `track.js`（全ページの </body> の前）：LINE・デモ・問い合わせのボタンを押したら Google 広告へ cta_line・cta_demo・cta_contact。コンバージョンのラベルをもらったら track.js の LABELS に入れる
 - 問い合わせを送り終えた画面（app.reposul.com/demo/contact?…&sent=1）はアプリ側でタグを置いた。電話番号は任意
+
+## ワンプッシュでアポ（2026-12-14 利用者と決定）
+- `book-widget.js`：`<div data-reposul-book data-src="どこ"></div>` を置くと、オンライン説明（30分）の空いている日時（app.reposul.com/demo/slots から読む。直近3日）をボタンで出す。押すとその日時を選んだ予約の画面（app.reposul.com/demo/book?at=&src=）が開く。読めないときは「日時を選んで予約する」のボタンだけ。押したら Google 広告へ cta_book
+- 置いている所：start.html（ヒーローの下・最後）、blog/nippou-app-hikaku.html と nippou-app-hikaku-lp.html（比較表のあと・相談フォームの前）
