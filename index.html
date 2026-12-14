@@ -947,6 +947,8 @@ html.menu-open .qa{display:none !important}
     menu.hidden = true;
     document.documentElement.classList.remove("menu-open");
     menuBtn.setAttribute("aria-expanded", "false");
+    // 全画面のメニューを閉じたあと、iPhone の Safari が舞台を描き直さず真っ黒のままになることがあるので描き直させる（2026-12-15）
+    requestAnimationFrame(repaint);
   }
   menuBtn.addEventListener("click", function () { if (menu.hidden) openMenu(); else closeMenu(); });
   menu.addEventListener("click", function (e) { if (e.target.closest("[data-close],a")) closeMenu(); });
