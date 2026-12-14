@@ -1028,10 +1028,10 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
   var sy = null, sx = 0;
   window.addEventListener("touchstart", function (e) { sy = e.touches[0].clientY; sx = e.touches[0].clientX; }, { passive: true });
   // ボタンの上でも止める（止めないと iPhone で指が少し動いただけで画面がずれ、押したことにならない）
-  window.addEventListener("touchmove", function (e) { if (pinned && !e.target.closest(".menu")) e.preventDefault(); }, { passive: false });
+  window.addEventListener("touchmove", function (e) { if (pinned && !e.target.closest(".menu,.qa") && !typing()) e.preventDefault(); }, { passive: false });
   window.addEventListener("touchend", function (e) {
     if (sy === null) return;
-    if (!menu.hidden || e.target.closest(".menu")) { sy = null; return; }
+    if (!menu.hidden || e.target.closest(".menu,.qa") || typing()) { sy = null; return; }
     var dy = sy - e.changedTouches[0].clientY, dx = Math.abs(sx - e.changedTouches[0].clientX);
     sy = null;
     if (Math.abs(dy) < 36 || dx > Math.abs(dy) || performance.now() < lockUntil) return;
@@ -1041,13 +1041,16 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
 
   // iPhone の Safari は、画面を固定していても少し下へずれることがある（上のバーが縮むときなど）。
   // ずれるとヘッダーと見出しが重なるので、固定している間は一番上に戻す
-  function keepTop() { if (pinned && window.scrollY !== 0) window.scrollTo(0, 0); }
+  // 入力欄（右下のワンプッシュ問い合わせなど）に書いている間は、画面の固定・スワイプ・キーでめくるのを止める
+  // （iPhone はキーボードを出すときに画面を動かすので、一番上に戻すと入力欄から外れてトップに戻ってしまう。2026-12-15）
+  function typing() { var a = document.activeElement; return !!a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.isContentEditable); }
+  function keepTop() { if (pinned && !typing() && window.scrollY !== 0) window.scrollTo(0, 0); }
   window.addEventListener("scroll", keepTop, { passive: true });
   // 下（料金など）から指で一番上まで戻ってきたら、スライドに戻す（戻さないと、上へスワイプしてもページが流れるだけでめくれない。iPhone。2026-12-15）
   var lastY = 0;
   window.addEventListener("scroll", function () {
     var y = window.scrollY;
-    if (!pinned && y <= 1 && lastY > 1 && performance.now() >= lockUntil) back();
+    if (!pinned && y <= 1 && lastY > 1 && performance.now() >= lockUntil && !typing()) back();
     lastY = y;
   }, { passive: true });
   window.addEventListener("resize", keepTop);
@@ -1056,6 +1059,7 @@ footer{background:var(--ink);color:#d8d8d2;padding:22px 16px;text-align:center;f
   // キーボード
   window.addEventListener("keydown", function (e) {
     if (!menu.hidden) { if (e.key === "Escape") { closeMenu(); menuBtn.focus(); } return; }
+    if (typing()) return;
     if (!pinned || performance.now() < lockUntil) { if (pinned && /^(ArrowDown|ArrowUp|PageDown|PageUp| )$/.test(e.key)) e.preventDefault(); return; }
     if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); move(e.shiftKey ? -1 : 1); }
     else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); move(-1); }
