@@ -222,6 +222,11 @@ button.hint{border:0;font-family:inherit;cursor:pointer}
 .band{background:var(--deep) radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.6px) 0 0/10px 10px;color:#fff;border-block:3px solid var(--ink)}
 .band .title b{color:var(--yellow)}
 .band .lede{color:#fff;font-size:clamp(15px,1.8vw,18px);font-weight:700;margin-top:18px}
+.price-from{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:22px 0 0;font-weight:700}
+.price-from b{font-size:clamp(30px,5vw,42px);font-weight:900;line-height:1.1;color:var(--green,#1a7a4c);font-variant-numeric:tabular-nums}
+.price-plus{margin:6px 0 0;font-weight:900;font-size:clamp(15px,2vw,18px)}
+.price-plus mark{background:linear-gradient(transparent 55%,#ffe07a 55%);color:inherit;padding:0 2px}
+.price-from small{font-size:13px;color:#55554f;font-weight:700}
 .prices{width:100%;margin-top:30px;border-collapse:collapse;background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);font-variant-numeric:tabular-nums}
 .prices th,.prices td{padding:15px 22px;border-bottom:1px solid var(--line);text-align:left}
 .prices thead th{background:var(--ink);color:#fff;font-size:14px}
@@ -633,10 +638,10 @@ html.menu-open .qa{display:none !important}
       <h2 class="title"><span class="nb">こんなお悩み、</span><b class="nb">ありませんか？</b></h2>
       <div class="pains">
         <p class="pain"><span class="nb">現場からLINEで送られてくる日報を、</span><span class="nb">毎回まとめ直している</span></p>
-        <p class="pain"><span class="nb">月末にならないと、</span><span class="nb">工数が集計できない</span></p>
+        <p class="pain"><span class="nb">協力会社ごとの人工を、</span><span class="nb">月末に数え直している</span></p>
         <p class="pain"><span class="nb">請求書の単価を、</span><span class="nb">毎回調べ直している</span></p>
         <p class="pain"><span class="nb">作業員名簿を、</span><span class="nb">現場が変わるたびに</span><span class="nb">書き直している</span></p>
-        <p class="pain"><span class="nb">車検が切れそうな作業車に、</span><span class="nb">あとから気づく</span></p>
+        <p class="pain"><span class="nb">協力会社の日報・名簿が、</span><span class="nb">紙やLINEでバラバラに届く</span></p>
         <p class="pain"><span class="nb">だれが日報を出しているか、</span><span class="nb">分からない</span></p>
       </div>
     </section>
@@ -650,7 +655,7 @@ html.menu-open .qa{display:none !important}
       <h2 class="title"><span class="nb">レポスル</span><b class="nb">シリーズ</b></h2>
       <p class="lede"><span class="nb">各サービスが連携・同期することで、</span><span class="nb">事務作業をレポスルで</span><span class="nb">すべて完結！</span></p>
       <div class="series">
-        <a class="sel" href="#top" aria-current="page"><span class="num-o">01</span><b>レポスル日報</b><span><span class="nb">現場はLINEから日報を作成。</span><span class="nb">予定表から日報をワンプッシュ。</span><span class="nb">工数は自動で集計し、</span><span class="nb">出勤簿・請求書・作業員名簿まで</span><span class="nb">そのまま作成。</span><span class="nb">協力会社の日報・作業員とも</span><span class="nb">連携・同期。</span></span></a>
+        <a class="sel" href="#top" aria-current="page"><span class="num-o">01</span><b>レポスル日報</b><span><span class="nb">現場はLINEから日報を作成。</span><span class="nb">予定表から日報をワンプッシュ。</span><span class="nb">工数は自動で集計し、</span><span class="nb">出勤簿・請求書・作業員名簿まで</span><span class="nb">そのまま作成。</span><span class="nb">協力会社の日報・作業員とも</span><span class="nb">連携・同期し、</span><span class="nb">協力会社からの請求書も</span><span class="nb">レポスルで受け取れます。</span></span></a>
         <a class="sel" href="genka.html"><span class="num-o">02</span><em>近日公開！</em><b>レポスル原価</b><span><span class="nb">案件ごとの原価管理。</span><span class="nb">人工はレポスル日報から同期。</span><span class="nb">レポスル原価で作った案件は、</span><span class="nb">レポスル日報にも同期。</span></span></a>
         <a class="sel" href="roumu.html"><span class="num-o">03</span><em>近日公開！</em><b>レポスル労務</b><span><span class="nb">レポスル日報と打刻機能で、</span><span class="nb">勤怠管理まで完結。</span></span></a>
       </div>
@@ -669,6 +674,8 @@ html.menu-open .qa{display:none !important}
     <section class="wrap" id="price">
       <h2 class="title">料金</h2>
       <p class="lede">登録できる人数で決まる月額定額制です。</p>
+      <p class="price-from"><span>月額</span><b>11,000円〜</b><small>（税抜・登録人数で選べる5つのプラン／初期費用 0円〜）</small></p>
+      <p class="price-plus"><mark>連携している協力会社の作業員は、元請の人数に数えません</mark><small style="font-weight:700;font-size:12px;color:#55554f">（協力会社側にも別途契約が必要です）</small></p>
       <table class="prices">
         <thead><tr><th scope="col">プラン</th><th scope="col">登録できる人数</th><th scope="col" class="yen">月額（税抜）</th></tr></thead>
         <tbody>
@@ -704,7 +711,7 @@ html.menu-open .qa{display:none !important}
         <div class="vs-card is-rp sel">
           <h3>レポスル</h3>
           <dl>
-            <dt>初期費用</dt><dd><b>御社に合わせてお見積り</b><small>初期設定・操作説明をどこまで本部が行うかで決まります（最大20万円）。「まずは金額だけ知りたい」でも大丈夫です。</small><a class="vs-ask" href="https://app.reposul.com/demo/contact?type=inquiry&amp;topic=price" target="_blank" rel="noopener">御社の初期費用を聞いてみる（無料）</a></dd>
+            <dt>初期費用</dt><dd><b>0円〜</b><small>初期設定・操作説明をどこまで本部が行うかで変わります。「まずは金額だけ知りたい」でも大丈夫です。</small><a class="vs-ask" href="https://app.reposul.com/demo/contact?type=inquiry&amp;topic=price" target="_blank" rel="noopener">御社の初期費用を聞いてみる（無料）</a></dd>
             <dt>毎月かかる費用</dt><dd><b>プランの月額だけ</b><small>登録できる人数で選ぶ5つのプラン。サーバー・データベース・毎日のバックアップも月額の中に入っています</small></dd>
           </dl>
           <p class="vs-total"><span>毎月の合計</span><b>1〜5.5万円</b></p>
@@ -720,7 +727,7 @@ html.menu-open .qa{display:none !important}
         <details><summary><span><span class="nb">アプリのインストールが</span><span class="nb">必要ですか？</span></span></summary><p>いいえ。現場の方はLINE、事務所の方はブラウザ（パソコン推奨）でご利用いただけます。</p></details>
         <details><summary><span><span class="nb">今のレポスルを使っています。</span><span class="nb">何か変わりますか？</span></span></summary><p>これまでのデータは引き継がれます。移行のご案内を各社にお送りします。今のアプリは、各社の移行完了次第で終了します。</p></details>
         <details><summary><span><span class="nb">セキュリティは</span><span class="nb">大丈夫ですか？</span></span></summary><p>企業ログインは2段階認証、通信とパスワードは暗号化、データは会社ごとに分離し、毎日別の場所へバックアップしています。</p></details>
-        <details><summary><span><span class="nb">協力会社もレポスルに</span><span class="nb">登録が必要ですか？</span></span></summary><p>連携機能を使う場合は協力会社側の登録が必要です。レポスルを使っていない協力会社も登録できます。</p></details>
+        <details><summary><span><span class="nb">協力会社にも</span><span class="nb">使ってもらえますか？</span></span></summary><p>レポスルを使っていない協力会社の人も、元請が登録すれば個人アカウントでLINEから日報を作れます（元請の登録人数に数えます）。協力会社がレポスルを契約して連携すれば、日報・作業員をそのまま共有でき、協力会社の作業員は元請の人数に数えません。</p></details>
         <details><summary><span><span class="nb">今すぐ申し込み</span><span class="nb">できますか？</span></span></summary><p>現在は運営からのご案内、または代理店経由でのご登録です。まずはデモをお試しいただくか、お問い合わせください。</p></details>
       </div>
     </section>
@@ -937,7 +944,7 @@ html.menu-open .qa{display:none !important}
     return '<div class="koma"><div class="tag"><i>' + String(i).padStart(2, "0") + "</i>" + (s.was ? '<span class="say"><span class="nb">「' + s.was + "」</span></span>" : "") + "</div>" + (s.was ? '<p class="was"><em>だから</em></p>' : "") + "<h2>" + s.h[0] + "<br><b>" + s.h[1] + "</b></h2><p>" + s.sub.split("|").map(function (x) { return '<span class="nb">' + x + "</span>"; }).join("") + "</p></div>";
   }
   var HERO = '<div class="koma"><p class="prodname">レポスル日報</p><h1><span class="tag1">建設業の事務作業は</span><span class="go tag2">レポスルで完結</span></h1><div class="sfx r" aria-hidden="true">ドン！！</div>' +
-    '<p class="sub">スマホひとつで全てができる</p>' +
+    '<p class="sub">協力会社の日報も、ひとつに集まる</p>' +
     '<div class="cta"><a class="btn fill" href="https://app.reposul.com/demo" target="_blank" rel="noopener">デモを試す</a><a class="btn line" href="https://app.reposul.com/demo/contact?type=inquiry" target="_blank" rel="noopener">お問い合わせ</a></div></div>' +
     '<div class="show">' + combo("pc-attendance", "p-schedule-mine", 0, { tall: true }) + '</div><button type="button" class="hint" data-next>' + (matchMedia("(pointer:coarse)").matches ? "スワイプで次へ" : "スクロール・↓キーで次へ") + "</button>";
 

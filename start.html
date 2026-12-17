@@ -298,6 +298,11 @@ footer a{margin:0 8px}
   .last .ctas .ask{grid-column:auto}
   .last .ctas .note{grid-column:1/-1}
 }
+.price-from{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:22px 0 0;font-weight:700}
+.price-from b{font-size:clamp(30px,5vw,42px);font-weight:900;line-height:1.1;color:var(--green,#1a7a4c);font-variant-numeric:tabular-nums}
+.price-from small{font-size:13px;color:#55554f;font-weight:700}
+.price-plus{margin:6px 0 0;font-weight:900;font-size:clamp(15px,2vw,18px)}
+.price-plus mark{background:linear-gradient(transparent 55%,#ffe07a 55%);color:inherit;padding:0 2px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16769513601"></script>
@@ -351,8 +356,8 @@ footer a{margin:0 8px}
     <h2><span class="nb">こんなお悩み、</span><b class="nb">ありませんか？</b></h2>
     <ul class="pains">
       <li><span class="nb">現場からLINEで送られてくる日報を、</span><span class="nb">毎回まとめ直している</span></li>
-      <li><span class="nb">月末にならないと、</span><span class="nb">工数が集計できない</span></li>
-      <li><span class="nb">請求書の単価を、</span><span class="nb">毎回調べ直している</span></li>
+      <li><span class="nb">協力会社ごとの人工を、</span><span class="nb">月末に数え直している</span></li>
+      <li><span class="nb">協力会社の日報・名簿が、</span><span class="nb">紙やLINEでバラバラに届く</span></li>
       <li><span class="nb">だれが日報を出しているか、</span><span class="nb">分からない</span></li>
     </ul>
     <p class="arrow">▼ レポスルなら</p>
@@ -368,6 +373,8 @@ footer a{margin:0 8px}
       <li><span class="k">請求書</span><div class="c"><p class="old"><span>工数と単価を調べて手で作る</span></p><p class="new"><span>日報の工数と<b>前回の単価</b>から作れる</span></p></div></li>
       <li><span class="k">提出の<br>確認</span><div class="c"><p class="old"><span>出ていない人に電話で催促</span></p><p class="new"><span>予定表の<b>色</b>で、まだの日報がひと目で分かる</span></p></div></li>
       <li><span class="k">協力会社</span><div class="c"><p class="old"><span>紙やLINEで名簿・日報をやり取り</span></p><p class="new"><span><b>連携</b>すると日報・作業員をそのまま共有</span></p></div></li>
+      <li><span class="k">作業員<br>名簿</span><div class="c"><p class="old"><span>現場が変わるたびに手で書き直す</span></p><p class="new"><span>登録した作業員を選ぶだけで<b>全建統一様式</b>のPDFに</span></p></div></li>
+      <li><span class="k">協力会社の<br>請求書</span><div class="c"><p class="old"><span>メールや紙で届き、日報と見比べる</span></p><p class="new"><span>連携している協力会社の請求書が<b>レポスルに届く</b></span></p></div></li>
     </ul>
   </div>
 </section>
@@ -402,6 +409,8 @@ footer a{margin:0 8px}
 <section class="block" id="price">
   <div class="wrap">
     <h2><span class="nb">料金は、</span><b class="nb">登録人数で決まる月額だけ</b></h2>
+    <p class="price-from"><span>月額</span><b>11,000円〜</b><small>（税抜・登録人数で選べる5つのプラン／初期費用 0円〜）</small></p>
+    <p class="price-plus"><mark>連携している協力会社の作業員は、元請の人数に数えません</mark><small style="font-weight:700;font-size:12px;color:#55554f">（協力会社側にも別途契約が必要です）</small></p>
     <div class="pricegrid">
     <table class="price">
       <thead><tr><th scope="col">プラン</th><th scope="col">登録できる人数</th><th scope="col" style="text-align:right">月額（税抜）</th></tr></thead>
@@ -417,8 +426,7 @@ footer a{margin:0 8px}
     <ul class="pnotes">
       <li>最低契約期間なし・1名から</li>
       <li>解約手数料・違約金なし</li>
-      <li>連携している協力会社の作業員は、元請の人数に数えません</li>
-      <li>初期費用 0円<small class="fnote">（※サポート範囲により変動）</small></li>
+      <li>初期費用 0円〜<small class="fnote">（※サポート範囲により変動）</small></li>
     </ul>
     </div>
     </div>
@@ -449,7 +457,7 @@ footer a{margin:0 8px}
       <div class="rp">
         <h3>レポスル</h3>
         <dl>
-          <dt>初期費用</dt><dd>0円<small>初期設定・操作説明を本部が行います（※サポート範囲により変動）</small></dd>
+          <dt>初期費用</dt><dd>0円〜<small>初期設定・操作説明を本部が行います（※サポート範囲により変動）</small></dd>
           <dt>毎月かかる費用</dt><dd>プランの月額だけ<small>サーバー・データベース・毎日のバックアップも月額の中に</small></dd>
           <dt>サポート・保守</dt><dd>サポート費用 0円・保守費用 0円<small>バージョンアップも本部が行います</small></dd>
         </dl>
@@ -499,7 +507,7 @@ footer a{margin:0 8px}
       <details><summary>アプリのインストールは必要ですか？</summary><p>いいえ。現場の方はLINE、事務所の方はブラウザ（パソコン推奨）で使えます。</p></details>
       <details><summary>パソコンやスマホが苦手な人でも使えますか？</summary><p>現場の方は、LINEのメニューのボタンを押して日報を作るだけです。初期設定と操作説明は本部が行います。</p></details>
       <details><summary>外国人の作業員でも使えますか？</summary><p>現場の方の画面は、英語・ベトナム語・中国語・インドネシア語など17の言語に切り替えられます。</p></details>
-      <details><summary>協力会社もレポスルに登録が必要ですか？</summary><p>連携して日報・作業員を共有する場合は、協力会社側の登録が必要です。レポスルを使っていない協力会社の作業員も、元請側で登録して日報に入れられます（この場合は元請の登録人数に数えます）。連携している協力会社の作業員は、元請の人数に数えません。</p></details>
+      <details><summary>協力会社にも使ってもらえますか？</summary><p>レポスルを使っていない協力会社の人も、元請が登録すれば個人アカウントでLINEから日報を作れます（元請の登録人数に数えます）。協力会社がレポスルを契約して連携すれば、日報・作業員をそのまま共有でき、協力会社の作業員は元請の人数に数えません。</p></details>
       <details><summary>ほかの日報アプリを使っています。乗り換えは大変ですか？</summary><p>今お使いのサービスやExcelから、作業員・元請会社・現場の一覧（Excel・CSV・PDF）を出して送っていただければ、登録は本部が行います。現場の方はLINEのボタンを押すだけなので、教え直しもほとんど要りません。</p></details>
       <details><summary>最低契約期間や解約金はありますか？</summary><p>最低契約期間はなく、解約手数料・違約金もかかりません（解約月の月額はかかります）。</p></details>
       <details><summary>セキュリティは大丈夫ですか？</summary><p>企業ログインは2段階認証、通信とパスワードは暗号化、データは会社ごとに分けて守り、毎日別の場所へバックアップしています。</p></details>

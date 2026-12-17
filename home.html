@@ -67,7 +67,7 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type":"Question","name":"レポスルはITが苦手な職人でも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。いつものLINEのメニューから開けて、予定から作る日報は現場・時間・作業員が入った状態で始まります。作業員はQRを読むだけで追加できます。"}},
-    {"@type":"Question","name":"協力会社側もレポスルに登録する必要がありますか？","acceptedAnswer":{"@type":"Answer","text":"連携機能を使う場合は協力会社側の登録が必要です。連携なしでもご利用いただけます。"}},
+    {"@type":"Question","name":"協力会社にも使ってもらえますか？","acceptedAnswer":{"@type":"Answer","text":"レポスルを使っていない協力会社の人も、元請が登録すれば個人アカウントでLINEから日報を作れます（元請の登録人数に数えます）。協力会社がレポスルを契約して連携すれば、日報・作業員をそのまま共有でき、協力会社の作業員は元請の人数に数えません。"}},
     {"@type":"Question","name":"導入にあたって専門知識は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"不要です。初期設定・操作説明は本部が対応します。"}},
     {"@type":"Question","name":"セキュリティ面は大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"企業ログインは2段階認証、通信とパスワードは暗号化、データは会社ごとに分離し、毎日別の場所へバックアップしています。"}},
     {"@type":"Question","name":"料金はどのくらいかかりますか？","acceptedAnswer":{"@type":"Answer","text":"登録できる人数の上限によって5つのプランに分かれる月額定額制です。月額11,000円（10名まで）から55,000円（登録上限なし）まで、税抜でご用意しています。詳しくは料金ページをご覧ください。"}},
@@ -574,6 +574,11 @@ footer a:hover{color:#fff;}
 .series span{display:block; margin-top:6px; font-size:14px; color:var(--c-ink-soft);}
 .series em{position:absolute; top:-12px; right:14px; font-style:normal; background:var(--c-orange-500); color:#fff; font-size:12px; font-weight:900; padding:2px 10px; border-radius:999px;}
 @media (max-width:760px){ .series{grid-template-columns:1fr;} }
+.price-from{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:22px 0 0;font-weight:700}
+.price-from b{font-size:clamp(30px,5vw,42px);font-weight:900;line-height:1.1;color:var(--green,#1a7a4c);font-variant-numeric:tabular-nums}
+.price-from small{font-size:13px;color:#55554f;font-weight:700}
+.price-plus{margin:6px 0 0;font-weight:900;font-size:clamp(15px,2vw,18px)}
+.price-plus mark{background:linear-gradient(transparent 55%,#ffe07a 55%);color:inherit;padding:0 2px}
 </style>
 <link rel="stylesheet" href="site-chrome.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
@@ -666,6 +671,11 @@ footer a:hover{color:#fff;}
     <div class="eyebrow">NEWS</div>
     <h2 class="reveal">お知らせ</h2>
     <div class="news-list reveal">
+      <a class="news-item" href="news.html#news-8">
+        <span class="n-date">2026.12.17</span>
+        <span class="n-title">「レポスル原価」リリース予定のお知らせ（2027年 年始）</span>
+        <span class="n-arrow">→</span>
+      </a>
       <a class="news-item" href="news.html#news-7">
         <span class="n-date">2026.11.03</span>
         <span class="n-title">【図解】「シン・レポスル」のセキュリティを強化しました</span>
@@ -674,11 +684,6 @@ footer a:hover{color:#fff;}
       <a class="news-item" href="news.html#news-6">
         <span class="n-date">2026.10.22</span>
         <span class="n-title">PHPの脆弱性に関する報道について</span>
-        <span class="n-arrow">→</span>
-      </a>
-      <a class="news-item" href="news.html#news-1">
-        <span class="n-date">2026.07.10</span>
-        <span class="n-title">「レポスル」機能アップデートのお知らせ（工数集計レポートの出力形式を追加）</span>
         <span class="n-arrow">→</span>
       </a>
     </div>
@@ -1045,6 +1050,8 @@ footer a:hover{color:#fff;}
     <div class="eyebrow">PRICE</div>
     <h2 class="reveal">料金プラン</h2>
     <p class="lede reveal">登録できる人数の上限によって5つのプランに分かれる、月額の定額制です。人数ごとの従量課金ではありません。全プラン、税抜・月額表記、1ヶ月の無料トライアル付きです。</p>
+    <p class="price-from"><span>月額</span><b>11,000円〜</b><small>（税抜・登録人数で選べる5つのプラン／初期費用 0円〜）</small></p>
+    <p class="price-plus"><mark>連携している協力会社の作業員は、元請の人数に数えません</mark><small style="font-weight:700;font-size:12px;color:#55554f">（協力会社側にも別途契約が必要です）</small></p>
     <div class="price-grid">
       <div class="price-card reveal"><div class="price-name">TRY</div><div class="price-amount">¥11,000<small>/月</small></div><div class="price-cap">登録上限10名</div></div>
       <div class="price-card reveal"><div class="price-name">LITE</div><div class="price-amount">¥25,000<small>/月</small></div><div class="price-cap">登録上限25名</div></div>
@@ -1056,7 +1063,7 @@ footer a:hover{color:#fff;}
       ※表示金額は税抜・2026年9月時点のものです。最新の詳細は<a href="blog/pricing.html">料金についての記事</a>をご覧ください。<br>
       ※協力会社の作業員は元請け側の登録人数にはカウントされません（協力会社側にも別途契約が必要です）。<br>
       ※最低契約期間・最低利用人数はありません。1名から利用可能です。解約手数料・違約金はかかりません（解約月の月額は発生します）。<br>
-      ※初期費用は導入の形により異なります（最大20万円）。御社の場合の金額は、<a href="https://app.reposul.com/demo/contact?type=inquiry&amp;topic=price" target="_blank" rel="noopener">お問い合わせ</a>でお伝えします。
+      ※初期費用は0円〜（初期設定・操作説明のサポート範囲により変わります）。御社の場合の金額は、<a href="https://app.reposul.com/demo/contact?type=inquiry&amp;topic=price" target="_blank" rel="noopener">お問い合わせ</a>でお伝えします。
     </p>
     <div class="price-cta reveal">
       <a class="btn btn-secondary" href="blog/pricing.html">料金の詳しい解説を見る →</a>
@@ -1092,7 +1099,7 @@ footer a:hover{color:#fff;}
         <div class="vs-card is-rp">
           <h3>レポスル</h3>
           <dl>
-            <dt>初期費用</dt><dd><b>御社に合わせてお見積り</b><small>初期設定・操作説明をどこまで本部が行うかで決まります（最大20万円）。「まずは金額だけ知りたい」でも大丈夫です。</small><a class="vs-ask" href="https://app.reposul.com/demo/contact?type=inquiry&amp;topic=price" target="_blank" rel="noopener">御社の初期費用を聞いてみる（無料）</a></dd>
+            <dt>初期費用</dt><dd><b>0円〜</b><small>初期設定・操作説明をどこまで本部が行うかで変わります。「まずは金額だけ知りたい」でも大丈夫です。</small><a class="vs-ask" href="https://app.reposul.com/demo/contact?type=inquiry&amp;topic=price" target="_blank" rel="noopener">御社の初期費用を聞いてみる（無料）</a></dd>
             <dt>毎月かかる費用</dt><dd><b>プランの月額だけ</b><small>登録できる人数で選ぶ5つのプラン。サーバー・データベース・毎日のバックアップも月額の中に入っています</small></dd>
           </dl>
           <p class="vs-total"><span>毎月の合計</span><b>1〜5.5万円</b></p>
@@ -1111,7 +1118,7 @@ footer a:hover{color:#fff;}
     <h2 class="reveal">よくある質問</h2>
     <div class="reveal">
       <details class="faq-item"><summary>ITが苦手な職人でも使えますか？</summary><div class="a">はい。いつものLINEのメニューから開けて、予定から作る日報は現場・時間・作業員が入った状態で始まります。作業員はQRを読むだけで追加できます。</div></details>
-      <details class="faq-item"><summary>協力会社側もレポスルに登録する必要がありますか？</summary><div class="a">連携機能を使う場合は協力会社側の登録が必要です。連携なしでもご利用いただけます。</div></details>
+      <details class="faq-item"><summary>協力会社にも使ってもらえますか？</summary><div class="a">レポスルを使っていない協力会社の人も、元請が登録すれば個人アカウントでLINEから日報を作れます（元請の登録人数に数えます）。協力会社がレポスルを契約して連携すれば、日報・作業員をそのまま共有でき、協力会社の作業員は元請の人数に数えません。</div></details>
       <details class="faq-item"><summary>導入にあたって専門知識は必要ですか？</summary><div class="a">不要です。初期設定・操作説明は本部が対応します。</div></details>
       <details class="faq-item"><summary>セキュリティ面は大丈夫ですか？</summary><div class="a">企業ログインは2段階認証、通信とパスワードは暗号化、データは会社ごとに分離し、毎日別の場所へバックアップしています。</div></details>
       <details class="faq-item"><summary>料金はどのくらいかかりますか？</summary><div class="a">登録できる人数の上限によって5つのプランに分かれる月額定額制です。月額11,000円（10名まで）から55,000円（登録上限なし）まで、税抜でご用意しています。詳しくは<a href="blog/pricing.html">料金ページ</a>をご覧ください。</div></details>
