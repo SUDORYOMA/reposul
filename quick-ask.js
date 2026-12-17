@@ -6,7 +6,7 @@
 (function () {
   var API = 'https://app.reposul.com/demo/quick';
   var css =
-    '.qa{position:fixed;z-index:60;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--qa-b,16px) + env(safe-area-inset-bottom,0px));font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;color:#1c1c1a}' +
+    '.qa-root{position:fixed;z-index:60;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--qa-b,16px) + env(safe-area-inset-bottom,0px));font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;color:#1c1c1a}' +
     '.qa-btn{display:flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 14px;border:2.5px solid #1c1c1a;border-radius:999px;background:#ffe07a;color:#1c1c1a;font:900 15px/1 inherit;cursor:pointer;box-shadow:4px 4px 0 #1c1c1a;font-family:inherit}' +
     '.qa-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1c1c1a}' +
     '.qa-btn svg{flex:none}' +
@@ -24,14 +24,14 @@
     '.qa-err{margin-top:8px;color:#c0392b;font-size:13px;font-weight:700}' +
     '.qa-done{font-size:14px;line-height:1.7}' +
     '.qa-done strong{display:block;font-size:17px;color:#1a7a4c;margin-bottom:2px}' +
-    '@media print{.qa{display:none}}';
+    '@media print{.qa-root{display:none}}';
   var st = document.createElement('style');
   st.textContent = css;
   document.head.appendChild(st);
 
   var mail = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
   var box = document.createElement('div');
-  box.className = 'qa';
+  box.className = 'qa-root';
   box.innerHTML =
     '<div class="qa-card" id="qa-card" role="dialog" aria-labelledby="qa-t" hidden>' +
     '<button type="button" class="qa-x" aria-label="閉じる">×</button>' +

@@ -437,6 +437,14 @@ html.menu-open .qa{display:none !important}
 .series span{display:block;margin-top:6px;color:#44443f;font-size:14px}
 .series em{position:absolute;top:-14px;right:12px;font-size:13px;padding:1px 8px}
 @media (max-width:760px){.series{grid-template-columns:1fr}}
+/* 乗り換えも楽々（#switch。2026-12-17 利用者と決定） */
+.switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.switch>div{position:relative;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px 22px}
+.switch .num-o{display:inline-block;margin:0 0 8px;font:900 clamp(40px,5vw,56px)/1 "Arial Black","Helvetica Neue",Arial,sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--ink);letter-spacing:.02em}
+.switch b{display:block;font-size:20px;font-weight:900}
+.switch p{margin:6px 0 0;color:#44443f;font-size:14px;line-height:1.7}
+.switch-cta{margin-top:26px;text-align:center}
+@media (max-width:760px){.switch{grid-template-columns:1fr}}
 
 /* 動くスライド（2026-11-20） */
 .sv{position:relative}
@@ -647,6 +655,16 @@ html.menu-open .qa{display:none !important}
         <a class="sel" href="roumu.html"><span class="num-o">03</span><em>近日公開！</em><b>レポスル労務</b><span><span class="nb">レポスル日報と打刻機能で、</span><span class="nb">勤怠管理まで完結。</span></span></a>
       </div>
       <p class="fine">※セット契約で割引あり</p>
+    </section>
+    <section class="wrap" id="switch">
+      <h2 class="title"><span class="nb">ほかのサービスからの</span><b class="nb">乗り換えも楽々</b></h2>
+      <p class="lede"><span class="nb">「今のサービスからの移行がめんどう」</span><span class="nb">「社員に一から教え直すのが大変」——</span><span class="nb">そのご心配はいりません。</span></p>
+      <div class="switch">
+        <div><span class="num-o">01</span><b>一覧を送るだけ</b><p><span class="nb">今お使いのサービスや Excel から出した</span><span class="nb">作業員・元請会社・現場の一覧</span><span class="nb">（Excel・CSV・PDF）を送っていただくだけ。</span><span class="nb">登録は本部が行います。</span></p></div>
+        <div><span class="num-o">02</span><b>現場の人は覚えることがほぼゼロ</b><p><span class="nb">現場の人は公式LINEのボタンを押すだけ。</span><span class="nb">アプリを入れる必要はなく、</span><span class="nb">IDとパスワードを入れるのは最初の1回だけです。</span></p></div>
+        <div><span class="num-o">03</span><b>配るものも用意済み</b><p><span class="nb">作業員ごとの個人ID・パスワードを載せた</span><span class="nb">「始め方」のPDFと、</span><span class="nb">15〜30秒の操作動画をご用意。</span><span class="nb">そのまま現場に配れます。</span></p></div>
+      </div>
+      <p class="switch-cta"><a class="btn fill" href="https://app.reposul.com/demo/contact?type=inquiry" target="_blank" rel="noopener">乗り換えについて相談する</a></p>
     </section>
     <section class="wrap" id="price">
       <h2 class="title">料金</h2>
@@ -1123,7 +1141,7 @@ html.menu-open .qa{display:none !important}
 })();
 </script>
 
-<script src="quick-ask.js?v=1" defer></script>
+<script src="quick-ask.js?v=2" defer></script>
 <script src="track.js" defer></script>
 </body>
 </html>

@@ -53,3 +53,11 @@
 - `quick-ask.js`：右下にずっと浮かぶ「ワンプッシュ問い合わせ」→ メールアドレスの欄1つ → app.reposul.com/demo/quick が運営にメール（返信先はお客様）。成功で Google 広告へ generate_lead（place: quick_ask）
 - 下に固定の帯（.dock・#cv-bar・トップの .count）があれば、その上に浮かべる
 - 置いている所：index.html・start.html・blog/nippou-app-hikaku.html・nippou-app-hikaku-lp.html
+- 右下のボタンの外の枠のクラスは `qa-root`（2026-12-17。前は `qa` で、start.html のよくある質問の `.qa` とぶつかり、質問の一覧が画面に貼り付いていた）。ページ側の名前とぶつけない
+
+## 乗り換えも楽々（#switch。2026-12-17 利用者と決定）
+- 他社の日報・工数管理のサービスを使っている会社向け。index.html は料金のすぐ上、start.html は「安心」と「流れ」の間＋よくある質問に1つ
+- 約束は3つ：①一覧（Excel・CSV・PDF）を送るだけで本部が登録 ②現場の人は LINE のボタンだけ（教え直しはほぼ不要）③個人ID・パスワード入りの「始め方」PDF と操作動画を配れる
+- アプリ側にも「ほかのサービスから乗り換え」（app の /import。AI で一覧を読んでまとめて登録）がある。AI の鍵が入るまでは「準備中」なので、サイトでは「本部が登録」と書く
+- 広告の文の案は `docs/乗り換え_広告文案.md`
+
