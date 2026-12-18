@@ -1,10 +1,12 @@
 /*
  * ワンプッシュ問い合わせ（2026-12-15）：画面の右下にずっと浮かぶボタン。
- * 押すとメールアドレスの欄が1つだけ出て、入れて押せば運営に届く（app.reposul.com/demo/quick）。
+ * 押すと「オンライン説明を予約する」（app.reposul.com/demo/book。別のタブ）と「メールで問い合わせる」の2つのボタン（2026-12-18）。
+ * メールは、メールアドレスの欄が1つだけ出て、入れて押せば運営に届く（app.reposul.com/demo/quick）。
  * 下に固定の帯（.dock・#cv-bar）がある画面では、その上に浮かべる
  */
 (function () {
   var API = 'https://app.reposul.com/demo/quick';
+  var BOOK = 'https://app.reposul.com/demo/book?src=quick';
   var css =
     '.qa-root{position:fixed;z-index:60;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--qa-b,16px) + env(safe-area-inset-bottom,0px));font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;color:#1c1c1a}' +
     '.qa-btn{display:flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 14px;border:2.5px solid #1c1c1a;border-radius:999px;background:#ffe07a;color:#1c1c1a;font:900 15px/1 inherit;cursor:pointer;box-shadow:4px 4px 0 #1c1c1a;font-family:inherit}' +
@@ -23,6 +25,13 @@
     '.qa-send:disabled{opacity:.6;cursor:default}' +
     '.qa-err{margin-top:8px;color:#c0392b;font-size:13px;font-weight:700}' +
     '.qa-done{font-size:14px;line-height:1.7}' +
+    '.qa-pick{display:grid;gap:10px;margin-top:10px}' +
+    '.qa-pick a,.qa-pick button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:center;min-height:62px;padding:8px 14px;border:2.5px solid #1c1c1a;border-radius:12px;font-weight:900;font-size:16px;line-height:1.3;box-shadow:0 4px 0 #1c1c1a}' +
+    '.qa-pick a{background:#1a7a4c;color:#fff}' +
+    '.qa-pick button{background:#fff;color:#1c1c1a}' +
+    '.qa-pick small{font-size:12px;font-weight:700;opacity:.85}' +
+    '.qa-pick a:focus-visible,.qa-pick button:focus-visible{outline:3px solid #ffe07a;outline-offset:2px}' +
+    '.qa-back{all:unset;cursor:pointer;display:inline-block;margin-bottom:6px;font-size:13px;font-weight:700;color:#1a7a4c}' +
     '.qa-done strong{display:block;font-size:17px;color:#1a7a4c;margin-bottom:2px}' +
     '@media print{.qa-root{display:none}}';
   var st = document.createElement('style');
@@ -35,8 +44,14 @@
   box.innerHTML =
     '<div class="qa-card" id="qa-card" role="dialog" aria-labelledby="qa-t" hidden>' +
     '<button type="button" class="qa-x" aria-label="閉じる">×</button>' +
-    '<form class="qa-f" novalidate>' +
-    '<b id="qa-t">メールアドレスだけで問い合わせ</b>' +
+    '<div class="qa-menu"><b id="qa-t">どちらにしますか？</b>' +
+    '<div class="qa-pick">' +
+    '<a href="' + BOOK + '" target="_blank" rel="noopener" class="qa-book">オンライン説明を予約する<small>無料・30分。日付と時間を押すだけ</small></a>' +
+    '<button type="button" class="qa-mail">メールで問い合わせる<small>メールアドレスを入れるだけ</small></button>' +
+    '</div></div>' +
+    '<form class="qa-f" novalidate hidden>' +
+    '<button type="button" class="qa-back">‹ 戻る</button>' +
+    '<b>メールアドレスだけで問い合わせ</b>' +
     '<p>入れて押すだけ。担当者から1営業日以内にメールでご連絡します。売り込みの電話はしません。</p>' +
     '<input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="example@company.co.jp" aria-label="メールアドレス">' +
     '<input type="text" name="website" class="qa-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
@@ -58,6 +73,12 @@
     if (!f.hidden) setTimeout(function () { input.focus(); }, 50);
     ev('quick_ask_open', {});
   }
+  var menu = box.querySelector('.qa-menu');
+  box.querySelector('.qa-mail').addEventListener('click', function () {
+    menu.hidden = true; f.hidden = false; setTimeout(function () { input.focus(); }, 50);
+  });
+  f.querySelector('.qa-back').addEventListener('click', function () { f.hidden = true; menu.hidden = false; });
+  box.querySelector('.qa-book').addEventListener('click', function () { ev('cta_book', { where: 'quick_ask' }); });
   function close() { card.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
   btn.addEventListener('click', function () { card.hidden ? open() : close(); });
   box.querySelector('.qa-x').addEventListener('click', close);
@@ -77,7 +98,7 @@
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (j) {
         if (!j.ok) throw new Error(j.error || '');
-        f.hidden = true; box.querySelector('.qa-done').hidden = false;
+        f.hidden = true; menu.hidden = true; box.querySelector('.qa-done').hidden = false;
         ev('generate_lead', { place: 'quick_ask' });
       })
       .catch(function (x) {

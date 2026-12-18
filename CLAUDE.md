@@ -51,9 +51,9 @@
 - 白抜きの大きな番号（01 と右下の小さな四角）：お悩みの6つ（CSS の counter）・シリーズの3つ（.num-o）
 
 ## ワンプッシュ問い合わせ（2026-12-15 利用者と決定）
-- `quick-ask.js`：右下にずっと浮かぶ「ワンプッシュ問い合わせ」→ メールアドレスの欄1つ → app.reposul.com/demo/quick が運営にメール（返信先はお客様）。成功で Google 広告へ generate_lead（place: quick_ask）
+- `quick-ask.js`：右下にずっと浮かぶ「ワンプッシュ問い合わせ」→「オンライン説明を予約する」（app.reposul.com/demo/book?src=quick。別のタブ）と「メールで問い合わせる」の2つのボタン（2026-12-18）→ メールはメールアドレスの欄1つ → app.reposul.com/demo/quick が運営にメール（返信先はお客様）。成功で Google 広告へ generate_lead（place: quick_ask）
 - 下に固定の帯（.dock・#cv-bar・トップの .count）があれば、その上に浮かべる
-- 置いている所：index.html・start.html・blog/nippou-app-hikaku.html・nippou-app-hikaku-lp.html
+- 置いている所：代理店募集（agent.html）以外の全ページ（2026-12-18 に広げた。ブログは ../quick-ask.js）
 - 右下のボタンの外の枠のクラスは `qa-root`（2026-12-17。前は `qa` で、start.html のよくある質問の `.qa` とぶつかり、質問の一覧が画面に貼り付いていた）。ページ側の名前とぶつけない
 
 ## 乗り換えも楽々（#switch。2026-12-17 利用者と決定）
