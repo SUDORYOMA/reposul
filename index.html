@@ -943,7 +943,7 @@ html.menu-open .qa{display:none !important}
   function koma(s, i) {
     return '<div class="koma"><div class="tag"><i>' + String(i).padStart(2, "0") + "</i>" + (s.was ? '<span class="say"><span class="nb">「' + s.was + "」</span></span>" : "") + "</div>" + (s.was ? '<p class="was"><em>だから</em></p>' : "") + "<h2>" + s.h[0] + "<br><b>" + s.h[1] + "</b></h2><p>" + s.sub.split("|").map(function (x) { return '<span class="nb">' + x + "</span>"; }).join("") + "</p></div>";
   }
-  var HERO = '<div class="koma"><p class="prodname">レポスル日報</p><h1><span class="tag1">建設業の事務作業は</span><span class="go tag2">レポスルで激減</span></h1><div class="sfx r" aria-hidden="true">瞬殺！！</div>' +
+  var HERO = '<div class="koma"><p class="prodname">レポスル日報</p><h1><span class="tag1">建設業の事務作業</span><span class="go tag2">レポスルで神時短</span></h1><div class="sfx r" aria-hidden="true">瞬殺！！</div>' +
     '<p class="sub">協力会社の日報も、ひとつに集まる</p>' +
     '<div class="cta"><a class="btn fill" href="https://app.reposul.com/demo" target="_blank" rel="noopener">デモを試す</a><a class="btn line" href="https://app.reposul.com/demo/contact?type=inquiry" target="_blank" rel="noopener">お問い合わせ</a></div></div>' +
     '<div class="show">' + combo("pc-attendance", "p-schedule-mine", 0, { tall: true }) + '</div><button type="button" class="hint" data-next>' + (matchMedia("(pointer:coarse)").matches ? "スワイプで次へ" : "スクロール・↓キーで次へ") + "</button>";
