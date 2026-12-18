@@ -42,7 +42,7 @@
 - 問い合わせを送り終えた画面（app.reposul.com/demo/contact?…&sent=1）はアプリ側でタグを置いた。電話番号は任意
 
 ## ワンプッシュでアポ（2026-12-14 利用者と決定）
-- `book-widget.js`：`<div data-reposul-book data-src="どこ"></div>` を置くと、オンライン説明（30分）の空いている日時（app.reposul.com/demo/slots から読む。直近3日）をボタンで出す。押すとその日時を選んだ予約の画面（app.reposul.com/demo/book?at=&src=）が開く。読めないときは「日時を選んで予約する」のボタンだけ。押したら Google 広告へ cta_book
+- `book-widget.js`：`<div data-reposul-book data-src="どこ"></div>` を置くと、オンライン説明（30分）の空いている日時（app.reposul.com/demo/slots から読む。2週間分）をボタンで出す（2026-12-18 から：2週間分の日付のボタン〔空きの無い日は「満席」で押せない〕→ 押した日の時間のボタン）。押すとその日時を選んだ予約の画面（app.reposul.com/demo/book?at=&src=）が開く。読めないときは「日時を選んで予約する」のボタンだけ。押したら Google 広告へ cta_book
 - 置いている所：start.html（ヒーローの下・最後）、blog/nippou-app-hikaku.html と nippou-app-hikaku-lp.html（比較表のあと・相談フォームの前）
 
 ## トップ（index.html）の uo10.jp 風の飾り（2026-12-14 利用者と決定）
