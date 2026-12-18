@@ -159,8 +159,8 @@ h1,h2,h3,p{margin:0}
 .hero .lead{display:block;height:min(clamp(44px,8.6vh,84px),16vw);width:auto;margin:0 auto 2px;mix-blend-mode:multiply}
 .hero .date{white-space:nowrap;font-size:min(clamp(50px,13vh,132px),19vw);font-weight:900;line-height:1.02;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .hero .date small{font-size:.36em;font-weight:900}
-/* キャッチコピー（2026-11-17 「11/16 本格リリース！」から差し替え） */
-.hero .tag1{display:block;white-space:nowrap;font-size:min(clamp(30px,7.5vh,72px),8.6vw);font-weight:900;line-height:1.2;margin-top:clamp(4px,1vh,12px)}
+/* キャッチコピー（2026-11-17 「11/16 本格リリース！」から差し替え。2026-12-18 スローガン「書かない、数えない、まとめない。」に） */
+.hero .tag1{display:block;white-space:nowrap;font-size:min(clamp(24px,5.6vh,54px),5.6vw);font-weight:900;line-height:1.2;margin-top:clamp(4px,1vh,12px)}
 .hero .go{display:block;width:fit-content;margin:clamp(2px,.5vh,6px) auto 0;padding:0 .35em;white-space:nowrap;font-size:min(clamp(34px,8vh,78px),11vw);font-weight:900;line-height:1.25;color:var(--ink);background:var(--yellow)}
 .hero .go.tag2{font-size:min(clamp(30px,7.5vh,72px),8vw)}
 .hero .cta{position:relative;z-index:5;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(10px,2vh,20px)}
@@ -943,7 +943,7 @@ html.menu-open .qa{display:none !important}
   function koma(s, i) {
     return '<div class="koma"><div class="tag"><i>' + String(i).padStart(2, "0") + "</i>" + (s.was ? '<span class="say"><span class="nb">「' + s.was + "」</span></span>" : "") + "</div>" + (s.was ? '<p class="was"><em>だから</em></p>' : "") + "<h2>" + s.h[0] + "<br><b>" + s.h[1] + "</b></h2><p>" + s.sub.split("|").map(function (x) { return '<span class="nb">' + x + "</span>"; }).join("") + "</p></div>";
   }
-  var HERO = '<div class="koma"><p class="prodname">レポスル日報</p><h1><span class="tag1">建設業の事務作業は</span><span class="go tag2">レポスルで完結</span></h1><div class="sfx r" aria-hidden="true">ドン！！</div>' +
+  var HERO = '<div class="koma"><p class="prodname">レポスル日報</p><h1><span class="tag1">書かない、数えない、まとめない。</span><span class="go tag2">事務はレポスルで完結</span></h1><div class="sfx r" aria-hidden="true">ドン！！</div>' +
     '<p class="sub">協力会社の日報も、ひとつに集まる</p>' +
     '<div class="cta"><a class="btn fill" href="https://app.reposul.com/demo" target="_blank" rel="noopener">デモを試す</a><a class="btn line" href="https://app.reposul.com/demo/contact?type=inquiry" target="_blank" rel="noopener">お問い合わせ</a></div></div>' +
     '<div class="show">' + combo("pc-attendance", "p-schedule-mine", 0, { tall: true }) + '</div><button type="button" class="hint" data-next>' + (matchMedia("(pointer:coarse)").matches ? "スワイプで次へ" : "スクロール・↓キーで次へ") + "</button>";
