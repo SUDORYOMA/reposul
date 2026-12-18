@@ -559,7 +559,8 @@ footer a:hover{color:#fff;}
 .price-card.hi{border-color:var(--c-green-500); box-shadow:0 12px 26px -14px rgba(18,51,36,.3);}
 .price-name{font-family:var(--f-mono); font-size:13px; font-weight:700; color:var(--c-green-700); letter-spacing:.06em; margin-bottom:10px;}
 .price-amount{font-family:var(--f-display); font-weight:900; font-size:26px; color:var(--c-green-900); margin-bottom:4px;}
-.price-amount small{font-size:12px; font-weight:700; color:var(--c-ink-soft);}
+.price-amount{white-space:nowrap; line-height:1.2;}
+.price-amount small{display:block; margin-bottom:2px; font-family:var(--f-body) !important; font-size:13px; font-weight:700; letter-spacing:.05em; color:var(--c-ink-soft);}
 .price-cap{font-size:12.5px; color:var(--c-ink-soft);}
 .price-note{font-size:12px; color:var(--c-ink-soft); margin-top:24px; line-height:1.9;}
 .price-cta{display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:32px;}
@@ -1053,11 +1054,11 @@ footer a:hover{color:#fff;}
     <p class="price-from"><span>月額</span><b>11,000円〜</b><small>（税抜・登録人数で選べる5つのプラン／初期費用 0円〜）</small></p>
     <p class="price-plus"><mark>連携している協力会社の作業員は、元請の人数に数えません</mark><small style="font-weight:700;font-size:12px;color:#55554f">（協力会社側にも別途契約が必要です）</small></p>
     <div class="price-grid">
-      <div class="price-card reveal"><div class="price-name">TRY</div><div class="price-amount">¥11,000<small>/月</small></div><div class="price-cap">登録上限10名</div></div>
-      <div class="price-card reveal"><div class="price-name">LITE</div><div class="price-amount">¥25,000<small>/月</small></div><div class="price-cap">登録上限25名</div></div>
-      <div class="price-card hi reveal"><div class="price-name">STANDARD</div><div class="price-amount">¥33,250<small>/月</small></div><div class="price-cap">登録上限35名</div></div>
-      <div class="price-card reveal"><div class="price-name">PREMIUM</div><div class="price-amount">¥45,000<small>/月</small></div><div class="price-cap">登録上限50名</div></div>
-      <div class="price-card reveal"><div class="price-name">VIP</div><div class="price-amount">¥55,000<small>/月</small></div><div class="price-cap">登録上限なし</div></div>
+      <div class="price-card reveal"><div class="price-name">TRY</div><div class="price-amount"><small>月額</small>¥11,000</div><div class="price-cap">登録上限10名</div></div>
+      <div class="price-card reveal"><div class="price-name">LITE</div><div class="price-amount"><small>月額</small>¥25,000</div><div class="price-cap">登録上限25名</div></div>
+      <div class="price-card hi reveal"><div class="price-name">STANDARD</div><div class="price-amount"><small>月額</small>¥33,250</div><div class="price-cap">登録上限35名</div></div>
+      <div class="price-card reveal"><div class="price-name">PREMIUM</div><div class="price-amount"><small>月額</small>¥45,000</div><div class="price-cap">登録上限50名</div></div>
+      <div class="price-card reveal"><div class="price-name">VIP</div><div class="price-amount"><small>月額</small>¥55,000</div><div class="price-cap">登録上限なし</div></div>
     </div>
     <p class="price-note">
       ※表示金額は税抜・2026年9月時点のものです。最新の詳細は<a href="blog/pricing.html">料金についての記事</a>をご覧ください。<br>
