@@ -661,16 +661,6 @@ html.menu-open .qa{display:none !important}
       </div>
       <p class="fine">※セット契約で割引あり</p>
     </section>
-    <section class="wrap" id="weekly">
-      <h2 class="title"><span class="nb">週報・月報は、</span><b class="nb">毎週メールで自動で届く</b></h2>
-      <p class="lede"><span class="nb">「月末に集計して、元請に送る」——</span><span class="nb">その手間もなくなります。</span><span class="nb">完成した日報から、レポスルが自動でまとめて送ります。</span></p>
-      <div class="switch">
-        <div><span class="num-o">01</span><b>自社には毎週月曜</b><p><span class="nb">先週の週報と今月の月報を、</span><span class="nb">出勤簿（元請会社別・所属会社別）と</span><span class="nb">自社社員の出面帳の PDF を付けて</span><span class="nb">自社のメールアドレスへ。</span></p></div>
-        <div><span class="num-o">02</span><b>元請にも自動で</b><p><span class="nb">連携している元請には、</span><span class="nb">元請の締め日で区切った週報・月報と</span><span class="nb">出勤簿を毎週月曜にお送りします。</span><span class="nb">送る・送らないは元請ごとに選べます。</span></p></div>
-        <div><span class="num-o">03</span><b>締め日の翌日に月報</b><p><span class="nb">締めた1か月分の月報を、</span><span class="nb">出勤簿の PDF を付けて翌朝お送りします。</span><span class="nb">PDF はスマホで開けるリンクも付いています。</span></p></div>
-      </div>
-      <p class="fine">※はじめから「送る」になっています。日報が1件も無いときは送りません。</p>
-    </section>
     <section class="wrap" id="switch">
       <h2 class="title"><span class="nb">ほかのサービスからの</span><b class="nb">乗り換えも楽々</b></h2>
       <p class="lede"><span class="nb">「今のサービスからの移行がめんどう」</span><span class="nb">「社員に一から教え直すのが大変」——</span><span class="nb">そのご心配はいりません。</span></p>
@@ -822,7 +812,7 @@ html.menu-open .qa{display:none !important}
     { bg: bg("215793737_0"), pos: "50% 55%", h: ["集計も請求書も、", "質問を選ぶだけ。"], sub: "出勤簿・出面帳は|Excel・PDF に。|請求書は PDF で|そのままメール送信。", sfx: ["ザッ！", "l"],
       html: combo(["pc-attendance", "pc-ledger"], "c-invoices"), anim: animLedger },
     { bg: bg("215793739_0"), pos: "50% 58%", more: true, h: ["他にも、", "こんな機能が！"], sub: "日報のまわりの事務作業を、|まとめて。", sfx: ["ドーン！", "r"], note: " ",
-      html: '<ul class="guard more">' + [["作業員名簿", "全建統一様式第5号を、|選ぶだけで PDF に"], ["日報の PDF・CSV", "用紙を選んで PDF に。|CSV でも"], ["チャットにお知らせ", "日報が届いたら|Slack・Teams などに"], ["協力会社との連携", "協力会社の日報・工数も、|まとめて見える"], ["ランキング", "日報の作成数・出勤日数・|提出率を数字で"], ["AI・API連携", "ChatGPT・Claude に|今月の工数を聞くだけ"], ["17言語", "外国人の作業員も、|自分の言葉で"], ["セキュリティー", "2段階認証・|会社ごとのデータ分離・|毎日のバックアップ"]].map(function (x) { return "<li><span>" + x[0] + "</span><small>" + x[1].split("|").map(function (y) { return '<span class="nb">' + y + "</span>"; }).join("") + "</small></li>"; }).join("") + "</ul>" }
+      html: '<ul class="guard more">' + [["作業員名簿", "全建統一様式第5号を、|選ぶだけで PDF に"], ["日報の PDF・CSV", "用紙を選んで PDF に。|CSV でも"], ["チャットにお知らせ", "日報が届いたら|Slack・Teams などに"], ["週報・月報のメール", "毎週月曜に自社・元請へ|出勤簿の PDF 付きで自動送信"], ["協力会社との連携", "協力会社の日報・工数も、|まとめて見える"], ["ランキング", "日報の作成数・出勤日数・|提出率を数字で"], ["AI・API連携", "ChatGPT・Claude に|今月の工数を聞くだけ"], ["17言語", "外国人の作業員も、|自分の言葉で"], ["セキュリティー", "2段階認証・|会社ごとのデータ分離・|毎日のバックアップ"]].map(function (x) { return "<li><span>" + x[0] + "</span><small>" + x[1].split("|").map(function (y) { return '<span class="nb">' + y + "</span>"; }).join("") + "</small></li>"; }).join("") + "</ul>" }
   ];
 
   // ---------- 動き（今のシーンだけ、くり返し） ----------
