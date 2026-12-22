@@ -48,8 +48,8 @@
     var base = APP + '/demo/book?src=' + encodeURIComponent(src);
     var html =
       '<span class="rb-tag">無料・30分・オンライン</span>' +
-      '<h3>画面を見ながらの説明を、ワンプッシュで予約</h3>' +
-      '<p class="rb-sub">日付と時間を押して、会社名・お名前・メールを入れるだけ。無理な営業はしません。</p>';
+      '<h3>オンライン説明をワンプッシュ予約</h3>' +
+      '<p class="rb-sub">無理な営業はしません。</p>';
     var list = days || [];
     if (list.some(function (d) { return d.slots && d.slots.length; })) {
       // 日付（2週間分。空きの無い日は押せない）→ 押した日の時間
