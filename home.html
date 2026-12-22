@@ -67,13 +67,13 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type":"Question","name":"レポスルはITが苦手な職人でも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。いつものLINEのメニューから開けて、予定から作る日報は現場・時間・作業員が入った状態で始まります。作業員はQRを読むだけで追加できます。"}},
-    {"@type":"Question","name":"協力会社にも使ってもらえますか？","acceptedAnswer":{"@type":"Answer","text":"レポスルを使っていない協力会社の人も、元請が登録すれば個人アカウントでLINEから日報を作れます（元請の登録人数に数えます）。協力会社がレポスルを契約して連携すれば、日報・作業員をそのまま共有でき、協力会社の作業員は元請の人数に数えません。"}},
+    {"@type":"Question","name":"協力会社にも使ってもらえますか？","acceptedAnswer":{"@type":"Answer","text":"レポスルを使っていない協力会社の人も、元請が登録すれば個人アカウントでLINEから日報を作れます（元請の登録人数に数えます）。メールやURLで協力会社を招待すれば、登録した時から連携でき、日報・作業員をそのまま共有できます。招待から始めた協力会社は、元請への日報と作業員登録がずっと無料です（翌々月の5日までは全機能が無料）。連携した協力会社の作業員は、元請の人数に数えません。"}},
     {"@type":"Question","name":"導入にあたって専門知識は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"不要です。初期設定・操作説明は本部が対応します。"}},
     {"@type":"Question","name":"セキュリティ面は大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"企業ログインは2段階認証、通信とパスワードは暗号化、データは会社ごとに分離し、毎日別の場所へバックアップしています。"}},
     {"@type":"Question","name":"料金はどのくらいかかりますか？","acceptedAnswer":{"@type":"Answer","text":"登録できる人数の上限によって5つのプランに分かれる月額定額制です。月額11,000円（10名まで）から55,000円（登録上限なし）まで、税抜でご用意しています。詳しくは料金ページをご覧ください。"}},
     {"@type":"Question","name":"登録していない作業員でも日報に名前を出せますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。日報に表示できるのは、事前に管理者側で作業員登録を行った方のみです。現場に入る前にご登録をお願いしています。"}},
     {"@type":"Question","name":"現場を登録していないと日報は作成できませんか？","acceptedAnswer":{"@type":"Answer","text":"はい。事前に監督会社・現場・工事の登録が必要です。未登録の現場は、日報作成時に選択できない仕様になっています。"}},
-    {"@type":"Question","name":"協力会社との連携は必ずできますか？","acceptedAnswer":{"@type":"Answer","text":"協力会社側もレポスルをご利用中の場合に連携できます。レポスルを使っていない協力会社も、名前で登録して作業員を日報に入れられます。"}},
+    {"@type":"Question","name":"協力会社との連携は必ずできますか？","acceptedAnswer":{"@type":"Answer","text":"協力会社にもレポスルに登録していただくと連携できます。まだ使っていない協力会社は、メールやURLで招待できます（元請への日報と作業員登録はずっと無料）。登録しない協力会社も、名前で登録して作業員を日報に入れられます。"}},
     {"@type":"Question","name":"連携していない現場のデータは他社から見られてしまいますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。連携していない現場の日報・集計結果は、連携先の企業からは閲覧できない仕様になっており、情報は適切に管理されます。"}},
     {"@type":"Question","name":"パソコンからも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。事務所の方はパソコンのブラウザ、現場の方はスマホ（LINE）でご利用いただけます。アプリのインストールは要りません。"}}
   ]
@@ -1052,7 +1052,8 @@ footer a:hover{color:#fff;}
     <h2 class="reveal">料金プラン</h2>
     <p class="lede reveal">登録できる人数の上限によって5つのプランに分かれる、月額の定額制です。人数ごとの従量課金ではありません。全プラン、税抜・月額表記、1ヶ月の無料トライアル付きです。</p>
     <p class="price-from"><span>月額</span><b>11,000円〜</b><small>（税抜・登録人数で選べる5つのプラン／初期費用 0円〜）</small></p>
-    <p class="price-plus"><mark>連携している協力会社の作業員は、元請の人数に数えません</mark><small style="font-weight:700;font-size:12px;color:#55554f">（協力会社側にも別途契約が必要です）</small></p>
+    <p class="price-plus"><mark>連携している協力会社の作業員は、元請の人数に数えません</mark></p>
+    <p class="price-plus" style="margin-bottom:16px"><mark>招待した協力会社は、御社への日報と作業員登録がずっと無料</mark><small style="display:block;margin-top:4px;font-weight:700;font-size:12px;color:#55554f">招待から新しく始める協力会社は、登録した翌々月の5日まで全機能も無料（例：12月17日の登録なら2月5日まで）。そのあと集計・請求書などを使うときは有料プランです。カード登録は不要、自動で課金されることもありません。</small></p>
     <div class="price-grid">
       <div class="price-card reveal"><div class="price-name">TRY</div><div class="price-amount"><small>月額</small>¥11,000</div><div class="price-cap">登録上限10名</div></div>
       <div class="price-card reveal"><div class="price-name">LITE</div><div class="price-amount"><small>月額</small>¥25,000</div><div class="price-cap">登録上限25名</div></div>
@@ -1062,7 +1063,7 @@ footer a:hover{color:#fff;}
     </div>
     <p class="price-note">
       ※表示金額は税抜・2026年9月時点のものです。最新の詳細は<a href="blog/pricing.html">料金についての記事</a>をご覧ください。<br>
-      ※協力会社の作業員は元請け側の登録人数にはカウントされません（協力会社側にも別途契約が必要です）。<br>
+      ※協力会社の作業員は元請け側の登録人数にはカウントされません。招待から始めた協力会社は、元請への日報と作業員登録がずっと無料です（翌々月の5日までは全機能が無料。そのあと集計・請求書などを使うときは有料プラン）。<br>
       ※最低契約期間・最低利用人数はありません。1名から利用可能です。解約手数料・違約金はかかりません（解約月の月額は発生します）。<br>
       ※初期費用は0円〜（初期設定・操作説明のサポート範囲により変わります）。御社の場合の金額は、<a href="https://app.reposul.com/demo/contact?type=inquiry&amp;topic=price" target="_blank" rel="noopener">お問い合わせ</a>でお伝えします。
     </p>
@@ -1119,13 +1120,13 @@ footer a:hover{color:#fff;}
     <h2 class="reveal">よくある質問</h2>
     <div class="reveal">
       <details class="faq-item"><summary>ITが苦手な職人でも使えますか？</summary><div class="a">はい。いつものLINEのメニューから開けて、予定から作る日報は現場・時間・作業員が入った状態で始まります。作業員はQRを読むだけで追加できます。</div></details>
-      <details class="faq-item"><summary>協力会社にも使ってもらえますか？</summary><div class="a">レポスルを使っていない協力会社の人も、元請が登録すれば個人アカウントでLINEから日報を作れます（元請の登録人数に数えます）。協力会社がレポスルを契約して連携すれば、日報・作業員をそのまま共有でき、協力会社の作業員は元請の人数に数えません。</div></details>
+      <details class="faq-item"><summary>協力会社にも使ってもらえますか？</summary><div class="a">レポスルを使っていない協力会社の人も、元請が登録すれば個人アカウントでLINEから日報を作れます（元請の登録人数に数えます）。メールやURLで協力会社を招待すれば、登録した時から連携でき、日報・作業員をそのまま共有できます。招待から始めた協力会社は、元請への日報と作業員登録がずっと無料です（翌々月の5日までは全機能が無料）。連携した協力会社の作業員は、元請の人数に数えません。</div></details>
       <details class="faq-item"><summary>導入にあたって専門知識は必要ですか？</summary><div class="a">不要です。初期設定・操作説明は本部が対応します。</div></details>
       <details class="faq-item"><summary>セキュリティ面は大丈夫ですか？</summary><div class="a">企業ログインは2段階認証、通信とパスワードは暗号化、データは会社ごとに分離し、毎日別の場所へバックアップしています。</div></details>
       <details class="faq-item"><summary>料金はどのくらいかかりますか？</summary><div class="a">登録できる人数の上限によって5つのプランに分かれる月額定額制です。月額11,000円（10名まで）から55,000円（登録上限なし）まで、税抜でご用意しています。詳しくは<a href="blog/pricing.html">料金ページ</a>をご覧ください。</div></details>
       <details class="faq-item"><summary>登録していない作業員でも日報に名前を出せますか？</summary><div class="a">いいえ。日報に表示できるのは、事前に管理者側で作業員登録を行った方のみです。現場に入る前にご登録をお願いしています。</div></details>
       <details class="faq-item"><summary>現場を登録していないと日報は作成できませんか？</summary><div class="a">はい。事前に監督会社・現場・工事の登録が必要です。未登録の現場は、日報作成時に選択できない仕様になっています。</div></details>
-      <details class="faq-item"><summary>協力会社との連携は必ずできますか？</summary><div class="a">協力会社側もレポスルをご利用中の場合に連携できます。レポスルを使っていない協力会社も、名前で登録して作業員を日報に入れられます。</div></details>
+      <details class="faq-item"><summary>協力会社との連携は必ずできますか？</summary><div class="a">協力会社にもレポスルに登録していただくと連携できます。まだ使っていない協力会社は、メールやURLで招待できます（元請への日報と作業員登録はずっと無料）。登録しない協力会社も、名前で登録して作業員を日報に入れられます。</div></details>
       <details class="faq-item"><summary>連携していない現場のデータは他社から見られてしまいますか？</summary><div class="a">いいえ。連携していない現場の日報・集計結果は、連携先の企業からは閲覧できない仕様になっており、情報は適切に管理されます。</div></details>
       <details class="faq-item"><summary>パソコンからも使えますか？</summary><div class="a">はい。事務所の方はパソコンのブラウザ、現場の方はスマホ（LINE）でご利用いただけます。アプリのインストールは要りません。</div></details>
     </div>
