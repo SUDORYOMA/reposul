@@ -241,8 +241,8 @@ footer a{margin:0 8px}
   .vs .c{padding:20px 28px}
   .vs .old{font-size:15px}
   .vs .new{font-size:20px}
-  /* できること：01 は横いっぱい、02・03・05 は3つ並べ、04 は大きく */
-  .feats{grid-template-columns:repeat(3,1fr);grid-template-areas:"k k k" "a b c" "w w w";gap:26px}
+  /* できること：01 は横いっぱい、02・03・05 は3つ並べ、04・06 は大きく */
+  .feats{grid-template-columns:repeat(3,1fr);grid-template-areas:"k k k" "a b c" "w w w" "v v v";gap:26px}
   .feat.key{grid-area:k;grid-template-columns:250px 1fr;gap:48px;padding:26px 48px}
   .feat.key img{height:400px}
   .feat.key h3{font-size:34px;line-height:1.35}
@@ -254,6 +254,7 @@ footer a{margin:0 8px}
   .feat.f2 h3,.feat.f3 h3,.feat.f5 h3{font-size:21px}
   .feat.f2 p,.feat.f3 p,.feat.f5 p{font-size:15px}
   .feat.wide{grid-area:w;grid-template-columns:1.5fr 1fr;gap:36px;padding:26px 36px}
+  .feat.wide.f6{grid-area:v}
   .feat.wide h3{font-size:28px}
   .feat.wide p{font-size:16px}
   /* 料金：表と条件を横に */
@@ -375,7 +376,7 @@ footer a{margin:0 8px}
       </div>
       <div class="feat f2">
         <img src="lp1/img/p-schedule-open.webp" alt="予定の中身と「日報を作る」ボタン" width="900" height="1949" loading="lazy">
-        <div><span class="no">02</span><h3>予定から、入力済みで始まる</h3><p>現場・時間・作業員が入った日報を、確かめてサインするだけ。</p></div>
+        <div><span class="no">02</span><h3>予定から、入力済みで始まる</h3><p>「予定とちがう箇所はありますか？」に答えてサインするだけ。</p></div>
       </div>
       <div class="feat f3">
         <img src="lp1/img/p-qr.webp" alt="作業員のQRコード" width="900" height="1949" loading="lazy">
@@ -389,6 +390,10 @@ footer a{margin:0 8px}
         <img src="lp1/img/c-invoices.webp" alt="請求書を作る画面" width="900" height="1949" loading="lazy">
         <div><span class="no">05</span><h3>請求書も日報から</h3><p>質問に答えるだけで、元請会社ごとに。</p></div>
       </div>
+      <div class="feat wide f6">
+        <img src="lp1/img/pc-kintai.webp" alt="日報の出面帳と個人勤怠表を並べた画面。ちがう日が赤くなっている" width="2400" height="1499" loading="lazy">
+        <div><span class="no">06</span><h3>個人勤怠表で、付け間違いに気づく</h3><p>本人が付けた勤怠と日報を並べて、ちがう日を赤で表示。有給休暇もスマホから入れられ、予定表と出面帳に出ます。</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -400,6 +405,7 @@ footer a{margin:0 8px}
       <li><span class="k">日報</span><div class="c"><p class="old"><span>事務所で打ち直し</span></p><p class="new"><span><b>予定表から</b>ワンプッシュ</span></p></div></li>
       <li><span class="k">作業員</span><div class="c"><p class="old"><span>名前を1人ずつ手書き</span></p><p class="new"><span><b>QRコード</b>を読むだけで追加</span></p></div></li>
       <li><span class="k">集計</span><div class="c"><p class="old"><span>月末にExcelで数える</span></p><p class="new"><span>日報から<b>自動</b>で、いつでも</span></p></div></li>
+      <li><span class="k">勤怠・<br>有給</span><div class="c"><p class="old"><span>紙の出勤簿と休みの連絡</span></p><p class="new"><span>本人が<b>スマホで付ける</b>。日報とのちがいは<b>赤</b>で</span></p></div></li>
       <li><span class="k">請求書</span><div class="c"><p class="old"><span>工数と単価を調べて手作り</span></p><p class="new"><span>日報の工数と<b>前回の単価</b>で作成</span></p></div></li>
       <li><span class="k">提出の<br>確認</span><div class="c"><p class="old"><span>出ていない人に電話で催促</span></p><p class="new"><span>予定表の<b>色</b>でひと目</span></p></div></li>
       <li><span class="k">協力会社</span><div class="c"><p class="old"><span>紙やLINEでやり取り</span></p><p class="new"><span>メールかURLで<b>招待</b>。御社への日報と作業員登録は<b>ずっと無料</b></span></p></div></li>

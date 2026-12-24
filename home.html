@@ -379,7 +379,7 @@ table.compare tbody tr:hover{background:var(--c-paper-warm);}
 .sp-section .lede{margin-bottom:28px;}
 .sp-tabs{display:inline-flex; gap:4px; padding:5px; background:#fff; border:1px solid var(--c-line); border-radius:999px; max-width:100%; overflow-x:auto; scrollbar-width:none;}
 .sp-tabs::-webkit-scrollbar{display:none;}
-.sp-tab{flex:0 0 auto; border:none; background:transparent; color:var(--c-ink-soft); font-family:var(--f-display); font-weight:700; font-size:15px; padding:10px 20px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .2s var(--ease), color .2s var(--ease);}
+.sp-tab{flex:0 0 auto; border:none; background:transparent; color:var(--c-ink-soft); font-family:var(--f-display); font-weight:700; font-size:15px; padding:10px 15px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .2s var(--ease), color .2s var(--ease);}
 .sp-tab:hover{color:var(--c-green-900); background:var(--c-green-100);}
 .sp-tab[aria-selected="true"]{background:var(--c-green-900); color:#fff;}
 .sp-tab:focus-visible{outline:3px solid var(--c-green-500); outline-offset:2px;}
@@ -710,6 +710,7 @@ footer a:hover{color:#fff;}
       <button class="sp-tab" type="button" role="tab" id="sp-tab-qr" aria-controls="sp-panel-qr" aria-selected="false" tabindex="-1">QR<span class="sp-tab-long">で日報</span></button>
       <button class="sp-tab" type="button" role="tab" id="sp-tab-line" aria-controls="sp-panel-line" aria-selected="false" tabindex="-1">LINEログイン</button>
       <button class="sp-tab" type="button" role="tab" id="sp-tab-ranking" aria-controls="sp-panel-ranking" aria-selected="false" tabindex="-1">ランキング</button>
+      <button class="sp-tab" type="button" role="tab" id="sp-tab-kintai" aria-controls="sp-panel-kintai" aria-selected="false" tabindex="-1">個人勤怠表</button>
       <button class="sp-tab" type="button" role="tab" id="sp-tab-roster" aria-controls="sp-panel-roster" aria-selected="false" tabindex="-1">作業員名簿</button>
       <button class="sp-tab" type="button" role="tab" id="sp-tab-summary" aria-controls="sp-panel-summary" aria-selected="false" tabindex="-1">集計閲覧</button>
       <button class="sp-tab" type="button" role="tab" id="sp-tab-ai" aria-controls="sp-panel-ai" aria-selected="false" tabindex="-1">AI連携</button>
@@ -745,7 +746,8 @@ footer a:hover{color:#fff;}
           <li>月・週で表示。日報の状況は色で分かる</li>
           <li>「作業員」「作業車」タブで、日ごとの空き人数・空き台数を表示</li>
           <li>同じ人・同じ車が重なると「割り振り済み」とお知らせ</li>
-          <li>予定から「日報を作る」で、作業員・作業車・工数の入った日報ができる</li>
+          <li>休み・有給の人も日ごとに表示</li>
+          <li>予定から「日報を作る」で、予定とちがう箇所を答えるだけ</li>
           <li>現場の地図（Googleマップ）と経路をその場で表示</li>
         </ul>
       </div>
@@ -778,14 +780,14 @@ footer a:hover{color:#fff;}
         <h3>いつものLINEから、日報が作れる</h3>
         <p>公式LINEのメニューを押すだけ。2回目からはID・パスワード不要。</p>
         <ul>
-          <li>リッチメニューは「日報を作る・予定表を見る・日報を見る・QRを表示」</li>
+          <li>リッチメニューは「日報を作る・予定表を見る・個人勤怠表を付ける・QRを表示」</li>
           <li>ID・パスワードは最初の1回だけ</li>
           <li>アプリを入れなくても、LINEの中でそのまま使える</li>
           <li>連携の解除は本人の設定か、会社の作業員の詳細から</li>
         </ul>
       </div>
       <div class="sp-phones">
-        <figure class="sp-phone"><img src="shin-preview/line.webp" width="600" height="1064" loading="lazy" alt="公式LINEの画面の見本。日報を作る・予定表を見る・日報を見る・QRを表示のメニューが並んでいる"></figure>
+        <figure class="sp-phone"><img src="shin-preview/line.webp" width="600" height="1064" loading="lazy" alt="公式LINEの画面の見本。日報を作る・予定表を見る・個人勤怠表を付ける・QRを表示のメニューが並んでいる"></figure>
       </div>
     </div>
 
@@ -802,6 +804,25 @@ footer a:hover{color:#fff;}
         </ul>
       </div>
       <div class="fs-media wide sp-shot"><img src="shin-preview/ranking-pc.webp" loading="lazy" alt="ランキング画面（PC）。自社・協力会社の提出率、個人別の日報作成数・出勤日数・提出率・修正の少なさ、協力会社別の集計が表示されている"></div>
+    </div>
+
+    <div class="sp-panel sp-panel--wide" role="tabpanel" id="sp-panel-kintai" aria-labelledby="sp-tab-kintai" hidden>
+      <div class="sp-copy">
+        <h3>勤怠も有給も、本人がスマホで付ける</h3>
+        <p>自分の出勤を自分で記録。会社は、日報とのちがいをひと目で確認。</p>
+        <ul>
+          <li>日を押して付けるだけ。何日分もまとめて付けられる</li>
+          <li>有給休暇は1日・半日。先の日も入れられる</li>
+          <li>有給は会社の予定表・ホワイトボード・出面帳にも表示</li>
+          <li>日報の出面帳と横に並べ、ちがう日を赤で表示</li>
+        </ul>
+      </div>
+      <div class="sp-mixed">
+        <figure class="sp-phone sp-phone--inline"><img src="shin-preview/kintai.webp" width="600" height="1299" loading="lazy" alt="スマホの個人勤怠表。日ごとの現場・工数・残業・弁当と「有給休暇を入れる」ボタンが表示されている"></figure>
+        <div class="sp-sheets">
+          <figure class="sp-sheet"><img src="shin-preview/kintai-compare.webp" width="1600" height="999" loading="lazy" alt="左に日報の出面帳、右に個人勤怠表を並べた画面。残業がちがう日が赤く表示されている"><figcaption>日報の出面帳と個人勤怠表の比べ</figcaption></figure>
+        </div>
+      </div>
     </div>
 
     <div class="sp-panel sp-panel--wide" role="tabpanel" id="sp-panel-roster" aria-labelledby="sp-tab-roster" hidden>
@@ -829,7 +850,7 @@ footer a:hover{color:#fff;}
         <ul>
           <li>かんたん：「元請会社ごとの工数は？」などを選ぶだけ</li>
           <li>かんたん：文中の緑の言葉を押すと、期間・人・切り口を変えられる</li>
-          <li>くわしく：期間・現場・作業員などを自由に組み合わせ</li>
+          <li>くわしく：出勤簿がすぐ開く。月・絞り込み・出力の3つだけ</li>
           <li>日報の抜け・入れ間違いも自動でチェック</li>
           <li>出勤簿・出面帳はExcel・PDFで出力</li>
         </ul>
@@ -850,8 +871,8 @@ footer a:hover{color:#fff;}
         <ul>
           <li>AI連携：ChatGPT・Claudeなどに「今月の工数は？」と聞くだけ</li>
           <li>API連携：日報・工数・予定などを自社のシステムへ</li>
-          <li>読むだけの連携なので、外からデータが書き換わる心配はなし</li>
-          <li>APIキーは設定から作成。いつでも止められる</li>
+          <li>AIから予定・休み・現場の登録も。確かめてから登録し、記録が残る</li>
+          <li>APIキーは設定から作成。「読むだけ」にもでき、いつでも止められる</li>
         </ul>
       </div>
       <div class="fs-media wide sp-shot"><img src="shin-preview/ai-chat.webp" loading="lazy" alt="ChatGPTでレポスルのAPIに聞いた例。「レポスルとapi連携していて、今月何工数？と質問したときの返しを見せて」に対し、今月の工数は128時間（16人日）ですと回答している（数値はサンプル）"></div>

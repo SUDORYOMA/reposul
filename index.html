@@ -770,7 +770,7 @@ html.menu-open .qa{display:none !important}
   var combo = function (pc, ph, shift, opt) {
     opt = opt || {};
     var pcs = [].concat(pc);
-    var cls = /^pc-(attendance|ledger|schedule)$/.test(pcs[0]) ? "" : pcs[0] === "pc-board" ? " full" : " cut";
+    var cls = /^pc-(attendance|ledger|schedule|kintai)$/.test(pcs[0]) ? "" : pcs[0] === "pc-board" ? " full" : " cut";
     var sv = opt.sv || pcs.map(function (n, k) { return '<img class="ly' + (k ? "" : " on") + cls + '" src="' + img(n) + '" alt="">'; }).join("") + (pcs.length > 1 ? '<i class="ptr"></i>' : "");
     var phs = Array.isArray(ph) ? stack(ph.map(function (n) { return { n: n }; }), "mini" + (opt.tall ? " tall" : ""), opt.phExtra) : phone(ph, shift === undefined ? 5 : shift, "mini" + (opt.tall ? " tall" : ""));
     return '<div class="combo"><div class="lap"><div class="lid"><div class="sv">' + sv + '</div></div><div class="foot"><b></b></div></div>' + phs + "</div>";
@@ -807,12 +807,14 @@ html.menu-open .qa{display:none !important}
       html: stack([{ n: "p-line", bt: true }, { n: "p-schedule-mine" }], "solo"), anim: animLine },
     { bg: bg("215793730_0"), pos: "50% 62%", h: ["ホワイトボード感覚で、", "予定を共有！"], sub: "作業員も作業車も割り振り。|車検の切れも|2か月前にお知らせ。", sfx: ["ドドン！", "r"],
       html: combo("pc-board", "p-schedule-mine", "0", { sv: BOARD }), anim: animBoard },
-    { bg: bg("215793758_0"), pos: "50% 50%", h: ["予定から日報は、", "ワンプッシュ。"], sub: "現場・時間・作業員が|入った状態で始まる。", sfx: ["ポチッ", "l"],
-      html: combo("pc-schedule", ["p-schedule-open", "p-report-edit", "p-report-bottom", "p-sign"], 0, { tall: true, phExtra: SIGN }), anim: animSign },
+    { bg: bg("215793758_0"), pos: "50% 50%", h: ["予定から日報は、", "ワンプッシュ。"], sub: "予定とちがう箇所を|答えるだけ。|キーボードはほぼ不要。", sfx: ["ポチッ", "l"],
+      html: combo("pc-schedule", ["p-schedule-open", "p-quick", "p-quick-check", "p-report-bottom", "p-sign"], 0, { tall: true, phExtra: SIGN }), anim: animSign },
     { bg: bg("215801860_0"), pos: "50% 74%", h: ["作業員の追加は、", "QRを読むだけ。"], sub: "名前を探さない。|打たない。|続けて何人でも。", sfx: ["ピピッ！", "r"],
       html: '<div class="pair">' + phone("p-qr", 5, "solo") + '<div class="ph solo"><div class="sc scan"><div class="cam full"><span><img src="' + img("p-qr") + '" alt=""></span><i></i></div><b class="scan-x">×</b><p class="scan-hint">QRコードを読み込んでください</p><p class="scan-end">読み取りを終える</p><p class="qr-toast">山田 一郎さんを追加しました</p></div></div></div>', anim: animQr },
     { bg: bg("215793737_0"), pos: "50% 55%", h: ["集計も請求書も、", "質問を選ぶだけ。"], sub: "出勤簿・出面帳は|Excel・PDF に。|請求書は PDF で|そのままメール送信。", sfx: ["ザッ！", "l"],
       html: combo(["pc-attendance", "pc-ledger"], "c-invoices"), anim: animLedger },
+    { bg: bg("215793743"), pos: "90% 50%", h: ["勤怠も有給も、", "自分でポチッ。"], sub: "日報とちがう日は|赤でお知らせ。|有給は予定表・出面帳にも。", sfx: ["カチッ", "r"],
+      html: combo("pc-kintai", ["p-kintai", "p-leave"], 0, { tall: true }), anim: animKintai },
     { bg: bg("215793739_0"), pos: "50% 58%", more: true, h: ["他にも、", "こんな機能が！"], sub: "日報のまわりの事務作業を、|まとめて。", sfx: ["ドーン！", "r"], note: " ",
       html: '<ul class="guard more">' + [["作業員名簿", "全建統一様式第5号を、|選ぶだけで PDF に"], ["日報の PDF・CSV", "用紙を選んで PDF に。|CSV でも"], ["チャットにお知らせ", "日報が届いたら|Slack・Teams などに"], ["週報・月報のメール", "毎週月曜に自社・元請へ|出勤簿の PDF 付きで自動送信"], ["協力会社との連携", "協力会社の日報・工数も、|まとめて見える"], ["ランキング", "日報の作成数・出勤日数・|提出率を数字で"], ["AI・API連携", "ChatGPT・Claude に|今月の工数を聞くだけ"], ["17言語", "外国人の作業員も、|自分の言葉で"], ["セキュリティー", "2段階認証・|会社ごとのデータ分離・|毎日のバックアップ"]].map(function (x) { return "<li><span>" + x[0] + "</span><small>" + x[1].split("|").map(function (y) { return '<span class="nb">' + y + "</span>"; }).join("") + "</small></li>"; }).join("") + "</ul>" }
   ];
@@ -835,7 +837,7 @@ html.menu-open .qa{display:none !important}
   function animLine(el) {
     var sc = el.querySelector(".sc"), L = layers(sc), dot = sc.querySelector(".tap");
     swap(sc, 0); dot.classList.remove("vis"); place(dot, L[0], 70, 70, true);
-    later(500, function () { dot.classList.add("vis"); place(dot, L[0], 17, 86.3); });
+    later(500, function () { dot.classList.add("vis"); place(dot, L[0], 17, 85); });
     press(dot, 1400);
     later(1600, function () { swap(sc, 1); dot.classList.remove("vis"); });
     return 5200;
@@ -843,19 +845,34 @@ html.menu-open .qa{display:none !important}
   function animSign(el) {
     var sc = el.querySelector(".mini .sc"), L = layers(sc), dot = sc.querySelector(".tap"), sig = sc.querySelector(".sig");
     swap(sc, 0); dot.classList.remove("vis"); sig.classList.remove("draw"); place(dot, L[0], 75, 60, true);
-    sig.style.left = L[3].offsetLeft + L[3].offsetWidth * 0.07 + "px"; sig.style.top = L[3].offsetTop + L[3].offsetHeight * 0.70 + "px";
-    sig.style.width = L[3].offsetWidth * 0.86 + "px"; sig.style.height = L[3].offsetHeight * 0.145 + "px";
+    sig.style.left = L[4].offsetLeft + L[4].offsetWidth * 0.07 + "px"; sig.style.top = L[4].offsetTop + L[4].offsetHeight * 0.70 + "px";
+    sig.style.width = L[4].offsetWidth * 0.86 + "px"; sig.style.height = L[4].offsetHeight * 0.145 + "px";
     later(400, function () { dot.classList.add("vis"); place(dot, L[0], 50, 34.2); });
     press(dot, 1200);
     later(1400, function () { swap(sc, 1); });
-    later(2300, function () { place(dot, L[1], 12, 83.7); });
-    press(dot, 3000);
-    later(3200, function () { swap(sc, 2); });
-    later(3600, function () { place(dot, L[2], 67.3, 83.7); });
-    press(dot, 4300);
-    later(4500, function () { swap(sc, 3); dot.classList.remove("vis"); });
-    later(5100, function () { sig.classList.add("draw"); });
-    return 9000;
+    later(2400, function () { place(dot, L[1], 26.3, 87.5); });
+    press(dot, 3100);
+    later(3300, function () { swap(sc, 2); });
+    later(4000, function () { place(dot, L[2], 50, 86); });
+    press(dot, 4700);
+    later(4900, function () { swap(sc, 3); });
+    later(5600, function () { place(dot, L[3], 67.3, 95.6); });
+    press(dot, 6300);
+    later(6500, function () { swap(sc, 4); dot.classList.remove("vis"); });
+    later(7100, function () { sig.classList.add("draw"); });
+    return 11000;
+  }
+  // 個人勤怠表：「有給休暇を入れる」を押す → 日を選んで入れる
+  function animKintai(el) {
+    var sc = el.querySelector(".mini .sc"), L = layers(sc), dot = sc.querySelector(".tap");
+    swap(sc, 0); dot.classList.remove("vis"); place(dot, L[0], 50, 60, true);
+    later(900, function () { dot.classList.add("vis"); place(dot, L[0], 75, 27.1); });
+    press(dot, 1900);
+    later(2100, function () { swap(sc, 1); });
+    later(3300, function () { place(dot, L[1], 50, 91); });
+    press(dot, 4100);
+    later(4500, function () { dot.classList.remove("vis"); });
+    return 6400;
   }
   function animQr(el) {
     var cam = el.querySelector(".cam"), st = cam.querySelector("span"), toast = el.querySelector(".qr-toast");
@@ -868,7 +885,7 @@ html.menu-open .qa{display:none !important}
   function animLedger(el) {
     var sv = el.querySelector(".sv"), L = layers(sv), ptr = sv.querySelector(".ptr");
     swap(sv, 0); ptr.classList.remove("vis"); place(ptr, L[0], 60, 75, true);
-    later(400, function () { ptr.classList.add("vis"); place(ptr, L[0], 23.4, 9.8); });
+    later(400, function () { ptr.classList.add("vis"); place(ptr, L[0], 29.3, 10); });
     press(ptr, 1500);
     later(1700, function () { swap(sv, 1); });
     later(2600, function () { ptr.classList.remove("vis"); });
@@ -935,8 +952,8 @@ html.menu-open .qa{display:none !important}
   }
 
   // 困りごと（見出しの前に「だから」でつなぐ）と目次の名前。SCENES と同じ順
-  var WAS = ["", "IDとパスワード、毎回打つのは面倒", "割り振りは、電話とホワイトボード", "日報を毎日ゼロから書くのは大変", "作業員の名前を探して打つのは手間", "月末の集計も請求書も、手作業", ""];
-  var LABEL = ["はじめに", "LINEでログイン", "予定表・作業車", "予定から日報", "QRで作業員追加", "かんたん集計・請求書", "他にもこんな機能が！"];
+  var WAS = ["", "IDとパスワード、毎回打つのは面倒", "割り振りは、電話とホワイトボード", "日報を毎日ゼロから書くのは大変", "作業員の名前を探して打つのは手間", "月末の集計も請求書も、手作業", "出勤日が合っているか、本人は分からない", ""];
+  var LABEL = ["はじめに", "LINEでログイン", "予定表・作業車", "予定から日報", "QRで作業員追加", "かんたん集計・請求書", "個人勤怠表・有給", "他にもこんな機能が！"];
   SCENES.forEach(function (s, i) { s.was = WAS[i]; s.label = LABEL[i]; });
   var stage = document.getElementById("stage"), rail = document.getElementById("rail"), count = document.getElementById("count"), countNum = document.getElementById("countNum");
   var root = document.documentElement;
